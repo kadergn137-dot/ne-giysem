@@ -11,7 +11,10 @@ def anasayfa():
         "https://geocoding-api.open-meteo.com/v1/search",
         params={"name": sehir, "count": 1}
     )
-    ilk_sonuc = konum_cevap.json()["results"][0]
+    konum_veri = konum_cevap.json()
+    if "results" not in konum_veri:
+        return f"'{sehir}' adinda bir sehir bulunamadi. Lutfen tekrar dene."
+    ilk_sonuc = konum_veri["results"][0]
     enlem = ilk_sonuc["latitude"]
     boylam = ilk_sonuc["longitude"]
 
