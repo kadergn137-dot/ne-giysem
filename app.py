@@ -19,7 +19,11 @@ body.yagmur { background: linear-gradient(#2c3945, #627384) fixed; }
 body.kar { background: linear-gradient(#7389a0, #dde7f0) fixed; }
 body.gece { background: linear-gradient(#050a1f, #1d2c5c) fixed; }
 main { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: 28px 18px 60px; }
-form { display: flex; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 6px 4px 18px; margin-bottom: 28px; }
+form { margin-bottom: 28px; }
+.satir { display: flex; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 6px 4px 18px; }
+.secimler { display: flex; gap: 8px; margin-top: 10px; }
+select { flex: 1; background: rgba(255,255,255,0.18); color: white; border: none; border-radius: 999px; padding: 9px 14px; font-size: 15px; font-family: inherit; outline: none; }
+select option { color: #1d1d1b; }
 input { flex: 1; background: transparent; border: none; outline: none; color: white; font-size: 17px; font-family: inherit; }
 input::placeholder { color: rgba(255,255,255,0.7); }
 button { background: rgba(255,255,255,0.25); border: none; color: white; border-radius: 999px; padding: 8px 18px; font-size: 15px; cursor: pointer; font-family: inherit; }
@@ -52,8 +56,22 @@ li { list-style: none; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.
 <canvas id="efekt"></canvas>
 <main>
 <form method="get">
-<input name="sehir" placeholder="Sehir ara..." value="{{ sehir }}">
+<div class="satir">
+<input name="sehir" placeholder="&#350;ehir ara..." value="{{ sehir }}">
 <button type="submit">Ara</button>
+</div>
+<div class="secimler">
+<select name="cinsiyet" onchange="this.form.submit()">
+{% for deger, etiket in cinsiyetler %}
+<option value="{{ deger }}" {% if deger == cinsiyet %}selected{% endif %}>{{ etiket|safe }}</option>
+{% endfor %}
+</select>
+<select name="amac" onchange="this.form.submit()">
+{% for deger, etiket in amaclar %}
+<option value="{{ deger }}" {% if deger == amac %}selected{% endif %}>{{ etiket|safe }}</option>
+{% endfor %}
+</select>
+</div>
 </form>
 {% if hata %}
 <p class="hata">{{ hata }}</p>
@@ -62,10 +80,10 @@ li { list-style: none; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.
 <p class="sehir">{{ sehir }}</p>
 <p class="sicaklik">{{ sicaklik }}&deg;</p>
 <p class="durum">{{ durum }}</p>
-<p class="aralik">En yuksek {{ en_yuksek }}&deg; &middot; En dusuk {{ en_dusuk }}&deg;</p>
+<p class="aralik">En yüksek {{ en_yuksek }}&deg; &middot; En düşük {{ en_dusuk }}&deg;</p>
 </div>
 <div class="panel">
-<h2>Bugun giy (hissedilen {{ hissedilen }}&deg;)</h2>
+<h2>Bugün giy (hissedilen {{ hissedilen }}&deg;)</h2>
 <ul>
 {% for parca in parcalar %}
 <li>{{ parca }}</li>
@@ -82,9 +100,9 @@ li { list-style: none; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.
 </div>
 <div class="panel">
 <div class="bilgiler">
-<span>Ruzgar {{ ruzgar }} km/s</span>
+<span>Rüzgar {{ ruzgar }} km/s</span>
 <span>Nem %{{ nem }}</span>
-<span>Yagmur %{{ yagmur }}</span>
+<span>Yağmur %{{ yagmur }}</span>
 </div>
 </div>
 {% endif %}
@@ -194,35 +212,86 @@ if (parcalar.length > 0) {
 </html>
 """
 
-def oneri_ver(his, yagmur, ruzgar):
+CINSIYETLER = [("notr", "Belirtmek istemiyorum"), ("kadin", "Kadın"), ("erkek", "Erkek")]
+AMACLAR = [("gunluk", "Günlük"), ("resmi", "Resmi"), ("is", "İş"), ("date", "Date")]
+
+BANT = [
+    {"dis": "Kalın mont", "ust": "Kazak ve termal iç giyim", "alt": "Kalın pantolon", "ayakkabi": "Bot", "aksesuar": ["Atkı", "Bere", "Eldiven"]},
+    {"dis": "Mont", "ust": "Kazak", "alt": "Kalın pantolon", "ayakkabi": "Bot veya spor ayakkabı", "aksesuar": ["Atkı"]},
+    {"dis": "İnce mont veya hırka", "ust": "Uzun kollu üst", "alt": "Kot pantolon", "ayakkabi": "Spor ayakkabı", "aksesuar": []},
+    {"dis": "İnce ceket", "ust": "Tişört", "alt": "Rahat pantolon", "ayakkabi": "Spor ayakkabı", "aksesuar": []},
+    {"dis": "", "ust": "Tişört", "alt": "Şort veya ince pantolon", "ayakkabi": "Sandalet veya hafif ayakkabı", "aksesuar": ["Güneş gözlüğü", "Şapka"]},
+]
+
+RESMI = {
+    "resmi": {
+        "kadin": {"ust": "Bluz veya resmi gömlek", "alt": "Kumaş pantolon veya elbise", "ayakkabi": "Babet veya topuklu"},
+        "erkek": {"ust": "Gömlek", "alt": "Kumaş pantolon", "ayakkabi": "Klasik ayakkabı"},
+        "notr": {"ust": "Gömlek", "alt": "Kumaş pantolon", "ayakkabi": "Ayakkabı"},
+    },
+    "is": {
+        "kadin": {"ust": "Gömlek veya bluz", "alt": "Kumaş pantolon veya etek", "ayakkabi": "Kapalı babet"},
+        "erkek": {"ust": "Gömlek", "alt": "Kumaş pantolon", "ayakkabi": "Klasik ayakkabı"},
+        "notr": {"ust": "Gömlek", "alt": "Kumaş pantolon", "ayakkabi": "Ayakkabı"},
+    },
+    "date": {
+        "kadin": {"ust": "Zarif bluz veya elbise", "alt": "Pantolon veya etek", "ayakkabi": "Topuklu veya zarif bot"},
+        "erkek": {"ust": "Gömlek", "alt": "Koyu pantolon", "ayakkabi": "Temiz deri ayakkabı"},
+        "notr": {"ust": "Gömlek", "alt": "Koyu pantolon", "ayakkabi": "Temiz ayakkabı"},
+    },
+}
+
+def oneri_ver(his, yagmur, ruzgar, cinsiyet, amac):
     if his < 0:
-        parcalar = ["Kalin mont", "Atki ve bere", "Eldiven", "Termal ic giyim"]
+        b = BANT[0]
     elif his < 10:
-        parcalar = ["Mont", "Atki", "Kalin pantolon"]
+        b = BANT[1]
     elif his < 16:
-        parcalar = ["Hirka veya ince mont", "Uzun kollu ust", "Kot pantolon"]
+        b = BANT[2]
     elif his < 24:
-        parcalar = ["Tisort ve ince ceket", "Rahat pantolon"]
+        b = BANT[3]
     else:
-        parcalar = ["Tisort", "Sort veya ince pantolon", "Gunes gozlugu"]
+        b = BANT[4]
+
+    dis = b["dis"]
+    ust = b["ust"]
+    alt = b["alt"]
+    ayakkabi = b["ayakkabi"]
+    aksesuar = list(b["aksesuar"])
+
+    if amac in RESMI:
+        secim = RESMI[amac].get(cinsiyet, RESMI[amac]["notr"])
+        ust = secim["ust"]
+        alt = secim["alt"]
+        ayakkabi = secim["ayakkabi"]
 
     if yagmur >= 50:
-        parcalar.append("Semsiye")
+        ayakkabi = "Su geçirmez ayakkabı"
+        aksesuar.append("Şemsiye")
     if ruzgar > 30:
-        parcalar.append("Ruzgarlik")
-    return parcalar
+        aksesuar.append("Rüzgarlık")
+
+    kombin = []
+    if dis != "":
+        kombin.append("Dış giyim: " + dis)
+    kombin.append("Üst: " + ust)
+    kombin.append("Alt: " + alt)
+    kombin.append("Ayakkabı: " + ayakkabi)
+    if len(aksesuar) > 0:
+        kombin.append("Aksesuar: " + ", ".join(aksesuar))
+    return kombin
 
 def durum_bul(kod):
     if kod == 0:
-        return "Acik", "gunes"
+        return "Açık", "gunes"
     if kod in (1, 2):
-        return "Parcali bulutlu", "bulut"
+        return "Parçalı bulutlu", "bulut"
     if kod in range(51, 68) or kod in range(80, 83):
-        return "Yagmurlu", "yagmur"
+        return "Yağmurlu", "yagmur"
     if kod in range(71, 78) or kod in (85, 86):
-        return "Karli", "kar"
+        return "Karlı", "kar"
     if kod >= 95:
-        return "Gok gurultulu firtina", "yagmur"
+        return "Gök gürültülü fırtına", "yagmur"
     return "Bulutlu", "bulut"
 
 @app.route("/")
@@ -231,12 +300,23 @@ def anasayfa():
 
     konum_cevap = requests.get(
         "https://geocoding-api.open-meteo.com/v1/search",
-        params={"name": sehir, "count": 1}
+        params={"name": sehir, "count": 1, "language": "tr"}
+
     )
     konum_veri = konum_cevap.json()
     if "results" not in konum_veri:
-        mesaj = f"'{sehir}' adinda bir sehir bulunamadi."
-        return render_template_string(SABLON, sehir=sehir, hata=mesaj, tema="bulut", efekt="")
+        mesaj = f"'{sehir}' adında bir şehir bulunamadı."
+        return render_template_string(
+            SABLON,
+            sehir=sehir,
+            hata=mesaj,
+            tema="bulut",
+            efekt="",
+            cinsiyet=request.args.get("cinsiyet", "notr"),
+            amac=request.args.get("amac", "gunluk"),
+            cinsiyetler=CINSIYETLER,
+            amaclar=AMACLAR
+        )
     ilk_sonuc = konum_veri["results"][0]
     enlem = ilk_sonuc["latitude"]
     boylam = ilk_sonuc["longitude"]
@@ -259,6 +339,8 @@ def anasayfa():
     hissedilen = round(simdi["apparent_temperature"])
     yagmur = gun["precipitation_probability_max"][0] or 0
     ruzgar = simdi["wind_speed_10m"]
+    cinsiyet = request.args.get("cinsiyet", "notr")
+    amac = request.args.get("amac", "gunluk")
 
     durum, tema = durum_bul(simdi["weather_code"])
     if tema in ("yagmur", "kar"):
@@ -298,8 +380,12 @@ def anasayfa():
         nem=simdi["relative_humidity_2m"],
         ruzgar=ruzgar,
         yagmur=yagmur,
-        parcalar=oneri_ver(hissedilen, yagmur, ruzgar),
-        saatlik=saatlik
+        parcalar=oneri_ver(hissedilen, yagmur, ruzgar, cinsiyet, amac),
+        saatlik=saatlik,
+        cinsiyet=cinsiyet,
+        amac=amac,
+        cinsiyetler=CINSIYETLER,
+        amaclar=AMACLAR
     )
 
 if __name__ == "__main__":
