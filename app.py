@@ -294,36 +294,48 @@ def durum_bul(kod):
         return "Gök gürültülü fırtına", "yagmur"
     return "Bulutlu", "bulut"
 
+def api_getir(adres, parametreler):
+    try:
+        cevap = requests.get(adres, params=parametreler, timeout=10)
+        cevap.raise_for_status()
+        return cevap.json()
+    except requests.exceptions.RequestException:
+        return None
+
+def hata_sayfasi(sehir, mesaj):
+    return render_template_string(
+        SABLON,
+        sehir=sehir,
+        hata=mesaj,
+        tema="bulut",
+        efekt="",
+        cinsiyet=request.args.get("cinsiyet", "notr"),
+        amac=request.args.get("amac", "gunluk"),
+        cinsiyetler=CINSIYETLER,
+        amaclar=AMACLAR
+    )
+
 @app.route("/")
 def anasayfa():
-    sehir = request.args.get("sehir", "Istanbul")
+    sehir = request.args.get("sehir", "Istanbul").strip()
+    if sehir == "":
+        sehir = "Istanbul"
 
-    konum_cevap = requests.get(
+    konum_veri = api_getir(
         "https://geocoding-api.open-meteo.com/v1/search",
-        params={"name": sehir, "count": 1, "language": "tr"}
-
+        {"name": sehir, "count": 1, "language": "tr"}
     )
-    konum_veri = konum_cevap.json()
+    if konum_veri is None:
+        return hata_sayfasi(sehir, "Konum servisine ulaşılamadı. Lütfen biraz sonra tekrar dene.")
     if "results" not in konum_veri:
-        mesaj = f"'{sehir}' adında bir şehir bulunamadı."
-        return render_template_string(
-            SABLON,
-            sehir=sehir,
-            hata=mesaj,
-            tema="bulut",
-            efekt="",
-            cinsiyet=request.args.get("cinsiyet", "notr"),
-            amac=request.args.get("amac", "gunluk"),
-            cinsiyetler=CINSIYETLER,
-            amaclar=AMACLAR
-        )
+        return hata_sayfasi(sehir, f"'{sehir}' adında bir şehir bulunamadı.")
     ilk_sonuc = konum_veri["results"][0]
     enlem = ilk_sonuc["latitude"]
     boylam = ilk_sonuc["longitude"]
 
-    hava_cevap = requests.get(
+    veri = api_getir(
         "https://api.open-meteo.com/v1/forecast",
-        params={
+        {
             "latitude": enlem,
             "longitude": boylam,
             "current": "temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day",
@@ -332,7 +344,8 @@ def anasayfa():
             "timezone": "auto"
         }
     )
-    veri = hava_cevap.json()
+    if veri is None:
+        return hata_sayfasi(sehir, "Hava durumu servisine ulaşılamadı. Lütfen biraz sonra tekrar dene.")
     simdi = veri["current"]
     gun = veri["daily"]
 
