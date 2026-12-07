@@ -1,30 +1,31 @@
-import sys
-import urllib.request
+name: Guvenlik Taramasi
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 
-URL = "https://ne-giysem-theta.vercel.app"
+jobs:
+  kod-ve-bagimlilik:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install bandit pip-audit -r requirements.txt
+      - name: Kod taraması (Bandit)
+        run: bandit -r . -ll
+      - name: Bağımlılık açığı taraması (pip-audit)
+        run: pip-audit -r requirements.txt
 
-GEREKLI_BASLIKLAR = [
-    "Content-Security-Policy",
-    "X-Content-Type-Options",
-    "X-Frame-Options",
-    "Referrer-Policy",
-    "Permissions-Policy",
-]
-
-istek = urllib.request.Request(URL, headers={"User-Agent": "guvenlik-kontrol"})
-with urllib.request.urlopen(istek, timeout=15) as yanit:
-    basliklar = yanit.headers
-
-eksikler = []
-for ad in GEREKLI_BASLIKLAR:
-    if basliklar.get(ad):
-        print(f"VAR   {ad}")
-    else:
-        print(f"EKSIK {ad}")
-        eksikler.append(ad)
-
-if eksikler:
-    print(f"\n{len(eksikler)} güvenlik başlığı eksik.")
-    sys.exit(1)
-
-print("\nTüm güvenlik başlıkları mevcut.")
+  baslik-testi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vercel yayını bitsin diye bekle
+        run: sleep 90
+      - name: Güvenlik başlıklarını kontrol et
+        run: python guvenlik_basliklari.py
