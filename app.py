@@ -3,6 +3,22 @@ import requests
 
 app = Flask(__name__)
 
+@app.after_request
+def guvenlik_basliklari(yanit):
+    yanit.headers["X-Content-Type-Options"] = "nosniff"
+    yanit.headers["X-Frame-Options"] = "DENY"
+    yanit.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    yanit.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    yanit.headers["Content-Security-Policy"] = (
+        "default-src 'self'; "
+        "script-src 'self' 'unsafe-inline'; "
+        "style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data:; "
+        "connect-src 'self'; "
+        "frame-ancestors 'none'"
+    )
+    return yanit
+
 SABLON = """
 <!doctype html>
 <html lang="tr">
