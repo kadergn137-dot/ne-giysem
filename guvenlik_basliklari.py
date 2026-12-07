@@ -12,7 +12,8 @@ GEREKLI_BASLIKLAR = [
 ]
 
 istek = urllib.request.Request(URL, headers={"User-Agent": "guvenlik-kontrol"})
-with urllib.request.urlopen(istek, timeout=15) as yanit:
+# URL sabit ve https; kullanıcı girdisi yok, B310 yanlış alarm
+with urllib.request.urlopen(istek, timeout=15) as yanit:  # nosec B310
     basliklar = yanit.headers
 
 eksikler = []
