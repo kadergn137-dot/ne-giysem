@@ -3,7 +3,7 @@ import requests
 adres = "https://geocoding-api.open-meteo.com/v1/search"
 ayarlar = {"name": "Istanbul", "count": 1}
 
-cevap = requests.get(adres, params=ayarlar)
+cevap = requests.get(adres, params=ayarlar, timeout=10)
 veri = cevap.json()
 
 ilk_sonuc = veri["results"][0]
@@ -22,7 +22,7 @@ hava_ayarlar = {
     "timezone": "auto"
 }
 
-hava_cevap = requests.get(hava_adres, params=hava_ayarlar)
+hava_cevap = requests.get(hava_adres, params=hava_ayarlar, timeout=10)
 hava_veri = hava_cevap.json()
 
 sicaklik = hava_veri["current"]["temperature_2m"]
