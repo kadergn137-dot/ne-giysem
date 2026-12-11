@@ -1,7 +1,8 @@
-from flask import Flask, request, render_template_string
+from flask import Flask, request, render_template_string, redirect, url_for
 import requests
 
 app = Flask(__name__)
+
 
 @app.after_request
 def guvenlik_basliklari(yanit):
@@ -19,14 +20,11 @@ def guvenlik_basliklari(yanit):
     )
     return yanit
 
-SABLON = """
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ne Giysem?</title>
-<style>
+
+# ---------------------------------------------------------------------------
+# Ortak CSS + hava efekti (her iki sayfada da kullanılıyor)
+# ---------------------------------------------------------------------------
+ORTAK_STIL = """
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; font-family: "Segoe UI", Helvetica, Arial, sans-serif; color: white; }
 body.gunes { background: linear-gradient(#2f7fc8, #8cc4ee) fixed; }
@@ -42,7 +40,7 @@ select { flex: 1; background: rgba(255,255,255,0.18); color: white; border: none
 select option { color: #1d1d1b; }
 input { flex: 1; background: transparent; border: none; outline: none; color: white; font-size: 17px; font-family: inherit; }
 input::placeholder { color: rgba(255,255,255,0.7); }
-button { background: rgba(255,255,255,0.25); border: none; color: white; border-radius: 999px; padding: 8px 18px; font-size: 15px; cursor: pointer; font-family: inherit; }
+button, .dugme { background: rgba(255,255,255,0.25); border: none; color: white; border-radius: 999px; padding: 8px 18px; font-size: 15px; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; }
 .ust { text-align: center; margin-bottom: 24px; }
 .sehir { font-size: 32px; margin: 0; font-weight: 400; }
 .sicaklik { font-size: 104px; font-weight: 200; line-height: 1; margin: 0; }
@@ -62,124 +60,16 @@ li { list-style: none; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.
 .gunes-isin { position: fixed; top: -280px; right: -280px; width: 700px; height: 700px; border-radius: 50%; pointer-events: none; z-index: 0; background: repeating-conic-gradient(rgba(255,244,180,0.30) 0deg 5deg, rgba(255,244,180,0) 5deg 16deg); -webkit-mask-image: radial-gradient(circle closest-side, black 12%, transparent 100%); mask-image: radial-gradient(circle closest-side, black 12%, transparent 100%); animation: don 70s linear infinite; }
 @keyframes nefes { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 @keyframes don { to { transform: rotate(360deg); } }
-.dolap-satir { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
-.dolap-satir select { min-width: 0; padding: 9px 10px; font-size: 14px; }
-#dolap-ad { flex: 1; min-width: 0; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 10px 14px; font-size: 16px; }
-#ekle-dugme, #foto-dugme { flex: none; }
-.dolap-not { font-size: 12px; opacity: 0.75; margin: 4px 0 0 0; min-height: 16px; }
-.dolap-liste { margin-top: 12px; }
-.dolap-liste li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; padding: 8px 0; }
-.dolap-liste li .sol { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.dolap-liste small { display: block; font-size: 12px; opacity: 0.75; }
-.kucuk { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; background: rgba(255,255,255,0.2); }
-.sil { padding: 4px 12px; font-size: 13px; flex: none; }
-.kolaj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-.kutu { position: relative; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px 6px 22px 6px; font-size: 13px; }
-.kutu img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-.kutu .etiket { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 7px; font-size: 11px; text-align: left; background: rgba(0,0,0,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.kutu.hazir { opacity: 0.7; border: 1px dashed rgba(255,255,255,0.5); }
-.dolap-bos { font-size: 14px; opacity: 0.8; }
-.alt-baslik { margin-top: 18px !important; }
-</style>
-</head>
-<body class="{{ tema }}">
-{% if efekt == "gunes" %}
-<div class="gunes-isin"></div>
-<div class="gunes-hale"></div>
-{% endif %}
-<canvas id="efekt"></canvas>
-<main>
-<form method="get">
-<div class="satir">
-<input name="sehir" placeholder="&#350;ehir ara..." value="{{ sehir }}">
-<button type="submit">Ara</button>
-</div>
-<div class="secimler">
-<select name="cinsiyet" onchange="this.form.submit()">
-{% for deger, etiket in cinsiyetler %}
-<option value="{{ deger }}" {% if deger == cinsiyet %}selected{% endif %}>{{ etiket|safe }}</option>
-{% endfor %}
-</select>
-<select name="amac" onchange="this.form.submit()">
-{% for deger, etiket in amaclar %}
-<option value="{{ deger }}" {% if deger == amac %}selected{% endif %}>{{ etiket|safe }}</option>
-{% endfor %}
-</select>
-</div>
-</form>
-{% if hata %}
-<p class="hata">{{ hata }}</p>
-{% else %}
-<div class="ust">
-<p class="sehir">{{ sehir }}</p>
-<p class="sicaklik">{{ sicaklik }}&deg;</p>
-<p class="durum">{{ durum }}</p>
-<p class="aralik">En yüksek {{ en_yuksek }}&deg; &middot; En düşük {{ en_dusuk }}&deg;</p>
-</div>
-<div class="panel">
-<h2>Bugün giy (hissedilen {{ hissedilen }}&deg;)</h2>
-<ul>
-{% for parca in parcalar %}
-<li>{{ parca }}</li>
-{% endfor %}
-</ul>
-</div>
-<div class="panel">
-<h2>Saatlik</h2>
-<div class="saatlik">
-{% for s in saatlik %}
-<div><span>{{ s.saat }}</span><b>{{ s.sicaklik }}&deg;</b></div>
-{% endfor %}
-</div>
-</div>
-<div class="panel">
-<div class="bilgiler">
-<span>Rüzgar {{ ruzgar }} km/s</span>
-<span>Nem %{{ nem }}</span>
-<span>Yağmur %{{ yagmur }}</span>
-</div>
-</div>
-<div class="panel" id="dolap-panel">
-<h2>Dolabımdan kombin</h2>
-<div id="dolap-kombin" class="kolaj"></div>
-<button type="button" id="yenile-dugme">Başka kombin öner</button>
-<h2 class="alt-baslik">Kıyafet ekle</h2>
-<div class="dolap-satir">
-<button type="button" id="foto-dugme">Fotoğraf</button>
-<img id="foto-onizleme" class="kucuk" alt="Seçilen fotoğraf" style="display: none;">
-<input id="dolap-ad" maxlength="40" placeholder="İsim (isteğe bağlı)">
-<button type="button" id="ekle-dugme">Ekle</button>
-</div>
-<input type="file" id="dolap-foto" accept="image/*" style="display: none;">
-<div class="dolap-satir">
-<select id="dolap-kategori">
-<option value="dis">Dış giyim</option>
-<option value="ust">Üst</option>
-<option value="alt">Alt</option>
-<option value="ayakkabi">Ayakkabı</option>
-<option value="aksesuar">Aksesuar</option>
-</select>
-<select id="dolap-hava">
-<option value="soguk">Soğuk</option>
-<option value="serin">Serin</option>
-<option value="ilik">Ilık</option>
-<option value="sicak">Sıcak</option>
-</select>
-<select id="dolap-amac">
-<option value="hepsi">Her amaç</option>
-<option value="gunluk">Günlük</option>
-<option value="resmi">Resmi</option>
-<option value="is">İş</option>
-<option value="date">Date</option>
-</select>
-</div>
-<p class="dolap-not">Soğuk: 10° altı, Serin: 10-16°, Ilık: 16-24°, Sıcak: 24° üstü (hissedilen sıcaklık). Fotoğraflar sadece bu tarayıcıda saklanır, hiçbir yere yüklenmez.</p>
-<p id="dolap-mesaj" class="dolap-not"></p>
-<ul id="dolap-liste" class="dolap-liste"></ul>
-</div>
-{% endif %}
-</main>
-<script>
+.geri { display: inline-block; margin-bottom: 18px; opacity: 0.85; color: white; text-decoration: none; font-size: 15px; }
+.kombin-dugme-satir { text-align: center; margin-top: 6px; }
+.secim-paneli .secimler { margin-top: 0; }
+.secim-paneli label { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; margin: 10px 0 4px; }
+.dolap-ac { width: 100%; text-align: left; margin-top: 4px; background: rgba(255,255,255,0.12); }
+.dolap-icerik { margin-top: 12px; display: none; }
+.dolap-icerik.acik { display: block; }
+"""
+
+EFEKT_SCRIPT = """
 var tur = "{{ efekt }}";
 var tuval = document.getElementById("efekt");
 var cizim = tuval.getContext("2d");
@@ -279,6 +169,162 @@ window.addEventListener("resize", function () { boyutla(); olustur(); });
 if (parcalar.length > 0) {
   requestAnimationFrame(dongu);
 }
+"""
+
+EFEKT_HTML = """
+{% if efekt == "gunes" %}
+<div class="gunes-isin"></div>
+<div class="gunes-hale"></div>
+{% endif %}
+<canvas id="efekt"></canvas>
+"""
+
+# ---------------------------------------------------------------------------
+# Sayfa 1: sadece hava durumu
+# ---------------------------------------------------------------------------
+ANA_SABLON = """
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ne Giysem?</title>
+<style>""" + ORTAK_STIL + """</style>
+</head>
+<body class="{{ tema }}">
+""" + EFEKT_HTML + """
+<main>
+<form method="get">
+<div class="satir">
+<input name="sehir" placeholder="&#350;ehir ara..." value="{{ sehir }}">
+<button type="submit">Ara</button>
+</div>
+</form>
+{% if hata %}
+<p class="hata">{{ hata }}</p>
+{% else %}
+<div class="ust">
+<p class="sehir">{{ sehir }}</p>
+<p class="sicaklik">{{ sicaklik }}&deg;</p>
+<p class="durum">{{ durum }}</p>
+<p class="aralik">En yüksek {{ en_yuksek }}&deg; &middot; En düşük {{ en_dusuk }}&deg;</p>
+</div>
+<div class="panel">
+<h2>Saatlik</h2>
+<div class="saatlik">
+{% for s in saatlik %}
+<div><span>{{ s.saat }}</span><b>{{ s.sicaklik }}&deg;</b></div>
+{% endfor %}
+</div>
+</div>
+<div class="panel">
+<div class="bilgiler">
+<span>Hissedilen {{ hissedilen }}&deg;</span>
+<span>Rüzgar {{ ruzgar }} km/s</span>
+<span>Nem %{{ nem }}</span>
+<span>Yağmur %{{ yagmur }}</span>
+</div>
+</div>
+<div class="kombin-dugme-satir">
+<a class="dugme" href="{{ url_for('kombin', sehir=sehir) }}">Bugün ne giysem?</a>
+</div>
+{% endif %}
+</main>
+<script>""" + EFEKT_SCRIPT + """</script>
+</body>
+</html>
+"""
+
+# ---------------------------------------------------------------------------
+# Sayfa 2: kombin önerisi (isteğe bağlı, kullanıcı butona basarsa açılır)
+# ---------------------------------------------------------------------------
+KOMBIN_SABLON = """
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ne Giysem? - Kombin</title>
+<style>""" + ORTAK_STIL + """</style>
+</head>
+<body class="{{ tema }}">
+""" + EFEKT_HTML + """
+<main>
+<a class="geri" href="{{ url_for('anasayfa', sehir=sehir) }}">&larr; Hava durumuna dön</a>
+{% if hata %}
+<p class="hata">{{ hata }}</p>
+{% else %}
+<div class="ust">
+<p class="sehir">{{ sehir }}</p>
+<p class="sicaklik">{{ sicaklik }}&deg;</p>
+<p class="durum">Hissedilen {{ hissedilen }}&deg;</p>
+</div>
+<form method="get" class="panel secim-paneli">
+<input type="hidden" name="sehir" value="{{ sehir }}">
+<label for="cinsiyet">Kime göre</label>
+<select name="cinsiyet" id="cinsiyet" onchange="this.form.submit()">
+{% for deger, etiket in cinsiyetler %}
+<option value="{{ deger }}" {% if deger == cinsiyet %}selected{% endif %}>{{ etiket|safe }}</option>
+{% endfor %}
+</select>
+<label for="amac">Ne için</label>
+<select name="amac" id="amac" onchange="this.form.submit()">
+{% for deger, etiket in amaclar %}
+<option value="{{ deger }}" {% if deger == amac %}selected{% endif %}>{{ etiket|safe }}</option>
+{% endfor %}
+</select>
+</form>
+<div class="panel">
+<h2>Bugün giy</h2>
+<ul id="kombin-liste">
+{% for parca in parcalar %}
+<li>{{ parca }}</li>
+{% endfor %}
+</ul>
+</div>
+
+<button type="button" class="dugme dolap-ac" id="dolap-ac-dugme">Dolabım var, onu da kullanmak istiyorum &darr;</button>
+<div class="panel dolap-icerik" id="dolap-panel">
+<h2>Dolabımdan kombin</h2>
+<div id="dolap-kombin" class="kolaj"></div>
+<button type="button" id="yenile-dugme">Başka kombin öner</button>
+<h2 class="alt-baslik">Kıyafet ekle</h2>
+<div class="dolap-satir">
+<button type="button" id="foto-dugme">Fotoğraf</button>
+<img id="foto-onizleme" class="kucuk" alt="Seçilen fotoğraf" style="display: none;">
+<input id="dolap-ad" maxlength="40" placeholder="İsim (isteğe bağlı)">
+<button type="button" id="ekle-dugme">Ekle</button>
+</div>
+<input type="file" id="dolap-foto" accept="image/*" style="display: none;">
+<div class="dolap-satir">
+<select id="dolap-kategori">
+<option value="dis">Dış giyim</option>
+<option value="ust">Üst</option>
+<option value="alt">Alt</option>
+<option value="ayakkabi">Ayakkabı</option>
+<option value="aksesuar">Aksesuar</option>
+</select>
+<select id="dolap-hava">
+<option value="soguk">Soğuk</option>
+<option value="serin">Serin</option>
+<option value="ilik">Ilık</option>
+<option value="sicak">Sıcak</option>
+</select>
+<select id="dolap-amac">
+<option value="hepsi">Her amaç</option>
+<option value="gunluk">Günlük</option>
+<option value="resmi">Resmi</option>
+<option value="is">İş</option>
+<option value="date">Date</option>
+</select>
+</div>
+<p class="dolap-not">Soğuk: 10° altı, Serin: 10-16°, Ilık: 16-24°, Sıcak: 24° üstü (hissedilen sıcaklık). Fotoğraflar sadece bu tarayıcıda saklanır, hiçbir yere yüklenmez.</p>
+<p id="dolap-mesaj" class="dolap-not"></p>
+<ul id="dolap-liste" class="dolap-liste"></ul>
+</div>
+{% endif %}
+</main>
+<script>""" + EFEKT_SCRIPT + """
 
 {% if not hata %}
 var HAZIR = {{ kombin|tojson }};
@@ -506,6 +552,17 @@ function fotoSecildi(olay) {
 }
 
 if (document.getElementById("dolap-panel")) {
+  document.getElementById("dolap-ac-dugme").addEventListener("click", function () {
+    var panel = document.getElementById("dolap-panel");
+    var acildi = panel.classList.toggle("acik");
+    this.textContent = acildi
+      ? "Dolabımı gizle \\u2191"
+      : "Dolabım var, onu da kullanmak istiyorum \\u2193";
+    if (acildi) {
+      listeyiGoster();
+      kombinuGoster();
+    }
+  });
   document.getElementById("foto-dugme").addEventListener("click", function () {
     document.getElementById("dolap-foto").click();
   });
@@ -517,8 +574,6 @@ if (document.getElementById("dolap-panel")) {
       parcaEkle();
     }
   });
-  listeyiGoster();
-  kombinuGoster();
 }
 </script>
 </body>
@@ -553,6 +608,9 @@ RESMI = {
         "notr": {"ust": "Gömlek", "alt": "Koyu pantolon", "ayakkabi": "Temiz ayakkabı"},
     },
 }
+
+ETIKETLER = [("dis", "Dış giyim"), ("ust", "Üst"), ("alt", "Alt"), ("ayakkabi", "Ayakkabı"), ("aksesuar", "Aksesuar")]
+
 
 def oneri_ver(his, yagmur, ruzgar, cinsiyet, amac):
     if his < 0:
@@ -592,7 +650,6 @@ def oneri_ver(his, yagmur, ruzgar, cinsiyet, amac):
         "aksesuar": ", ".join(aksesuar)
     }
 
-ETIKETLER = [("dis", "Dış giyim"), ("ust", "Üst"), ("alt", "Alt"), ("ayakkabi", "Ayakkabı"), ("aksesuar", "Aksesuar")]
 
 def kombin_listesi(kombin):
     liste = []
@@ -600,6 +657,7 @@ def kombin_listesi(kombin):
         if kombin[anahtar] != "":
             liste.append(etiket + ": " + kombin[anahtar])
     return liste
+
 
 def durum_bul(kod):
     if kod == 0:
@@ -614,6 +672,7 @@ def durum_bul(kod):
         return "Gök gürültülü fırtına", "yagmur"
     return "Bulutlu", "bulut"
 
+
 def api_getir(adres, parametreler):
     try:
         cevap = requests.get(adres, params=parametreler, timeout=10)
@@ -622,42 +681,25 @@ def api_getir(adres, parametreler):
     except requests.exceptions.RequestException:
         return None
 
-def hata_sayfasi(sehir, mesaj):
-    return render_template_string(
-        SABLON,
-        sehir=sehir,
-        hata=mesaj,
-        tema="bulut",
-        efekt="",
-        cinsiyet=request.args.get("cinsiyet", "notr"),
-        amac=request.args.get("amac", "gunluk"),
-        cinsiyetler=CINSIYETLER,
-        amaclar=AMACLAR
-    )
 
-@app.route("/")
-def anasayfa():
-    sehir = request.args.get("sehir", "Istanbul").strip()
-    if sehir == "":
-        sehir = "Istanbul"
-
+def hava_verisi_al(sehir):
+    """Şehir adından konum + hava durumu verisi döner.
+    Dönüş: (veri_sozlugu, hata_mesaji). Hata varsa veri_sozlugu None olur."""
     konum_veri = api_getir(
         "https://geocoding-api.open-meteo.com/v1/search",
         {"name": sehir, "count": 1, "language": "tr"}
     )
     if konum_veri is None:
-        return hata_sayfasi(sehir, "Konum servisine ulaşılamadı. Lütfen biraz sonra tekrar dene.")
+        return None, "Konum servisine ulaşılamadı. Lütfen biraz sonra tekrar dene."
     if "results" not in konum_veri:
-        return hata_sayfasi(sehir, f"'{sehir}' adında bir şehir bulunamadı.")
+        return None, f"'{sehir}' adında bir şehir bulunamadı."
     ilk_sonuc = konum_veri["results"][0]
-    enlem = ilk_sonuc["latitude"]
-    boylam = ilk_sonuc["longitude"]
 
     veri = api_getir(
         "https://api.open-meteo.com/v1/forecast",
         {
-            "latitude": enlem,
-            "longitude": boylam,
+            "latitude": ilk_sonuc["latitude"],
+            "longitude": ilk_sonuc["longitude"],
             "current": "temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day",
             "hourly": "temperature_2m",
             "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max",
@@ -665,16 +707,10 @@ def anasayfa():
         }
     )
     if veri is None:
-        return hata_sayfasi(sehir, "Hava durumu servisine ulaşılamadı. Lütfen biraz sonra tekrar dene.")
+        return None, "Hava durumu servisine ulaşılamadı. Lütfen biraz sonra tekrar dene."
+
     simdi = veri["current"]
     gun = veri["daily"]
-
-    hissedilen = round(simdi["apparent_temperature"])
-    yagmur = gun["precipitation_probability_max"][0] or 0
-    ruzgar = simdi["wind_speed_10m"]
-    cinsiyet = request.args.get("cinsiyet", "notr")
-    amac = request.args.get("amac", "gunluk")
-
     durum, tema = durum_bul(simdi["weather_code"])
     if tema in ("yagmur", "kar"):
         efekt = tema
@@ -699,30 +735,52 @@ def anasayfa():
     for i in range(baslangic, baslangic + 6):
         saatlik.append({"saat": saatler[i][11:16], "sicaklik": round(sicakliklar[i])})
 
-    kombin = oneri_ver(hissedilen, yagmur, ruzgar, cinsiyet, amac)
+    return {
+        "sehir": ilk_sonuc["name"],
+        "tema": tema,
+        "efekt": efekt,
+        "durum": durum,
+        "sicaklik": round(simdi["temperature_2m"]),
+        "hissedilen": round(simdi["apparent_temperature"]),
+        "en_dusuk": round(gun["temperature_2m_min"][0]),
+        "en_yuksek": round(gun["temperature_2m_max"][0]),
+        "nem": simdi["relative_humidity_2m"],
+        "ruzgar": simdi["wind_speed_10m"],
+        "yagmur": gun["precipitation_probability_max"][0] or 0,
+        "saatlik": saatlik,
+    }, None
 
+
+@app.route("/")
+def anasayfa():
+    sehir = request.args.get("sehir", "Istanbul").strip() or "Istanbul"
+    veri, hata = hava_verisi_al(sehir)
+    if hata:
+        return render_template_string(ANA_SABLON, sehir=sehir, hata=hata, tema="bulut", efekt="")
+    return render_template_string(ANA_SABLON, hata=None, **veri)
+
+
+@app.route("/kombin")
+def kombin():
+    sehir = request.args.get("sehir", "Istanbul").strip() or "Istanbul"
+    cinsiyet = request.args.get("cinsiyet", "notr")
+    amac = request.args.get("amac", "gunluk")
+
+    veri, hata = hava_verisi_al(sehir)
+    if hata:
+        return render_template_string(
+            KOMBIN_SABLON, sehir=sehir, hata=hata, tema="bulut", efekt="",
+            cinsiyet=cinsiyet, amac=amac, cinsiyetler=CINSIYETLER, amaclar=AMACLAR
+        )
+
+    kombin_sozlugu = oneri_ver(veri["hissedilen"], veri["yagmur"], veri["ruzgar"], cinsiyet, amac)
     return render_template_string(
-        SABLON,
-        sehir=ilk_sonuc["name"],
-        hata=None,
-        tema=tema,
-        efekt=efekt,
-        durum=durum,
-        sicaklik=round(simdi["temperature_2m"]),
-        hissedilen=hissedilen,
-        en_dusuk=round(gun["temperature_2m_min"][0]),
-        en_yuksek=round(gun["temperature_2m_max"][0]),
-        nem=simdi["relative_humidity_2m"],
-        ruzgar=ruzgar,
-        yagmur=yagmur,
-        parcalar=kombin_listesi(kombin),
-        kombin=kombin,
-        saatlik=saatlik,
-        cinsiyet=cinsiyet,
-        amac=amac,
-        cinsiyetler=CINSIYETLER,
-        amaclar=AMACLAR
+        KOMBIN_SABLON, hata=None, **veri,
+        cinsiyet=cinsiyet, amac=amac,
+        parcalar=kombin_listesi(kombin_sozlugu), kombin=kombin_sozlugu,
+        cinsiyetler=CINSIYETLER, amaclar=AMACLAR
     )
+
 
 if __name__ == "__main__":
     app.run(debug=False)
