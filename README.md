@@ -1,108 +1,40 @@
-**# Ne Giysem? 🌤️**
+# Ne Giysem?
 
+Şehir adını yaz, güncel hava durumuna göre ne giyeceğini öğren.
 
+**Canlı demo:** https://ne-giysem-theta.vercel.app
 
-**Aradığın şehrin hava durumuna göre ne giyeceğini öneren küçük bir web uygulaması.**
+## Özellikler
 
+- Şehir arama ve güncel sıcaklık, hissedilen sıcaklık, rüzgâr, nem
+- Saatlik tahmin ve günün en yüksek/en düşük sıcaklığı
+- Hava durumuna göre değişen gökyüzü (güneş, bulut, yağmur, kar, gece)
+- Cinsiyet ve amaca (günlük, resmi, iş, date) göre kombin önerisi
+- İnternet ya da servis hatasında çökmeyen hata yönetimi
 
+## Nasıl çalışıyor?
 
-**🔗 Canlı link: https://ne-giysem-theta.vercel.app**
+1. Kullanıcının yazdığı şehir adı Open-Meteo Geocoding API ile enlem ve boylama çevrilir.
+2. Bu koordinatlarla Open-Meteo Forecast API'den hava durumu alınır.
+3. Sıcaklık, yağmur ihtimali ve rüzgâra göre kurallara dayalı bir kombin oluşturulur.
 
+API anahtarı gerekmez.
 
+## Kullanılan teknolojiler
 
-**## Ne yapıyor?**
+Python, Flask, requests, HTML/CSS, JavaScript (canvas animasyonları), Open-Meteo API, Git/GitHub, Vercel
 
+## Kendi bilgisayarında çalıştırmak için
 
+    py -V:3.14 -m venv venv
+    .\venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    python app.py
 
-**- Şehir arıyorsun, güncel ve hissedilen sıcaklığı gösteriyor**
+Sonra tarayıcıda http://127.0.0.1:5000 adresini aç.
 
-**- Günün en yüksek ve en düşük sıcaklığını gösteriyor**
+## Planlar
 
-**- Saatlik hava tahmini veriyor**
-
-**- Yağmur, rüzgar ve nem oranını gösteriyor**
-
-**- Cinsiyet ve gideceğin yere göre (günlük, resmi, iş, date) kombin öneriyor**
-
-**- Hava durumuna göre arka plan ve animasyon değişiyor**
-
-
-
-**## Kullanılan teknolojiler**
-
-
-
-**- Python ve Flask**
-
-**- Open-Meteo API (şehir arama ve hava durumu, anahtar gerektirmiyor)**
-
-**- GitHub ve Vercel (yayın)**
-
-
-
-**## Hata yönetimi**
-
-
-
-**API 10 saniye içinde cevap vermezse ya da bağlantı koparsa, try/except hatayı yakalar ve kullanıcıya anlaşılır bir Türkçe mesaj gösterir. Şehir boş bırakılırsa varsayılan olarak İstanbul açılır.**
-
-
-
-**## Nasıl çalıştırılır? (Windows)**
-
-
-
-**1. Projeyi indir ve klasörüne gir**
-
-**2. Sanal ortam oluştur:**
-
-
-
-&#x20;   **python -m venv venv**
-
-
-
-**3. Sanal ortamı aç:**
-
-
-
-&#x20;   **venv\\Scripts\\activate**
-
-
-
-**4. Gerekli paketleri kur:**
-
-
-
-&#x20;   **pip install -r requirements.txt**
-
-
-
-**5. Uygulamayı başlat:**
-
-
-
-&#x20;   **python app.py**
-
-
-
-**6. Terminalde yazan adresi tarayıcıda aç**
-
-
-
-**## Planlanan**
-
-
-
-**- Kullanıcının kendi dolabını eklemesi, böylece kombin önerilerinin kişiselleşmesi**
-
-**- Telefonda uygulama gibi açılma (PWA)**
-
-
-
-**## Geliştirme süreci**
-
-
-
-**Bu projeyi öğrenirken yapay zeka desteğiyle geliştirdim. Kodu satır satır anlayarak ilerledim, hataları kendim test edip düzelttim.**
-
+- Kullanıcının kendi dolabını ekleyebilmesi
+- Daha gelişmiş animasyonlar
+- Daha fazla kombin çeşidi
