@@ -62,6 +62,24 @@ li { list-style: none; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.
 .gunes-isin { position: fixed; top: -280px; right: -280px; width: 700px; height: 700px; border-radius: 50%; pointer-events: none; z-index: 0; background: repeating-conic-gradient(rgba(255,244,180,0.30) 0deg 5deg, rgba(255,244,180,0) 5deg 16deg); -webkit-mask-image: radial-gradient(circle closest-side, black 12%, transparent 100%); mask-image: radial-gradient(circle closest-side, black 12%, transparent 100%); animation: don 70s linear infinite; }
 @keyframes nefes { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 @keyframes don { to { transform: rotate(360deg); } }
+.dolap-satir { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+.dolap-satir select { min-width: 0; padding: 9px 10px; font-size: 14px; }
+#dolap-ad { flex: 1; min-width: 0; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 10px 14px; font-size: 16px; }
+#ekle-dugme, #foto-dugme { flex: none; }
+.dolap-not { font-size: 12px; opacity: 0.75; margin: 4px 0 0 0; min-height: 16px; }
+.dolap-liste { margin-top: 12px; }
+.dolap-liste li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; padding: 8px 0; }
+.dolap-liste li .sol { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.dolap-liste small { display: block; font-size: 12px; opacity: 0.75; }
+.kucuk { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; background: rgba(255,255,255,0.2); }
+.sil { padding: 4px 12px; font-size: 13px; flex: none; }
+.kolaj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.kutu { position: relative; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px 6px 22px 6px; font-size: 13px; }
+.kutu img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.kutu .etiket { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 7px; font-size: 11px; text-align: left; background: rgba(0,0,0,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kutu.hazir { opacity: 0.7; border: 1px dashed rgba(255,255,255,0.5); }
+.dolap-bos { font-size: 14px; opacity: 0.8; }
+.alt-baslik { margin-top: 18px !important; }
 </style>
 </head>
 <body class="{{ tema }}">
@@ -120,6 +138,44 @@ li { list-style: none; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.
 <span>Nem %{{ nem }}</span>
 <span>Yağmur %{{ yagmur }}</span>
 </div>
+</div>
+<div class="panel" id="dolap-panel">
+<h2>Dolabımdan kombin</h2>
+<div id="dolap-kombin" class="kolaj"></div>
+<button type="button" id="yenile-dugme">Başka kombin öner</button>
+<h2 class="alt-baslik">Kıyafet ekle</h2>
+<div class="dolap-satir">
+<button type="button" id="foto-dugme">Fotoğraf</button>
+<img id="foto-onizleme" class="kucuk" alt="Seçilen fotoğraf" style="display: none;">
+<input id="dolap-ad" maxlength="40" placeholder="İsim (isteğe bağlı)">
+<button type="button" id="ekle-dugme">Ekle</button>
+</div>
+<input type="file" id="dolap-foto" accept="image/*" style="display: none;">
+<div class="dolap-satir">
+<select id="dolap-kategori">
+<option value="dis">Dış giyim</option>
+<option value="ust">Üst</option>
+<option value="alt">Alt</option>
+<option value="ayakkabi">Ayakkabı</option>
+<option value="aksesuar">Aksesuar</option>
+</select>
+<select id="dolap-hava">
+<option value="soguk">Soğuk</option>
+<option value="serin">Serin</option>
+<option value="ilik">Ilık</option>
+<option value="sicak">Sıcak</option>
+</select>
+<select id="dolap-amac">
+<option value="hepsi">Her amaç</option>
+<option value="gunluk">Günlük</option>
+<option value="resmi">Resmi</option>
+<option value="is">İş</option>
+<option value="date">Date</option>
+</select>
+</div>
+<p class="dolap-not">Soğuk: 10° altı, Serin: 10-16°, Ilık: 16-24°, Sıcak: 24° üstü (hissedilen sıcaklık). Fotoğraflar sadece bu tarayıcıda saklanır, hiçbir yere yüklenmez.</p>
+<p id="dolap-mesaj" class="dolap-not"></p>
+<ul id="dolap-liste" class="dolap-liste"></ul>
 </div>
 {% endif %}
 </main>
@@ -223,6 +279,247 @@ window.addEventListener("resize", function () { boyutla(); olustur(); });
 if (parcalar.length > 0) {
   requestAnimationFrame(dongu);
 }
+
+{% if not hata %}
+var HAZIR = {{ kombin|tojson }};
+var HISSEDILEN = {{ hissedilen|tojson }};
+var AMAC = {{ amac|tojson }};
+{% endif %}
+
+var DOLAP_ANAHTAR = "ne-giysem-dolap";
+var KATEGORILER = { dis: "Dış giyim", ust: "Üst", alt: "Alt", ayakkabi: "Ayakkabı", aksesuar: "Aksesuar" };
+var HAVALAR = { soguk: "Soğuk", serin: "Serin", ilik: "Ilık", sicak: "Sıcak" };
+var AMAC_ADLARI = { hepsi: "Her amaç", gunluk: "Günlük", resmi: "Resmi", is: "İş", date: "Date" };
+var secilenFoto = "";
+
+function dolabiOku() {
+  try {
+    var ham = localStorage.getItem(DOLAP_ANAHTAR);
+    if (ham) {
+      return JSON.parse(ham);
+    }
+  } catch (hata) {
+  }
+  return [];
+}
+
+function dolabiKaydet(liste) {
+  try {
+    localStorage.setItem(DOLAP_ANAHTAR, JSON.stringify(liste));
+    return true;
+  } catch (hata) {
+    return false;
+  }
+}
+
+function mesajVer(yazi) {
+  document.getElementById("dolap-mesaj").textContent = yazi;
+}
+
+function fotoGecerliMi(foto) {
+  return typeof foto == "string" && foto.indexOf("data:image/") == 0;
+}
+
+function havaBandi(derece) {
+  if (derece < 10) { return "soguk"; }
+  if (derece < 16) { return "serin"; }
+  if (derece < 24) { return "ilik"; }
+  return "sicak";
+}
+
+function fotoKucult(dosya, bitince) {
+  var okuyucu = new FileReader();
+  okuyucu.onload = function () {
+    var resim = new Image();
+    resim.onload = function () {
+      var oran = Math.min(1, 240 / Math.max(resim.width, resim.height));
+      var genislik = Math.round(resim.width * oran);
+      var yukseklik = Math.round(resim.height * oran);
+      var kucukTuval = document.createElement("canvas");
+      kucukTuval.width = genislik;
+      kucukTuval.height = yukseklik;
+      var kalem = kucukTuval.getContext("2d");
+      kalem.fillStyle = "white";
+      kalem.fillRect(0, 0, genislik, yukseklik);
+      kalem.drawImage(resim, 0, 0, genislik, yukseklik);
+      bitince(kucukTuval.toDataURL("image/jpeg", 0.8));
+    };
+    resim.onerror = function () { bitince(""); };
+    resim.src = okuyucu.result;
+  };
+  okuyucu.onerror = function () { bitince(""); };
+  okuyucu.readAsDataURL(dosya);
+}
+
+function kombinOlustur() {
+  var dolap = dolabiOku();
+  var bant = havaBandi(HISSEDILEN);
+  var kategoriler = ["dis", "ust", "alt", "ayakkabi", "aksesuar"];
+  var sonuc = [];
+  for (var k = 0; k < kategoriler.length; k++) {
+    var kat = kategoriler[k];
+    var adaylar = dolap.filter(function (parca) {
+      return parca.kategori == kat && parca.hava == bant && (parca.amac == "hepsi" || parca.amac == AMAC);
+    });
+    if (adaylar.length > 0) {
+      var secilen = adaylar[Math.floor(Math.random() * adaylar.length)];
+      sonuc.push({ etiket: KATEGORILER[kat], metin: secilen.ad, foto: secilen.foto, dolaptan: true });
+    } else if (HAZIR[kat] != "") {
+      sonuc.push({ etiket: KATEGORILER[kat], metin: HAZIR[kat], foto: "", dolaptan: false });
+    }
+  }
+  return sonuc;
+}
+
+function kutuYap(oge) {
+  var kutu = document.createElement("div");
+  kutu.className = oge.dolaptan ? "kutu" : "kutu hazir";
+  var etiket = document.createElement("div");
+  etiket.className = "etiket";
+  if (fotoGecerliMi(oge.foto)) {
+    var resim = document.createElement("img");
+    resim.src = oge.foto;
+    resim.alt = oge.metin || oge.etiket;
+    kutu.appendChild(resim);
+    etiket.textContent = oge.metin ? oge.etiket + ": " + oge.metin : oge.etiket;
+  } else {
+    var yazi = document.createElement("span");
+    yazi.textContent = oge.metin;
+    kutu.appendChild(yazi);
+    etiket.textContent = oge.etiket;
+  }
+  kutu.appendChild(etiket);
+  return kutu;
+}
+
+function kombinuGoster() {
+  var kutu = document.getElementById("dolap-kombin");
+  kutu.innerHTML = "";
+  var sonuc = kombinOlustur();
+  for (var s = 0; s < sonuc.length; s++) {
+    kutu.appendChild(kutuYap(sonuc[s]));
+  }
+}
+
+function listeyiGoster() {
+  var kutu = document.getElementById("dolap-liste");
+  kutu.innerHTML = "";
+  var dolap = dolabiOku();
+  if (dolap.length == 0) {
+    var bos = document.createElement("li");
+    bos.className = "dolap-bos";
+    bos.textContent = "Dolabın şimdilik boş. Yukarıdan kıyafet ekleyebilirsin.";
+    kutu.appendChild(bos);
+    return;
+  }
+  dolap.forEach(function (parca) {
+    var satir = document.createElement("li");
+    var sol = document.createElement("div");
+    sol.className = "sol";
+    if (fotoGecerliMi(parca.foto)) {
+      var kucuk = document.createElement("img");
+      kucuk.className = "kucuk";
+      kucuk.src = parca.foto;
+      kucuk.alt = parca.ad || KATEGORILER[parca.kategori];
+      sol.appendChild(kucuk);
+    }
+    var yazi = document.createElement("span");
+    yazi.textContent = parca.ad || KATEGORILER[parca.kategori];
+    var alt = document.createElement("small");
+    alt.textContent = KATEGORILER[parca.kategori] + " · " + HAVALAR[parca.hava] + " · " + AMAC_ADLARI[parca.amac];
+    yazi.appendChild(alt);
+    sol.appendChild(yazi);
+    var sil = document.createElement("button");
+    sil.type = "button";
+    sil.className = "sil";
+    sil.textContent = "Sil";
+    sil.addEventListener("click", function () {
+      var kalan = dolabiOku().filter(function (p) { return p.id != parca.id; });
+      dolabiKaydet(kalan);
+      listeyiGoster();
+      kombinuGoster();
+    });
+    satir.appendChild(sol);
+    satir.appendChild(sil);
+    kutu.appendChild(satir);
+  });
+}
+
+function formuTemizle() {
+  document.getElementById("dolap-ad").value = "";
+  document.getElementById("dolap-foto").value = "";
+  document.getElementById("foto-onizleme").style.display = "none";
+  secilenFoto = "";
+}
+
+function parcaEkle() {
+  var alan = document.getElementById("dolap-ad");
+  var ad = alan.value.trim();
+  if (ad == "" && secilenFoto == "") {
+    alan.placeholder = "Fotoğraf seç ya da isim yaz";
+    alan.focus();
+    return;
+  }
+  var dolap = dolabiOku();
+  if (dolap.length >= 100) {
+    mesajVer("Dolap dolu (en fazla 100 parça).");
+    return;
+  }
+  dolap.push({
+    id: Date.now() + "-" + Math.floor(Math.random() * 100000),
+    ad: ad,
+    foto: secilenFoto,
+    kategori: document.getElementById("dolap-kategori").value,
+    hava: document.getElementById("dolap-hava").value,
+    amac: document.getElementById("dolap-amac").value
+  });
+  if (!dolabiKaydet(dolap)) {
+    mesajVer("Kaydedilemedi: tarayıcı hafızası dolu ya da kapalı.");
+    return;
+  }
+  mesajVer("");
+  formuTemizle();
+  listeyiGoster();
+  kombinuGoster();
+}
+
+function fotoSecildi(olay) {
+  var dosya = olay.target.files[0];
+  if (!dosya) {
+    return;
+  }
+  if (dosya.type.indexOf("image/") != 0) {
+    mesajVer("Lütfen bir fotoğraf dosyası seç.");
+    return;
+  }
+  fotoKucult(dosya, function (sonuc) {
+    if (sonuc == "") {
+      mesajVer("Fotoğraf okunamadı, başka bir tane dene.");
+      return;
+    }
+    secilenFoto = sonuc;
+    var onizleme = document.getElementById("foto-onizleme");
+    onizleme.src = sonuc;
+    onizleme.style.display = "block";
+    mesajVer("");
+  });
+}
+
+if (document.getElementById("dolap-panel")) {
+  document.getElementById("foto-dugme").addEventListener("click", function () {
+    document.getElementById("dolap-foto").click();
+  });
+  document.getElementById("dolap-foto").addEventListener("change", fotoSecildi);
+  document.getElementById("ekle-dugme").addEventListener("click", parcaEkle);
+  document.getElementById("yenile-dugme").addEventListener("click", kombinuGoster);
+  document.getElementById("dolap-ad").addEventListener("keydown", function (olay) {
+    if (olay.key == "Enter") {
+      parcaEkle();
+    }
+  });
+  listeyiGoster();
+  kombinuGoster();
+}
 </script>
 </body>
 </html>
@@ -287,15 +584,22 @@ def oneri_ver(his, yagmur, ruzgar, cinsiyet, amac):
     if ruzgar > 30:
         aksesuar.append("Rüzgarlık")
 
-    kombin = []
-    if dis != "":
-        kombin.append("Dış giyim: " + dis)
-    kombin.append("Üst: " + ust)
-    kombin.append("Alt: " + alt)
-    kombin.append("Ayakkabı: " + ayakkabi)
-    if len(aksesuar) > 0:
-        kombin.append("Aksesuar: " + ", ".join(aksesuar))
-    return kombin
+    return {
+        "dis": dis,
+        "ust": ust,
+        "alt": alt,
+        "ayakkabi": ayakkabi,
+        "aksesuar": ", ".join(aksesuar)
+    }
+
+ETIKETLER = [("dis", "Dış giyim"), ("ust", "Üst"), ("alt", "Alt"), ("ayakkabi", "Ayakkabı"), ("aksesuar", "Aksesuar")]
+
+def kombin_listesi(kombin):
+    liste = []
+    for anahtar, etiket in ETIKETLER:
+        if kombin[anahtar] != "":
+            liste.append(etiket + ": " + kombin[anahtar])
+    return liste
 
 def durum_bul(kod):
     if kod == 0:
@@ -395,6 +699,8 @@ def anasayfa():
     for i in range(baslangic, baslangic + 6):
         saatlik.append({"saat": saatler[i][11:16], "sicaklik": round(sicakliklar[i])})
 
+    kombin = oneri_ver(hissedilen, yagmur, ruzgar, cinsiyet, amac)
+
     return render_template_string(
         SABLON,
         sehir=ilk_sonuc["name"],
@@ -409,7 +715,8 @@ def anasayfa():
         nem=simdi["relative_humidity_2m"],
         ruzgar=ruzgar,
         yagmur=yagmur,
-        parcalar=oneri_ver(hissedilen, yagmur, ruzgar, cinsiyet, amac),
+        parcalar=kombin_listesi(kombin),
+        kombin=kombin,
         saatlik=saatlik,
         cinsiyet=cinsiyet,
         amac=amac,
