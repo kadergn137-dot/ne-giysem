@@ -1,6 +1,8 @@
 from flask import Flask, request, render_template_string, redirect, url_for
 import requests
 
+import katalog
+
 app = Flask(__name__)
 
 
@@ -67,6 +69,35 @@ li { list-style: none; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.
 .dolap-ac { width: 100%; text-align: left; margin-top: 4px; background: rgba(255,255,255,0.12); }
 .dolap-icerik { margin-top: 12px; display: none; }
 .dolap-icerik.acik { display: block; }
+.panel-ust { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.panel-ust h2 { margin: 0; }
+.kucuk-dugme { padding: 6px 14px; font-size: 13px; white-space: nowrap; flex: none; }
+.hazir-izgara { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hazir-kutu { background: rgba(255,255,255,0.14); border-radius: 14px; padding: 10px 6px 8px; text-align: center; }
+.hazir-kutu svg { width: 100%; height: auto; display: block; }
+.hazir-kutu span { display: block; font-size: 12px; margin-top: 6px; line-height: 1.25; }
+.hazir-bos { grid-column: 1 / -1; font-size: 14px; opacity: 0.8; text-align: center; padding: 10px 0; }
+.mini-svg { width: 44px; height: 44px; flex: none; }
+.mini-svg svg { width: 100%; height: 100%; display: block; }
+.dolap-satir { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+.dolap-satir select { min-width: 0; padding: 9px 10px; font-size: 14px; }
+#dolap-ad { flex: 1; min-width: 0; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 10px 14px; font-size: 16px; }
+#ekle-dugme, #foto-dugme { flex: none; }
+.dolap-not { font-size: 12px; opacity: 0.75; margin: 4px 0 0 0; min-height: 16px; }
+.dolap-liste { margin-top: 12px; }
+.dolap-liste li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; padding: 8px 0; }
+.dolap-liste li .sol { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.dolap-liste small { display: block; font-size: 12px; opacity: 0.75; }
+.kucuk { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; background: rgba(255,255,255,0.2); }
+.sil { padding: 4px 12px; font-size: 13px; flex: none; }
+.kolaj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.kutu { position: relative; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px 6px 22px 6px; font-size: 13px; }
+.kutu img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.kutu .mini-svg { width: 60%; height: 60%; }
+.kutu .etiket { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 7px; font-size: 11px; text-align: left; background: rgba(0,0,0,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kutu.hazir { opacity: 0.7; border: 1px dashed rgba(255,255,255,0.5); }
+.dolap-bos { font-size: 14px; opacity: 0.8; }
+.alt-baslik { margin-top: 18px !important; }
 """
 
 EFEKT_SCRIPT = """
@@ -275,12 +306,20 @@ KOMBIN_SABLON = """
 </select>
 </form>
 <div class="panel">
+<div class="panel-ust">
 <h2>Bugün giy</h2>
-<ul id="kombin-liste">
-{% for parca in parcalar %}
-<li>{{ parca }}</li>
+<a class="dugme kucuk-dugme" href="{{ url_for('kombin', sehir=sehir, cinsiyet=cinsiyet, amac=amac) }}">Başka kombin öner</a>
+</div>
+<div class="hazir-izgara">
+{% for parca in hazir_kombin %}
+<div class="hazir-kutu">
+{{ parca.svg|safe }}
+<span>{{ parca.ad }}</span>
+</div>
+{% else %}
+<p class="hazir-bos">Bu hava ve seçim için katalogda uygun parça bulunamadı.</p>
 {% endfor %}
-</ul>
+</div>
 </div>
 
 <button type="button" class="dugme dolap-ac" id="dolap-ac-dugme">Dolabım var, onu da kullanmak istiyorum &darr;</button>
@@ -327,7 +366,7 @@ KOMBIN_SABLON = """
 <script>""" + EFEKT_SCRIPT + """
 
 {% if not hata %}
-var HAZIR = {{ kombin|tojson }};
+var HAZIR = {{ hazir_kategori|tojson }};
 var HISSEDILEN = {{ hissedilen|tojson }};
 var AMAC = {{ amac|tojson }};
 {% endif %}
@@ -409,9 +448,9 @@ function kombinOlustur() {
     });
     if (adaylar.length > 0) {
       var secilen = adaylar[Math.floor(Math.random() * adaylar.length)];
-      sonuc.push({ etiket: KATEGORILER[kat], metin: secilen.ad, foto: secilen.foto, dolaptan: true });
-    } else if (HAZIR[kat] != "") {
-      sonuc.push({ etiket: KATEGORILER[kat], metin: HAZIR[kat], foto: "", dolaptan: false });
+      sonuc.push({ etiket: KATEGORILER[kat], metin: secilen.ad, foto: secilen.foto, svg: "", dolaptan: true });
+    } else if (HAZIR[kat]) {
+      sonuc.push({ etiket: KATEGORILER[kat], metin: HAZIR[kat].ad, foto: "", svg: HAZIR[kat].svg, dolaptan: false });
     }
   }
   return sonuc;
@@ -427,6 +466,12 @@ function kutuYap(oge) {
     resim.src = oge.foto;
     resim.alt = oge.metin || oge.etiket;
     kutu.appendChild(resim);
+    etiket.textContent = oge.metin ? oge.etiket + ": " + oge.metin : oge.etiket;
+  } else if (oge.svg) {
+    var sarmal = document.createElement("div");
+    sarmal.className = "mini-svg";
+    sarmal.innerHTML = oge.svg;
+    kutu.appendChild(sarmal);
     etiket.textContent = oge.metin ? oge.etiket + ": " + oge.metin : oge.etiket;
   } else {
     var yazi = document.createElement("span");
@@ -583,81 +628,6 @@ if (document.getElementById("dolap-panel")) {
 CINSIYETLER = [("notr", "Belirtmek istemiyorum"), ("kadin", "Kadın"), ("erkek", "Erkek")]
 AMACLAR = [("gunluk", "Günlük"), ("resmi", "Resmi"), ("is", "İş"), ("date", "Date")]
 
-BANT = [
-    {"dis": "Kalın mont", "ust": "Kazak ve termal iç giyim", "alt": "Kalın pantolon", "ayakkabi": "Bot", "aksesuar": ["Atkı", "Bere", "Eldiven"]},
-    {"dis": "Mont", "ust": "Kazak", "alt": "Kalın pantolon", "ayakkabi": "Bot veya spor ayakkabı", "aksesuar": ["Atkı"]},
-    {"dis": "İnce mont veya hırka", "ust": "Uzun kollu üst", "alt": "Kot pantolon", "ayakkabi": "Spor ayakkabı", "aksesuar": []},
-    {"dis": "İnce ceket", "ust": "Tişört", "alt": "Rahat pantolon", "ayakkabi": "Spor ayakkabı", "aksesuar": []},
-    {"dis": "", "ust": "Tişört", "alt": "Şort veya ince pantolon", "ayakkabi": "Sandalet veya hafif ayakkabı", "aksesuar": ["Güneş gözlüğü", "Şapka"]},
-]
-
-RESMI = {
-    "resmi": {
-        "kadin": {"ust": "Bluz veya resmi gömlek", "alt": "Kumaş pantolon veya elbise", "ayakkabi": "Babet veya topuklu"},
-        "erkek": {"ust": "Gömlek", "alt": "Kumaş pantolon", "ayakkabi": "Klasik ayakkabı"},
-        "notr": {"ust": "Gömlek", "alt": "Kumaş pantolon", "ayakkabi": "Ayakkabı"},
-    },
-    "is": {
-        "kadin": {"ust": "Gömlek veya bluz", "alt": "Kumaş pantolon veya etek", "ayakkabi": "Kapalı babet"},
-        "erkek": {"ust": "Gömlek", "alt": "Kumaş pantolon", "ayakkabi": "Klasik ayakkabı"},
-        "notr": {"ust": "Gömlek", "alt": "Kumaş pantolon", "ayakkabi": "Ayakkabı"},
-    },
-    "date": {
-        "kadin": {"ust": "Zarif bluz veya elbise", "alt": "Pantolon veya etek", "ayakkabi": "Topuklu veya zarif bot"},
-        "erkek": {"ust": "Gömlek", "alt": "Koyu pantolon", "ayakkabi": "Temiz deri ayakkabı"},
-        "notr": {"ust": "Gömlek", "alt": "Koyu pantolon", "ayakkabi": "Temiz ayakkabı"},
-    },
-}
-
-ETIKETLER = [("dis", "Dış giyim"), ("ust", "Üst"), ("alt", "Alt"), ("ayakkabi", "Ayakkabı"), ("aksesuar", "Aksesuar")]
-
-
-def oneri_ver(his, yagmur, ruzgar, cinsiyet, amac):
-    if his < 0:
-        b = BANT[0]
-    elif his < 10:
-        b = BANT[1]
-    elif his < 16:
-        b = BANT[2]
-    elif his < 24:
-        b = BANT[3]
-    else:
-        b = BANT[4]
-
-    dis = b["dis"]
-    ust = b["ust"]
-    alt = b["alt"]
-    ayakkabi = b["ayakkabi"]
-    aksesuar = list(b["aksesuar"])
-
-    if amac in RESMI:
-        secim = RESMI[amac].get(cinsiyet, RESMI[amac]["notr"])
-        ust = secim["ust"]
-        alt = secim["alt"]
-        ayakkabi = secim["ayakkabi"]
-
-    if yagmur >= 50:
-        ayakkabi = "Su geçirmez ayakkabı"
-        aksesuar.append("Şemsiye")
-    if ruzgar > 30:
-        aksesuar.append("Rüzgarlık")
-
-    return {
-        "dis": dis,
-        "ust": ust,
-        "alt": alt,
-        "ayakkabi": ayakkabi,
-        "aksesuar": ", ".join(aksesuar)
-    }
-
-
-def kombin_listesi(kombin):
-    liste = []
-    for anahtar, etiket in ETIKETLER:
-        if kombin[anahtar] != "":
-            liste.append(etiket + ": " + kombin[anahtar])
-    return liste
-
 
 def durum_bul(kod):
     if kod == 0:
@@ -773,11 +743,18 @@ def kombin():
             cinsiyet=cinsiyet, amac=amac, cinsiyetler=CINSIYETLER, amaclar=AMACLAR
         )
 
-    kombin_sozlugu = oneri_ver(veri["hissedilen"], veri["yagmur"], veri["ruzgar"], cinsiyet, amac)
+    hazir_kombin = katalog.kombin_sec(veri["hissedilen"], amac, cinsiyet, veri["yagmur"])
+
+    hazir_kategori = {}
+    for parca in hazir_kombin:
+        hazir_kategori.setdefault(parca["kategori"], {"ad": parca["ad"], "svg": parca["svg"]})
+    for kat in ("dis", "ust", "alt", "ayakkabi", "aksesuar"):
+        hazir_kategori.setdefault(kat, None)
+
     return render_template_string(
         KOMBIN_SABLON, hata=None, **veri,
         cinsiyet=cinsiyet, amac=amac,
-        parcalar=kombin_listesi(kombin_sozlugu), kombin=kombin_sozlugu,
+        hazir_kombin=hazir_kombin, hazir_kategori=hazir_kategori,
         cinsiyetler=CINSIYETLER, amaclar=AMACLAR
     )
 
