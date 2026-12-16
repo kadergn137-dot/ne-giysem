@@ -1,0 +1,31 @@
+{% macro ikon(ad) -%}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ {"sun":"M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0","moon":"M20.8 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 10.8 11Z","screen":"M3 4h18v13H3zM12 17v4m-4 0h8","grid":"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z","compass":"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M16 8l-2 6-6 2 2-6z","save":"M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z","right":"M4 12h16m-6-6 6 6-6 6","left":"M20 12H4m6-6-6 6 6 6","close":"M5 5l14 14M5 19 19 5","expand":"M14 4h6v6M20 4l-7 7m-3 9H4v-6m0 6 7-7","shuffle":"M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3","cloud":"M6 19a4 4 0 0 1 0-8 6 6 0 0 1 11.6 1A3.5 3.5 0 1 1 18 19Z","stack":"M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5","pin":"M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0","aski":"M9 6a3 3 0 1 1 4 2.83Q12 9 12 10.5L2 17Q0 19 3 19H21Q24 19 22 17L12 10.5","arti":"M12 4v16M4 12h16","tekrar":"M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"}[ad] }}"/></svg>
+{%- endmacro %}
+{% macro urun(p,lazy=true) %}
+<button type="button" class="item {{ p.kategori }}" data-uid="{{ p.id }}" data-ad="{{ p.ad }}"
+ data-renk="{{ p.renk }}" data-kesim="{{ p.kesim or '' }}" data-model="{{ p.parca }}"
+ data-malzeme="{{ p.malzeme or '' }}" data-stiller="{{ p.stiller|join(', ')|replace('_',' ')|title }}"
+ title="{{ p.ad }}" aria-haspopup="dialog">
+<img src="{{ p.webp }}" alt="{{ p.ad }}" {% if lazy %}loading="lazy"{% endif %} decoding="async"
+ onerror="this.onerror=null;this.src='/yedek/{{ p.id }}.svg?kalip={{ cinsiyet }}'"></button>
+{% endmacro %}
+{% macro pano(ad,parcalar,ilk=false,sonra=false) %}
+{% set ana=parcalar|rejectattr('kategori','equalto','aksesuar')|list %}
+{% set aksesuar=parcalar|selectattr('kategori','equalto','aksesuar')|list %}
+{% set tek=not ana|selectattr('kategori','equalto','alt')|list %}
+{% set katli=ana|selectattr('kategori','equalto','dis')|list %}
+<figure class="pano{{ ' ek' if sonra }}">
+<figcaption class="{{ 'bar' if ilk else 'caption' }}"><strong>{{ ad }}</strong>
+<span>{{ parcalar|length }} parça</span></figcaption>
+<button type="button" class="bookmark" aria-label="Kaydet" aria-pressed="false">{{ ikon('save') }}</button>
+<div class="duzen n{{ ana|length }} {{ 'tek' if tek }}">
+<div class="flat {{ 'layers' if katli }} {{ 'dress' if tek }}">
+{% for p in ana %}{{ urun(p,not ilk) }}{% endfor %}
+</div>
+{% if aksesuar %}<div class="aksesuarlar">{% for p in aksesuar %}{{ urun(p,not ilk) }}{% endfor %}</div>{% endif %}
+</div>
+<div class="bar dip"><div class="dots">
+{% for renk in parcalar|map(attribute='renk')|unique %}<i title="{{ renk }}" style="background:{{ renkler[renk] }}"></i>{% endfor %}
+</div><button class="incele" aria-label="{{ ad }} kombinini incele" aria-haspopup="dialog">{{ ikon('expand') }}{% if ilk %} Ayrıntılar{% endif %}</button></div>
+</figure>
+{% endmacro %}

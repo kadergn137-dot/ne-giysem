@@ -1,0 +1,6 @@
+{% from 'pano.html' import pano with context %}
+{% for ad,parcalar in kartlar %}
+<article class="pin shape{{ loop.index0 % 4 }}" {% if not kayit and loop.index > 6 %}hidden{% endif %}>
+{{ pano(ad,parcalar,sonra=loop.index > 6) }}
+</article>
+{% endfor %}

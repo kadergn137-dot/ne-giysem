@@ -1,0 +1,38 @@
+<section id="dolap-panel" hidden>
+<span class="kucuk">Kişisel koleksiyon</span><h2>Dolabım</h2>
+<p>Fotoğraflar ve kayıtlar yalnızca bu tarayıcıda saklanır.</p>
+<details id="ekleme"><summary>{{ ikon('arti') }} Kıyafet ekle</summary>
+<div class="satir"><button id="foto-dugme">Fotoğraf seç</button>
+<img id="foto-onizleme" alt="Seçilen fotoğraf" style="display:none">
+<input type="file" id="dolap-foto" accept="image/*" hidden>
+<input aria-label="Parça adı" id="dolap-ad" maxlength="40" placeholder="Parça adı"></div>
+{% set kategoriler=[('dis','Dış giyim'),('ust','Üst'),('alt','Alt'),('ayakkabi','Ayakkabı'),('aksesuar','Aksesuar')] %}
+{% macro alanlar(filtre=false) %}
+{% for key,label,liste in [('kategori','Kategori',kategoriler),('renk','Renk',renkler),('stil','Stil',profiller.values())] %}
+<label>{{ label }}<select id="{{ 'filtre' if filtre else 'dolap' }}-{{ key }}">
+{% if filtre %}<option value="">Tümü</option>{% endif %}
+{% if key!='kategori' %}<option value="{{ 'yok' if filtre else '' }}">Belirtilmedi</option>{% endif %}
+{% for deger in liste %}{% if key=='kategori' %}<option value="{{ deger[0] }}">{{ deger[1] }}</option>{% else %}<option>{{ deger }}</option>{% endif %}{% endfor %}
+</select></label>{% endfor %}{% endmacro %}
+<div class="alanlar">{{ alanlar() }}
+<label>Hava<select id="dolap-hava">{% for key,ad in [('soguk','Soğuk · 10° altı'),('serin','Serin · 10–16°'),('ilik','Ilık · 16–24°'),('sicak','Sıcak · 24° ve üstü')] %}<option value="{{ key }}">{{ ad }}</option>{% endfor %}</select></label>
+<label>Amaç<select id="dolap-amac"><option value="hepsi">Her amaç</option>{% for key,ad in amaclar %}<option value="{{ key }}">{{ ad }}</option>{% endfor %}</select></label>
+<button id="ekle-dugme" class="ana">Kaydet</button></div></details>
+<p id="dolap-mesaj" role="status"></p>
+<div class="filtre alanlar">{{ alanlar(true) }}</div>
+<ul id="dolap-liste"></ul>
+<h3>Dolabımdan kombin</h3>
+<p>Hava ve amacına uyan parçalar kullanılır. Eksikler katalogdan tamamlanır.</p>
+<button class="ana" id="yenile-dugme">{{ ikon('tekrar') }} Dolabımdan kombin oluştur</button>
+<div id="dolap-kombin" aria-live="polite"></div>
+</section>
+<script>
+const KAPSAM={{ kapsam|tojson }}, HAZIR={{ hazir_kategori|tojson }},
+HISSEDILEN={{ hissedilen|tojson }}, AMAC={{ amac|tojson }};
+</script>
+<script src="/static/dolap.js"></script>
+<script>
+document.querySelectorAll(".filtre select").forEach(el=>el.addEventListener("change",listeyiGoster));
+document.getElementById("dolap-hava").value=havaBandi(HISSEDILEN);
+listeyiGoster();
+</script>

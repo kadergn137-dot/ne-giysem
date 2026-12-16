@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ne Giysem? · Günün panosu</title>
+<script src="{{ url_for('static',filename='tema.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static',filename='stil.css') }}">
+<script defer src="{{ url_for('static',filename='stil.js') }}"></script>
+</head><body class="studio">
+{% from 'pano.html' import ikon, urun, pano with context %}
+{% set yenile=url_for('kombin',sehir=sehir,amac=amac,cinsiyet=cinsiyet,stil=stil) %}
+<a href="#icerik" class="skip">İçeriğe geç</a>
+<header>
+<a class="wordmark" href="#akis">ne giysem<span>?</span></a>
+{% if not hata %}
+<nav aria-label="Ana menü">
+{% for key,label,i in [('akis','Akış','grid'),('kesfet','Keşfet','compass'),('kayitlar','Kaydedilenler','save'),('dolap-panel','Dolabım','aski')] %}
+<a href="#{{ key }}">{{ ikon(i) }}<span>{{ label }}</span></a>
+{% endfor %}
+</nav>
+{% endif %}
+<div class="themes" role="group" aria-label="Tema">
+{% for key,label,i in [('light','Açık','sun'),('dark','Koyu','moon'),('system','Sistem','screen')] %}
+<button data-theme="{{ key }}" aria-label="{{ label }} teması" title="{{ label }}">{{ ikon(i) }}</button>
+{% endfor %}
+</div>
+</header>
+<main id="icerik" tabindex="-1">
+{% if hata %}
+<section class="empty"><h1>Hava durumu</h1><p role="alert">{{ hata }}</p>
+<button data-konum class="primary">Şehri değiştir</button> <a href="">Tekrar dene</a></section>
+{% else %}
+<section class="weather" aria-label="Hava durumu">
+<button data-konum>{{ ikon('pin') }} {{ sehir }}</button>
+<details><summary>{{ sicaklik|default(hissedilen) }}° · {{ durum|default('') }} <span>Hissedilen {{ hissedilen }}°</span></summary>
+<div class="forecast">
+{% if en_dusuk is defined %}<p>En düşük {{ en_dusuk }}° · En yüksek {{ en_yuksek }}° · Nem %{{ nem }}</p>{% endif %}
+<div>{% for saat in saatlik %}<span>{{ saat.saat }} <b>{{ saat.sicaklik }}°</b></span>{% endfor %}</div>
+</div></details>
+<span>Yağış %{{ yagmur }}</span><span>Rüzgâr {{ ruzgar|default('–') }} km/sa</span>
+</section>
+<section id="akis">
+<div class="bar intro"><h1>Günün panosu</h1>
+<a class="primary" href="{{ yenile }}" aria-label="Başka kombin öner" title="Başka kombin öner">{{ ikon('shuffle') }} Karıştır</a></div>
+<form action="/kombin" class="filters" id="tercihler">
+<input type="hidden" name="sehir" value="{{ sehir }}">
+<div class="chips" role="group" aria-label="Stil">
+<label><input type="radio" name="stil" value="" {{ 'checked' if not stil }}><span>Tüm stiller</span></label>
+{% for key,ad in profiller.items() %}
+<label class="kart"><input type="radio" name="stil" value="{{ key }}"{{ ' checked' if stil==key }}><span>{{ ad }}</span></label>
+{% endfor %}</div>
+<div class="choices">
+{% for key,label,choices,val in [('amac','Kullanım amacı',amaclar,amac),('cinsiyet','Giyim tercihi',cinsiyetler,cinsiyet)] %}
+<select name="{{ key }}" aria-label="{{ label }}">
+{% for id,baslik in choices %}<option value="{{ id }}"{{ ' selected' if val==id }}>{{ 'Nötr' if id=='notr' else baslik }}</option>{% endfor %}</select>
+{% endfor %}</div>
+<noscript><button class="primary">Uygula</button></noscript>
+</form>
+<div class="masonry" id="akispano">
+<section id="sonuc" class="feature">{{ pano(profiller.get(stil,dict(amaclar)[amac]),hazir_kombin,true) }}</section>
+{% with kartlar=akis,kayit=false %}{% include "kartlar.html" %}{% endwith %}
+</div>
+{% if akis|length>6 %}<button class="load">{{ ikon('stack') }} Daha fazla göster</button>{% endif %}
+</section>
+<section id="kesfet" hidden>
+<div class="bar intro"><h1>Keşfet</h1><select id="stil-sec" aria-label="Stil rehberi">
+<option value="">Tüm stiller</option>
+{% for key,ad in profiller.items() %}<option value="{{ key }}"{{ ' selected' if stil==key }}>{{ ad }}</option>{% endfor %}</select></div>
+<p>Stilleri tanıtan katalog parçaları. Bugünün havasına göre öneri almak için bir stil seç.</p>
+{% for key,ad in profiller.items() %}
+<section data-guide="{{ key }}"><div class="bar more"><h2>{{ ad }}</h2>
+<a href="{{ url_for('kombin',sehir=sehir,amac=amac,cinsiyet=cinsiyet,stil=key) }}">Bu stille kombin öner {{ ikon('right') }}</a></div>
+<div class="grid">{% for p in panolar[ad] %}<div class="sample">{{ urun(p) }}<strong>{{ p.ad }}</strong></div>{% endfor %}</div></section>
+{% endfor %}
+</section>
+<section id="kayitlar" hidden><div class="bar intro"><h1>Kaydedilenler</h1></div>
+<p>Bu tarayıcıya kaydettiğin kombinler</p><div id="favoriler" class="grid"></div></section>
+{% include 'dolap.html' %}
+{% endif %}
+<footer>Ne Giysem? <a href="https://open-meteo.com/" rel="noreferrer">Hava verisi · Open-Meteo ↗</a></footer>
+</main>
+{% macro kapat() %}<button type="button" class="close" aria-label="Kapat">{{ ikon('close') }}</button>{% endmacro %}
+<dialog id="konum" aria-label="Şehir seçimi">{{ kapat() }}
+<h2>Şehrini seç</h2><form action="/kombin">
+{% for ad,deger in [('amac',amac),('cinsiyet',cinsiyet),('stil',stil)] %}<input type="hidden" name="{{ ad }}" value="{{ deger }}">{% endfor %}
+<label>Şehir<input name="sehir" value="{{ sehir }}" required maxlength="80" autofocus></label>
+<button class="primary">Hava durumunu getir {{ ikon('right') }}</button></form></dialog>
+<dialog id="kombin-detay" aria-label="Kombin detayları">{{ kapat() }}<h2></h2><div class="icerik"></div></dialog>
+<dialog id="detay" aria-label="Ürün detayları">{{ kapat() }}<div class="large"><img alt=""></div><h2></h2><dl></dl></dialog>
+<div class="toast" role="status"></div>
+</body></html>

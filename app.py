@@ -1,13 +1,107 @@
-from flask import Flask, request, render_template_string, redirect, url_for
+import hmac
+import os
+import re
+import secrets
+from math import prod
+
+from pathlib import Path
+
+from flask import Flask, send_from_directory, abort, request, render_template, session, url_for
+from flask.sessions import SecureCookieSessionInterface
 import requests
 
 import katalog
 
+
+class OturumArayuzu(SecureCookieSessionInterface):
+    def get_cookie_secure(self, app):
+        return request.is_secure or super().get_cookie_secure(app)
+
+
 app = Flask(__name__)
+anahtar = os.environ.get("SECRET_KEY")
+if anahtar is not None and len(anahtar) < 32:
+    raise RuntimeError("SECRET_KEY en az 32 karakterli, rastgele üretilmiş bir değer olmalı.")
+app.config.update(
+    SECRET_KEY=anahtar or secrets.token_hex(32),
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE") == "1",
+)
+app.session_interface = OturumArayuzu()
+
+
+def _gecmis_anahtari(t, amac, cinsiyet, yagmur, stil=""):
+    # Ham filtreler çerezde tutulmaz. Değişen koşullar iki listeyi de sıfırlar.
+    filtre = repr((t, amac, cinsiyet, yagmur)).encode()
+    if stil:
+        filtre += stil.encode()
+    kapsam = hmac.digest(app.secret_key.encode(), filtre, "sha256").hex()[:32]
+    for ad in list(session):
+        if ad.startswith(("hazir_", "dolap_")) and ad not in ("hazir_" + kapsam, "dolap_" + kapsam):
+            session.pop(ad)
+    return kapsam
+
+
+def _hatirla(ad, kimlik):
+    onceki = [ids for ids in session.get(ad, []) if ids != list(kimlik)]
+    session[ad] = onceki[-4:] + [list(kimlik)]
+
+
+def _dolaptan_sec(havuzlar, gecmis):
+    # En fazla beş geçmiş kaydı var. Altı farklı adaydan biri mutlaka yenidir.
+    toplam = prod(map(len, havuzlar))
+    denenmis = set()
+    for _ in range(min(toplam, len(gecmis) + 1)):
+        sira = secrets.randbelow(toplam - len(denenmis))
+        for eski in sorted(denenmis):
+            if eski <= sira:
+                sira += 1
+        denenmis.add(sira)
+        secim = []
+        for havuz in havuzlar:
+            sira, i = divmod(sira, len(havuz))
+            secim.append(havuz[i])
+        if secim not in gecmis:
+            return secim
+    return next(ids for ids in gecmis if len(ids) == len(havuzlar)
+                and all(i in h for i, h in zip(ids, havuzlar)))
+
+
+@app.post("/dolap-kombin")
+def dolap_kombin():
+    request.max_content_length = 8192
+    veri = request.get_json(silent=True)
+    if not isinstance(veri, dict) or set(veri) != {"kapsam", "havuzlar"}:
+        abort(400)
+    kapsam, havuzlar = veri["kapsam"], veri["havuzlar"]
+    if not isinstance(kapsam, str) or "hazir_" + kapsam not in session:
+        abort(409)
+    kategoriler = ("dis", "ust", "alt", "ayakkabi")
+    if not isinstance(havuzlar, list) or len(havuzlar) != len(kategoriler):
+        abort(400)
+    if not all(isinstance(h, list) for h in havuzlar):
+        abort(400)
+    ids = [i for h in havuzlar for i in h]
+    if (len(ids) > 100 or any(not isinstance(i, str) or not re.fullmatch(r"[0-9]{1,16}-[0-9]{1,5}", i)
+                              for i in ids) or len(set(ids)) != len(ids)):
+        abort(400)
+
+    # Eksik kategorilerde sayfadaki hazır parçalar kullanılıyor.
+    hazir = {katalog.URUNLER[i]["kategori"]: i for i in session["hazir_" + kapsam][-1]
+             if i in katalog.URUNLER and katalog.URUNLER[i]["aktif"]}
+    havuz = [h or [hazir[kat]] for kat, h in zip(kategoriler, havuzlar) if h or kat in hazir]
+    ad = "dolap_" + kapsam
+    secim = _dolaptan_sec(havuz, session.get(ad, []))
+    _hatirla(ad, secim)
+    return {"secim": secim}
 
 
 @app.after_request
 def guvenlik_basliklari(yanit):
+    if request.endpoint in ("kombin", "anasayfa", "dolap_kombin", "kayitlar"):
+        yanit.cache_control.private = True
+        yanit.cache_control.no_store = True
     yanit.headers["X-Content-Type-Options"] = "nosniff"
     yanit.headers["X-Frame-Options"] = "DENY"
     yanit.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
@@ -22,608 +116,6 @@ def guvenlik_basliklari(yanit):
     )
     return yanit
 
-
-# ---------------------------------------------------------------------------
-# Ortak CSS + hava efekti (her iki sayfada da kullanılıyor)
-# ---------------------------------------------------------------------------
-ORTAK_STIL = """
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; font-family: "Segoe UI", Helvetica, Arial, sans-serif; color: white; }
-body.gunes { background: linear-gradient(#2f7fc8, #8cc4ee) fixed; }
-body.bulut { background: linear-gradient(#6f879b, #b4c2cf) fixed; }
-body.yagmur { background: linear-gradient(#2c3945, #627384) fixed; }
-body.kar { background: linear-gradient(#7389a0, #dde7f0) fixed; }
-body.gece { background: linear-gradient(#050a1f, #1d2c5c) fixed; }
-main { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: 28px 18px 60px; }
-form { margin-bottom: 28px; }
-.satir { display: flex; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 6px 4px 18px; }
-.secimler { display: flex; gap: 8px; margin-top: 10px; }
-select { flex: 1; background: rgba(255,255,255,0.18); color: white; border: none; border-radius: 999px; padding: 9px 14px; font-size: 15px; font-family: inherit; outline: none; }
-select option { color: #1d1d1b; }
-input { flex: 1; background: transparent; border: none; outline: none; color: white; font-size: 17px; font-family: inherit; }
-input::placeholder { color: rgba(255,255,255,0.7); }
-button, .dugme { background: rgba(255,255,255,0.25); border: none; color: white; border-radius: 999px; padding: 8px 18px; font-size: 15px; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; }
-.ust { text-align: center; margin-bottom: 24px; }
-.sehir { font-size: 32px; margin: 0; font-weight: 400; }
-.sicaklik { font-size: 104px; font-weight: 200; line-height: 1; margin: 0; }
-.durum { font-size: 20px; margin: 4px 0; }
-.aralik { font-size: 17px; margin: 0; }
-.panel { background: rgba(255,255,255,0.16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 20px; padding: 16px 18px; margin-bottom: 14px; }
-.panel h2 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 10px 0; opacity: 0.75; font-weight: 600; }
-ul { padding: 0; margin: 0; }
-li { list-style: none; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.25); font-size: 19px; }
-.saatlik { display: flex; justify-content: space-between; text-align: center; }
-.saatlik div { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
-.saatlik b { font-size: 18px; font-weight: 500; }
-.bilgiler { display: flex; justify-content: space-between; font-size: 14px; }
-.hata { text-align: center; font-size: 20px; }
-#efekt { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-.gunes-hale { position: fixed; top: -280px; right: -280px; width: 700px; height: 700px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(circle, #fffbe0 0%, #ffe680 10%, rgba(255,214,90,0.45) 25%, rgba(255,214,90,0) 50%); animation: nefes 6s ease-in-out infinite; }
-.gunes-isin { position: fixed; top: -280px; right: -280px; width: 700px; height: 700px; border-radius: 50%; pointer-events: none; z-index: 0; background: repeating-conic-gradient(rgba(255,244,180,0.30) 0deg 5deg, rgba(255,244,180,0) 5deg 16deg); -webkit-mask-image: radial-gradient(circle closest-side, black 12%, transparent 100%); mask-image: radial-gradient(circle closest-side, black 12%, transparent 100%); animation: don 70s linear infinite; }
-@keyframes nefes { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-@keyframes don { to { transform: rotate(360deg); } }
-.geri { display: inline-block; margin-bottom: 18px; opacity: 0.85; color: white; text-decoration: none; font-size: 15px; }
-.kombin-dugme-satir { text-align: center; margin-top: 6px; }
-.secim-paneli .secimler { margin-top: 0; }
-.secim-paneli label { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; margin: 10px 0 4px; }
-.dolap-ac { width: 100%; text-align: left; margin-top: 4px; background: rgba(255,255,255,0.12); }
-.dolap-icerik { margin-top: 12px; display: none; }
-.dolap-icerik.acik { display: block; }
-.panel-ust { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-.panel-ust h2 { margin: 0; }
-.kucuk-dugme { padding: 6px 14px; font-size: 13px; white-space: nowrap; flex: none; }
-.hazir-izgara { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.hazir-kutu { background: rgba(255,255,255,0.14); border-radius: 14px; padding: 10px 6px 8px; text-align: center; }
-.hazir-kutu svg { width: 100%; height: auto; display: block; }
-.hazir-kutu span { display: block; font-size: 12px; margin-top: 6px; line-height: 1.25; }
-.hazir-bos { grid-column: 1 / -1; font-size: 14px; opacity: 0.8; text-align: center; padding: 10px 0; }
-.mini-svg { width: 44px; height: 44px; flex: none; }
-.mini-svg svg { width: 100%; height: 100%; display: block; }
-.dolap-satir { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
-.dolap-satir select { min-width: 0; padding: 9px 10px; font-size: 14px; }
-#dolap-ad { flex: 1; min-width: 0; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 10px 14px; font-size: 16px; }
-#ekle-dugme, #foto-dugme { flex: none; }
-.dolap-not { font-size: 12px; opacity: 0.75; margin: 4px 0 0 0; min-height: 16px; }
-.dolap-liste { margin-top: 12px; }
-.dolap-liste li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; padding: 8px 0; }
-.dolap-liste li .sol { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.dolap-liste small { display: block; font-size: 12px; opacity: 0.75; }
-.kucuk { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; background: rgba(255,255,255,0.2); }
-.sil { padding: 4px 12px; font-size: 13px; flex: none; }
-.kolaj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-.kutu { position: relative; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px 6px 22px 6px; font-size: 13px; }
-.kutu img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-.kutu .mini-svg { width: 60%; height: 60%; }
-.kutu .etiket { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 7px; font-size: 11px; text-align: left; background: rgba(0,0,0,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.kutu.hazir { opacity: 0.7; border: 1px dashed rgba(255,255,255,0.5); }
-.dolap-bos { font-size: 14px; opacity: 0.8; }
-.alt-baslik { margin-top: 18px !important; }
-"""
-
-EFEKT_SCRIPT = """
-var tur = "{{ efekt }}";
-var tuval = document.getElementById("efekt");
-var cizim = tuval.getContext("2d");
-var en = 0;
-var boy = 0;
-var parcalar = [];
-var kayan = null;
-
-function rast(a, b) {
-  return a + Math.random() * (b - a);
-}
-
-function boyutla() {
-  en = tuval.width = window.innerWidth;
-  boy = tuval.height = window.innerHeight;
-}
-
-function olustur() {
-  parcalar = [];
-  var sayi = 0;
-  if (tur == "yagmur") { sayi = 220; }
-  if (tur == "kar") { sayi = 140; }
-  if (tur == "yildiz") { sayi = 160; }
-  for (var i = 0; i < sayi; i++) {
-    parcalar.push({ x: rast(0, en), y: rast(0, boy), z: rast(0.3, 1), faz: rast(0, 6.28) });
-  }
-}
-
-function dongu(zaman) {
-  cizim.clearRect(0, 0, en, boy);
-
-  for (var i = 0; i < parcalar.length; i++) {
-    var p = parcalar[i];
-
-    if (tur == "yagmur") {
-      var uzun = 12 + 26 * p.z;
-      var kayma = 2.5 * p.z;
-      cizim.strokeStyle = "rgba(200, 220, 255, " + (0.2 + 0.5 * p.z) + ")";
-      cizim.lineWidth = 0.6 + 1.1 * p.z;
-      cizim.beginPath();
-      cizim.moveTo(p.x, p.y);
-      cizim.lineTo(p.x - kayma * 2, p.y - uzun);
-      cizim.stroke();
-      p.x += kayma;
-      p.y += 14 + 16 * p.z;
-      if (p.y > boy + 5) { p.y = -20; p.x = rast(-50, en); }
-    }
-
-    if (tur == "kar") {
-      cizim.fillStyle = "rgba(255, 255, 255, " + (0.45 + 0.5 * p.z) + ")";
-      cizim.shadowColor = "white";
-      cizim.shadowBlur = 4;
-      cizim.beginPath();
-      cizim.arc(p.x, p.y, 1.5 + 3.5 * p.z, 0, 6.283);
-      cizim.fill();
-      p.y += 0.6 + 1.6 * p.z;
-      p.x += Math.sin(zaman * 0.001 + p.faz) * 0.7;
-      if (p.y > boy + 10) { p.y = -10; p.x = rast(0, en); }
-    }
-
-    if (tur == "yildiz") {
-      var parilti = 0.4 + 0.6 * Math.abs(Math.sin(zaman * 0.001 * (0.5 + p.z) + p.faz));
-      cizim.fillStyle = "rgba(255, 255, 255, " + parilti + ")";
-      cizim.beginPath();
-      cizim.arc(p.x, p.y, 0.4 + 1.3 * p.z, 0, 6.283);
-      cizim.fill();
-    }
-  }
-
-  if (tur == "yildiz") {
-    if (!kayan && Math.random() < 0.003) {
-      kayan = { x: rast(0, en * 0.6), y: rast(0, boy * 0.3), t: 0 };
-    }
-    if (kayan) {
-      var iz = cizim.createLinearGradient(kayan.x, kayan.y, kayan.x - 90, kayan.y - 45);
-      iz.addColorStop(0, "rgba(255, 255, 255, 0.9)");
-      iz.addColorStop(1, "rgba(255, 255, 255, 0)");
-      cizim.strokeStyle = iz;
-      cizim.lineWidth = 2;
-      cizim.beginPath();
-      cizim.moveTo(kayan.x, kayan.y);
-      cizim.lineTo(kayan.x - 90, kayan.y - 45);
-      cizim.stroke();
-      kayan.x += 14;
-      kayan.y += 7;
-      kayan.t += 1;
-      if (kayan.t > 40) { kayan = null; }
-    }
-  }
-
-  requestAnimationFrame(dongu);
-}
-
-boyutla();
-olustur();
-window.addEventListener("resize", function () { boyutla(); olustur(); });
-if (parcalar.length > 0) {
-  requestAnimationFrame(dongu);
-}
-"""
-
-EFEKT_HTML = """
-{% if efekt == "gunes" %}
-<div class="gunes-isin"></div>
-<div class="gunes-hale"></div>
-{% endif %}
-<canvas id="efekt"></canvas>
-"""
-
-# ---------------------------------------------------------------------------
-# Sayfa 1: sadece hava durumu
-# ---------------------------------------------------------------------------
-ANA_SABLON = """
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ne Giysem?</title>
-<style>""" + ORTAK_STIL + """</style>
-</head>
-<body class="{{ tema }}">
-""" + EFEKT_HTML + """
-<main>
-<form method="get">
-<div class="satir">
-<input name="sehir" placeholder="&#350;ehir ara..." value="{{ sehir }}">
-<button type="submit">Ara</button>
-</div>
-</form>
-{% if hata %}
-<p class="hata">{{ hata }}</p>
-{% else %}
-<div class="ust">
-<p class="sehir">{{ sehir }}</p>
-<p class="sicaklik">{{ sicaklik }}&deg;</p>
-<p class="durum">{{ durum }}</p>
-<p class="aralik">En yüksek {{ en_yuksek }}&deg; &middot; En düşük {{ en_dusuk }}&deg;</p>
-</div>
-<div class="panel">
-<h2>Saatlik</h2>
-<div class="saatlik">
-{% for s in saatlik %}
-<div><span>{{ s.saat }}</span><b>{{ s.sicaklik }}&deg;</b></div>
-{% endfor %}
-</div>
-</div>
-<div class="panel">
-<div class="bilgiler">
-<span>Hissedilen {{ hissedilen }}&deg;</span>
-<span>Rüzgar {{ ruzgar }} km/s</span>
-<span>Nem %{{ nem }}</span>
-<span>Yağmur %{{ yagmur }}</span>
-</div>
-</div>
-<div class="kombin-dugme-satir">
-<a class="dugme" href="{{ url_for('kombin', sehir=sehir) }}">Bugün ne giysem?</a>
-</div>
-{% endif %}
-</main>
-<script>""" + EFEKT_SCRIPT + """</script>
-</body>
-</html>
-"""
-
-# ---------------------------------------------------------------------------
-# Sayfa 2: kombin önerisi (isteğe bağlı, kullanıcı butona basarsa açılır)
-# ---------------------------------------------------------------------------
-KOMBIN_SABLON = """
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ne Giysem? - Kombin</title>
-<style>""" + ORTAK_STIL + """</style>
-</head>
-<body class="{{ tema }}">
-""" + EFEKT_HTML + """
-<main>
-<a class="geri" href="{{ url_for('anasayfa', sehir=sehir) }}">&larr; Hava durumuna dön</a>
-{% if hata %}
-<p class="hata">{{ hata }}</p>
-{% else %}
-<div class="ust">
-<p class="sehir">{{ sehir }}</p>
-<p class="sicaklik">{{ sicaklik }}&deg;</p>
-<p class="durum">Hissedilen {{ hissedilen }}&deg;</p>
-</div>
-<form method="get" class="panel secim-paneli">
-<input type="hidden" name="sehir" value="{{ sehir }}">
-<label for="cinsiyet">Kime göre</label>
-<select name="cinsiyet" id="cinsiyet" onchange="this.form.submit()">
-{% for deger, etiket in cinsiyetler %}
-<option value="{{ deger }}" {% if deger == cinsiyet %}selected{% endif %}>{{ etiket|safe }}</option>
-{% endfor %}
-</select>
-<label for="amac">Ne için</label>
-<select name="amac" id="amac" onchange="this.form.submit()">
-{% for deger, etiket in amaclar %}
-<option value="{{ deger }}" {% if deger == amac %}selected{% endif %}>{{ etiket|safe }}</option>
-{% endfor %}
-</select>
-</form>
-<div class="panel">
-<div class="panel-ust">
-<h2>Bugün giy</h2>
-<a class="dugme kucuk-dugme" href="{{ url_for('kombin', sehir=sehir, cinsiyet=cinsiyet, amac=amac) }}">Başka kombin öner</a>
-</div>
-<div class="hazir-izgara">
-{% for parca in hazir_kombin %}
-<div class="hazir-kutu">
-{{ parca.svg|safe }}
-<span>{{ parca.ad }}</span>
-</div>
-{% else %}
-<p class="hazir-bos">Bu hava ve seçim için katalogda uygun parça bulunamadı.</p>
-{% endfor %}
-</div>
-</div>
-
-<button type="button" class="dugme dolap-ac" id="dolap-ac-dugme">Dolabım var, onu da kullanmak istiyorum &darr;</button>
-<div class="panel dolap-icerik" id="dolap-panel">
-<h2>Dolabımdan kombin</h2>
-<div id="dolap-kombin" class="kolaj"></div>
-<button type="button" id="yenile-dugme">Başka kombin öner</button>
-<h2 class="alt-baslik">Kıyafet ekle</h2>
-<div class="dolap-satir">
-<button type="button" id="foto-dugme">Fotoğraf</button>
-<img id="foto-onizleme" class="kucuk" alt="Seçilen fotoğraf" style="display: none;">
-<input id="dolap-ad" maxlength="40" placeholder="İsim (isteğe bağlı)">
-<button type="button" id="ekle-dugme">Ekle</button>
-</div>
-<input type="file" id="dolap-foto" accept="image/*" style="display: none;">
-<div class="dolap-satir">
-<select id="dolap-kategori">
-<option value="dis">Dış giyim</option>
-<option value="ust">Üst</option>
-<option value="alt">Alt</option>
-<option value="ayakkabi">Ayakkabı</option>
-<option value="aksesuar">Aksesuar</option>
-</select>
-<select id="dolap-hava">
-<option value="soguk">Soğuk</option>
-<option value="serin">Serin</option>
-<option value="ilik">Ilık</option>
-<option value="sicak">Sıcak</option>
-</select>
-<select id="dolap-amac">
-<option value="hepsi">Her amaç</option>
-<option value="gunluk">Günlük</option>
-<option value="resmi">Resmi</option>
-<option value="is">İş</option>
-<option value="date">Date</option>
-</select>
-</div>
-<p class="dolap-not">Soğuk: 10° altı, Serin: 10-16°, Ilık: 16-24°, Sıcak: 24° üstü (hissedilen sıcaklık). Fotoğraflar sadece bu tarayıcıda saklanır, hiçbir yere yüklenmez.</p>
-<p id="dolap-mesaj" class="dolap-not"></p>
-<ul id="dolap-liste" class="dolap-liste"></ul>
-</div>
-{% endif %}
-</main>
-<script>""" + EFEKT_SCRIPT + """
-
-{% if not hata %}
-var HAZIR = {{ hazir_kategori|tojson }};
-var HISSEDILEN = {{ hissedilen|tojson }};
-var AMAC = {{ amac|tojson }};
-{% endif %}
-
-var DOLAP_ANAHTAR = "ne-giysem-dolap";
-var KATEGORILER = { dis: "Dış giyim", ust: "Üst", alt: "Alt", ayakkabi: "Ayakkabı", aksesuar: "Aksesuar" };
-var HAVALAR = { soguk: "Soğuk", serin: "Serin", ilik: "Ilık", sicak: "Sıcak" };
-var AMAC_ADLARI = { hepsi: "Her amaç", gunluk: "Günlük", resmi: "Resmi", is: "İş", date: "Date" };
-var secilenFoto = "";
-
-function dolabiOku() {
-  try {
-    var ham = localStorage.getItem(DOLAP_ANAHTAR);
-    if (ham) {
-      return JSON.parse(ham);
-    }
-  } catch (hata) {
-  }
-  return [];
-}
-
-function dolabiKaydet(liste) {
-  try {
-    localStorage.setItem(DOLAP_ANAHTAR, JSON.stringify(liste));
-    return true;
-  } catch (hata) {
-    return false;
-  }
-}
-
-function mesajVer(yazi) {
-  document.getElementById("dolap-mesaj").textContent = yazi;
-}
-
-function fotoGecerliMi(foto) {
-  return typeof foto == "string" && foto.indexOf("data:image/") == 0;
-}
-
-function havaBandi(derece) {
-  if (derece < 10) { return "soguk"; }
-  if (derece < 16) { return "serin"; }
-  if (derece < 24) { return "ilik"; }
-  return "sicak";
-}
-
-function fotoKucult(dosya, bitince) {
-  var okuyucu = new FileReader();
-  okuyucu.onload = function () {
-    var resim = new Image();
-    resim.onload = function () {
-      var oran = Math.min(1, 240 / Math.max(resim.width, resim.height));
-      var genislik = Math.round(resim.width * oran);
-      var yukseklik = Math.round(resim.height * oran);
-      var kucukTuval = document.createElement("canvas");
-      kucukTuval.width = genislik;
-      kucukTuval.height = yukseklik;
-      var kalem = kucukTuval.getContext("2d");
-      kalem.fillStyle = "white";
-      kalem.fillRect(0, 0, genislik, yukseklik);
-      kalem.drawImage(resim, 0, 0, genislik, yukseklik);
-      bitince(kucukTuval.toDataURL("image/jpeg", 0.8));
-    };
-    resim.onerror = function () { bitince(""); };
-    resim.src = okuyucu.result;
-  };
-  okuyucu.onerror = function () { bitince(""); };
-  okuyucu.readAsDataURL(dosya);
-}
-
-function kombinOlustur() {
-  var dolap = dolabiOku();
-  var bant = havaBandi(HISSEDILEN);
-  var kategoriler = ["dis", "ust", "alt", "ayakkabi", "aksesuar"];
-  var sonuc = [];
-  for (var k = 0; k < kategoriler.length; k++) {
-    var kat = kategoriler[k];
-    var adaylar = dolap.filter(function (parca) {
-      return parca.kategori == kat && parca.hava == bant && (parca.amac == "hepsi" || parca.amac == AMAC);
-    });
-    if (adaylar.length > 0) {
-      var secilen = adaylar[Math.floor(Math.random() * adaylar.length)];
-      sonuc.push({ etiket: KATEGORILER[kat], metin: secilen.ad, foto: secilen.foto, svg: "", dolaptan: true });
-    } else if (HAZIR[kat]) {
-      sonuc.push({ etiket: KATEGORILER[kat], metin: HAZIR[kat].ad, foto: "", svg: HAZIR[kat].svg, dolaptan: false });
-    }
-  }
-  return sonuc;
-}
-
-function kutuYap(oge) {
-  var kutu = document.createElement("div");
-  kutu.className = oge.dolaptan ? "kutu" : "kutu hazir";
-  var etiket = document.createElement("div");
-  etiket.className = "etiket";
-  if (fotoGecerliMi(oge.foto)) {
-    var resim = document.createElement("img");
-    resim.src = oge.foto;
-    resim.alt = oge.metin || oge.etiket;
-    kutu.appendChild(resim);
-    etiket.textContent = oge.metin ? oge.etiket + ": " + oge.metin : oge.etiket;
-  } else if (oge.svg) {
-    var sarmal = document.createElement("div");
-    sarmal.className = "mini-svg";
-    sarmal.innerHTML = oge.svg;
-    kutu.appendChild(sarmal);
-    etiket.textContent = oge.metin ? oge.etiket + ": " + oge.metin : oge.etiket;
-  } else {
-    var yazi = document.createElement("span");
-    yazi.textContent = oge.metin;
-    kutu.appendChild(yazi);
-    etiket.textContent = oge.etiket;
-  }
-  kutu.appendChild(etiket);
-  return kutu;
-}
-
-function kombinuGoster() {
-  var kutu = document.getElementById("dolap-kombin");
-  kutu.innerHTML = "";
-  var sonuc = kombinOlustur();
-  for (var s = 0; s < sonuc.length; s++) {
-    kutu.appendChild(kutuYap(sonuc[s]));
-  }
-}
-
-function listeyiGoster() {
-  var kutu = document.getElementById("dolap-liste");
-  kutu.innerHTML = "";
-  var dolap = dolabiOku();
-  if (dolap.length == 0) {
-    var bos = document.createElement("li");
-    bos.className = "dolap-bos";
-    bos.textContent = "Dolabın şimdilik boş. Yukarıdan kıyafet ekleyebilirsin.";
-    kutu.appendChild(bos);
-    return;
-  }
-  dolap.forEach(function (parca) {
-    var satir = document.createElement("li");
-    var sol = document.createElement("div");
-    sol.className = "sol";
-    if (fotoGecerliMi(parca.foto)) {
-      var kucuk = document.createElement("img");
-      kucuk.className = "kucuk";
-      kucuk.src = parca.foto;
-      kucuk.alt = parca.ad || KATEGORILER[parca.kategori];
-      sol.appendChild(kucuk);
-    }
-    var yazi = document.createElement("span");
-    yazi.textContent = parca.ad || KATEGORILER[parca.kategori];
-    var alt = document.createElement("small");
-    alt.textContent = KATEGORILER[parca.kategori] + " · " + HAVALAR[parca.hava] + " · " + AMAC_ADLARI[parca.amac];
-    yazi.appendChild(alt);
-    sol.appendChild(yazi);
-    var sil = document.createElement("button");
-    sil.type = "button";
-    sil.className = "sil";
-    sil.textContent = "Sil";
-    sil.addEventListener("click", function () {
-      var kalan = dolabiOku().filter(function (p) { return p.id != parca.id; });
-      dolabiKaydet(kalan);
-      listeyiGoster();
-      kombinuGoster();
-    });
-    satir.appendChild(sol);
-    satir.appendChild(sil);
-    kutu.appendChild(satir);
-  });
-}
-
-function formuTemizle() {
-  document.getElementById("dolap-ad").value = "";
-  document.getElementById("dolap-foto").value = "";
-  document.getElementById("foto-onizleme").style.display = "none";
-  secilenFoto = "";
-}
-
-function parcaEkle() {
-  var alan = document.getElementById("dolap-ad");
-  var ad = alan.value.trim();
-  if (ad == "" && secilenFoto == "") {
-    alan.placeholder = "Fotoğraf seç ya da isim yaz";
-    alan.focus();
-    return;
-  }
-  var dolap = dolabiOku();
-  if (dolap.length >= 100) {
-    mesajVer("Dolap dolu (en fazla 100 parça).");
-    return;
-  }
-  dolap.push({
-    id: Date.now() + "-" + Math.floor(Math.random() * 100000),
-    ad: ad,
-    foto: secilenFoto,
-    kategori: document.getElementById("dolap-kategori").value,
-    hava: document.getElementById("dolap-hava").value,
-    amac: document.getElementById("dolap-amac").value
-  });
-  if (!dolabiKaydet(dolap)) {
-    mesajVer("Kaydedilemedi: tarayıcı hafızası dolu ya da kapalı.");
-    return;
-  }
-  mesajVer("");
-  formuTemizle();
-  listeyiGoster();
-  kombinuGoster();
-}
-
-function fotoSecildi(olay) {
-  var dosya = olay.target.files[0];
-  if (!dosya) {
-    return;
-  }
-  if (dosya.type.indexOf("image/") != 0) {
-    mesajVer("Lütfen bir fotoğraf dosyası seç.");
-    return;
-  }
-  fotoKucult(dosya, function (sonuc) {
-    if (sonuc == "") {
-      mesajVer("Fotoğraf okunamadı, başka bir tane dene.");
-      return;
-    }
-    secilenFoto = sonuc;
-    var onizleme = document.getElementById("foto-onizleme");
-    onizleme.src = sonuc;
-    onizleme.style.display = "block";
-    mesajVer("");
-  });
-}
-
-if (document.getElementById("dolap-panel")) {
-  document.getElementById("dolap-ac-dugme").addEventListener("click", function () {
-    var panel = document.getElementById("dolap-panel");
-    var acildi = panel.classList.toggle("acik");
-    this.textContent = acildi
-      ? "Dolabımı gizle \\u2191"
-      : "Dolabım var, onu da kullanmak istiyorum \\u2193";
-    if (acildi) {
-      listeyiGoster();
-      kombinuGoster();
-    }
-  });
-  document.getElementById("foto-dugme").addEventListener("click", function () {
-    document.getElementById("dolap-foto").click();
-  });
-  document.getElementById("dolap-foto").addEventListener("change", fotoSecildi);
-  document.getElementById("ekle-dugme").addEventListener("click", parcaEkle);
-  document.getElementById("yenile-dugme").addEventListener("click", kombinuGoster);
-  document.getElementById("dolap-ad").addEventListener("keydown", function (olay) {
-    if (olay.key == "Enter") {
-      parcaEkle();
-    }
-  });
-}
-</script>
-</body>
-</html>
-"""
 
 CINSIYETLER = [("notr", "Belirtmek istemiyorum"), ("kadin", "Kadın"), ("erkek", "Erkek")]
 AMACLAR = [("gunluk", "Günlük"), ("resmi", "Resmi"), ("is", "İş"), ("date", "Date")]
@@ -685,7 +177,7 @@ def hava_verisi_al(sehir):
     if tema in ("yagmur", "kar"):
         efekt = tema
     elif simdi["is_day"] == 0:
-        efekt = "yildiz"
+        efekt = ""
     elif tema == "gunes":
         efekt = "gunes"
     else:
@@ -723,40 +215,121 @@ def hava_verisi_al(sehir):
 
 @app.route("/")
 def anasayfa():
-    sehir = request.args.get("sehir", "Istanbul").strip() or "Istanbul"
-    veri, hata = hava_verisi_al(sehir)
-    if hata:
-        return render_template_string(ANA_SABLON, sehir=sehir, hata=hata, tema="bulut", efekt="")
-    return render_template_string(ANA_SABLON, hata=None, **veri)
+    return kombin()
+
+
+def tercihler():
+    def sec(ad, liste, varsayilan):
+        deger = request.args.get(ad, "")
+        return deger if deger in liste else varsayilan
+    return (sec("cinsiyet", dict(CINSIYETLER), "notr"),
+            sec("amac", dict(AMACLAR), "gunluk"), sec("stil", PROFILLER, ""))
+
+
+def sayfa(veri, hata, sehir, cinsiyet, amac, stil, kombin=None, kapsam=None, akis=()):
+    panolar = {ad: [katalog.URUNLER[i] for i in ids] for ad, ids in STIL_PANOLARI.items()}
+    hazir = {}
+    for parca in kombin or ():
+        hazir.setdefault(parca["kategori"], {"ad": parca["ad"], "id": parca["id"]})
+    return render_template(
+        "stil.html", **(veri or {"sehir": sehir}), hata=hata, cinsiyet=cinsiyet,
+        amac=amac, stil=stil, profiller=PROFILLER, panolar=panolar, akis=akis,
+        kapsam=kapsam, hazir_kombin=kombin, hazir_kategori=hazir,
+        cinsiyetler=CINSIYETLER, amaclar=AMACLAR, renkler=katalog.RENK,
+    )
+
+
+STIL_PANOLARI = {
+    "Old Money": (1040, 1055, 1080, 1015),
+    "Streetwear": (1045, 1070, 1075, 1010),
+    "Smart Casual": (27, 1060, 1085, 1005),
+    "Minimalist": (21, 58, 85, 1025),
+    "Vintage": (1050, 42, 1075, 1020),
+    "Elegant": (2, 1090, 1095, 123),
+}
+PROFILLER = {ad.lower().replace(" ", "_"): ad for ad in STIL_PANOLARI}
+
+
+@app.get("/yedek/<int:uid>.svg")
+def urun_yedegi(uid):
+    urun = katalog.URUNLER.get(uid)
+    if not urun or not urun["aktif"]:
+        abort(404)
+    kayit = katalog._model_sec(urun, request.args.get("kalip", "notr"))
+    return app.response_class(kayit["svg"], mimetype="image/svg+xml")
+
+
+@app.get("/urunler/<int:uid>.webp")
+def urun_gorseli(uid):
+    # Vercel public/ içeriğini sunar. Yerel Flask aynı URL'yi kullanır.
+    if not katalog.URUNLER.get(uid, {}).get("webp"):
+        abort(404)
+    return send_from_directory(Path(app.root_path) / "public" / "urunler",
+                               f"{uid}.webp", mimetype="image/webp", max_age=86400)
+
+
+def akis_uret(veri, amac, cinsiyet, stil, gecmis):
+    """İkincil panoları aynı koşullarda üret. Oturum geçmişini değiştirme."""
+    gorulen = dict.fromkeys(tuple(ids) for ids in gecmis)
+    profiller = [stil] if stil else list(PROFILLER)
+    kartlar = []
+    for i in range(24):
+        profil = profiller[i % len(profiller)]
+        parcalar = katalog.gecmisle_sec(
+            veri["hissedilen"], amac, cinsiyet, veri["yagmur"], list(gorulen),
+            profil=profil, ruzgar=veri.get("ruzgar") or 0
+        )
+        kimlik = katalog.ana_kimlik(parcalar)
+        if kimlik not in gorulen:
+            gorulen[kimlik] = None
+            kartlar.append((PROFILLER[profil], parcalar))
+        if len(kartlar) == 16:
+            break
+    return kartlar
+
+
+@app.post("/kayitlar")
+def kayitlar():
+    """Tarayıcıdaki favorileri güncel katalog bilgileriyle göster."""
+    request.max_content_length = 16384
+    liste = request.get_json(silent=True)
+    if not isinstance(liste, list) or len(liste) > 100:
+        abort(400)
+    kartlar = []
+    for kayit in liste:
+        if not isinstance(kayit, dict):
+            abort(400)
+        ids = kayit.get("ids")
+        if not isinstance(ids, list) or not 1 <= len(ids) <= 12 or not all(type(i) is int for i in ids):
+            abort(400)
+        if not all(i in katalog.URUNLER for i in ids):
+            continue
+        ad = kayit.get("ad")
+        if ad not in PROFILLER.values() and ad not in dict(AMACLAR).values():
+            ad = "Kombin"
+        kartlar.append((ad, [katalog.URUNLER[i] for i in ids]))
+    return render_template("kartlar.html", kartlar=kartlar, cinsiyet=tercihler()[0],
+                           renkler=katalog.RENK, kayit=True)
 
 
 @app.route("/kombin")
 def kombin():
     sehir = request.args.get("sehir", "Istanbul").strip() or "Istanbul"
-    cinsiyet = request.args.get("cinsiyet", "notr")
-    amac = request.args.get("amac", "gunluk")
-
+    cinsiyet, amac, stil = tercihler()
     veri, hata = hava_verisi_al(sehir)
     if hata:
-        return render_template_string(
-            KOMBIN_SABLON, sehir=sehir, hata=hata, tema="bulut", efekt="",
-            cinsiyet=cinsiyet, amac=amac, cinsiyetler=CINSIYETLER, amaclar=AMACLAR
-        )
+        return sayfa(veri, hata, sehir, cinsiyet, amac, stil)
 
-    hazir_kombin = katalog.kombin_sec(veri["hissedilen"], amac, cinsiyet, veri["yagmur"])
-
-    hazir_kategori = {}
-    for parca in hazir_kombin:
-        hazir_kategori.setdefault(parca["kategori"], {"ad": parca["ad"], "svg": parca["svg"]})
-    for kat in ("dis", "ust", "alt", "ayakkabi", "aksesuar"):
-        hazir_kategori.setdefault(kat, None)
-
-    return render_template_string(
-        KOMBIN_SABLON, hata=None, **veri,
-        cinsiyet=cinsiyet, amac=amac,
-        hazir_kombin=hazir_kombin, hazir_kategori=hazir_kategori,
-        cinsiyetler=CINSIYETLER, amaclar=AMACLAR
+    kapsam = _gecmis_anahtari(veri["hissedilen"], amac, cinsiyet, veri["yagmur"], stil)
+    ad = "hazir_" + kapsam
+    hazir_kombin = katalog.gecmisle_sec(
+        veri["hissedilen"], amac, cinsiyet, veri["yagmur"], session.get(ad, []), profil=stil,
+        ruzgar=veri.get("ruzgar") or 0
     )
+    _hatirla(ad, katalog.ana_kimlik(hazir_kombin))
+
+    akis = akis_uret(veri, amac, cinsiyet, stil, session[ad])
+    return sayfa(veri, None, sehir, cinsiyet, amac, stil, hazir_kombin, kapsam, akis)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,8 @@
+venv/
+araclar/
+__pycache__/
+test_*.py
+pilot_kontrol.py
+renk_karsilastirma.csv
+stil-onizleme.jpg
+onizleme/

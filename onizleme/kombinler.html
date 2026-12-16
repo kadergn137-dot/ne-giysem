@@ -1,0 +1,354 @@
+<meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: "Segoe UI", Helvetica, Arial, sans-serif; color: white; }
+body.gunes { background: linear-gradient(#2f7fc8, #8cc4ee) fixed; }
+body.bulut { background: linear-gradient(#6f879b, #b4c2cf) fixed; }
+body.yagmur { background: linear-gradient(#2c3945, #627384) fixed; }
+body.kar { background: linear-gradient(#7389a0, #dde7f0) fixed; }
+body.gece { background: linear-gradient(#050a1f, #1d2c5c) fixed; }
+main { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: 28px 18px 60px; }
+form { margin-bottom: 28px; }
+.satir { display: flex; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 4px 6px 4px 18px; }
+.secimler { display: flex; gap: 8px; margin-top: 10px; }
+select { flex: 1; background: rgba(255,255,255,0.18); color: white; border: none; border-radius: 999px; padding: 9px 14px; font-size: 15px; font-family: inherit; outline: none; }
+select option { color: #1d1d1b; }
+input { flex: 1; background: transparent; border: none; outline: none; color: white; font-size: 17px; font-family: inherit; }
+input::placeholder { color: rgba(255,255,255,0.7); }
+button, .dugme { background: rgba(255,255,255,0.25); border: none; color: white; border-radius: 999px; padding: 8px 18px; font-size: 15px; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; }
+.ust { text-align: center; margin-bottom: 24px; }
+.sehir { font-size: 32px; margin: 0; font-weight: 400; }
+.sicaklik { font-size: 104px; font-weight: 200; line-height: 1; margin: 0; }
+.durum { font-size: 20px; margin: 4px 0; }
+.aralik { font-size: 17px; margin: 0; }
+.panel { background: rgba(255,255,255,0.16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 20px; padding: 16px 18px; margin-bottom: 14px; }
+.panel h2 { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 10px 0; opacity: 0.75; font-weight: 600; }
+ul { padding: 0; margin: 0; }
+li { list-style: none; padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.25); font-size: 19px; }
+.saatlik { display: flex; justify-content: space-between; text-align: center; }
+.saatlik div { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.saatlik b { font-size: 18px; font-weight: 500; }
+.bilgiler { display: flex; justify-content: space-between; font-size: 14px; }
+.hata { text-align: center; font-size: 20px; }
+#efekt { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.gunes-hale { position: fixed; top: -280px; right: -280px; width: 700px; height: 700px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(circle, #fffbe0 0%, #ffe680 10%, rgba(255,214,90,0.45) 25%, rgba(255,214,90,0) 50%); animation: nefes 6s ease-in-out infinite; }
+.gunes-isin { position: fixed; top: -280px; right: -280px; width: 700px; height: 700px; border-radius: 50%; pointer-events: none; z-index: 0; background: repeating-conic-gradient(rgba(255,244,180,0.30) 0deg 5deg, rgba(255,244,180,0) 5deg 16deg); -webkit-mask-image: radial-gradient(circle closest-side, black 12%, transparent 100%); mask-image: radial-gradient(circle closest-side, black 12%, transparent 100%); animation: don 70s linear infinite; }
+@keyframes nefes { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes don { to { transform: rotate(360deg); } }
+.geri { display: inline-block; margin-bottom: 18px; opacity: 0.85; color: white; text-decoration: none; font-size: 15px; }
+.kombin-dugme-satir { text-align: center; margin-top: 6px; }
+.secim-paneli .secimler { margin-top: 0; }
+.secim-paneli label { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; margin: 10px 0 4px; }
+.dolap-ac { width: 100%; text-align: left; margin-top: 4px; background: rgba(255,255,255,0.12); }
+.dolap-icerik { margin-top: 12px; display: none; }
+.dolap-icerik.acik { display: block; }
+.panel-ust { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.panel-ust h2 { margin: 0; }
+.kucuk-dugme { padding: 6px 14px; font-size: 13px; white-space: nowrap; flex: none; }
+.pano { color:#25362e; background:#f8f6ef; border-radius:22px; padding:18px; margin:0 0 14px; box-shadow:0 10px 32px #11282420; }
+.pano header { display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #25362e28;padding-bottom:13px; }
+.pano h2 {font:normal clamp(21px,6vw,29px)/1.05 Georgia,serif;letter-spacing:-.7px;margin:0;}
+.pano small,.koleksiyon summary {font:600 10px/1.4 'Segoe UI',sans-serif;letter-spacing:1.7px;text-transform:uppercase;}
+.pano small {color:#6c7267;}
+.pano .dugme {font-weight:500;background:#213d31;color:white;padding:9px 12px;font-size:12px;margin:0;white-space:normal;}
+.duzen {position:relative;aspect-ratio:1/1.07;margin:14px 0;}
+.urun {display:block;position:absolute;filter:drop-shadow(1px 5px 4px #35241022);}
+.urun img,.urun svg {width:100%;height:100%;object-fit:contain;}
+
+.urun.dis {left:0;top:0;width:52%;height:64%;transform:rotate(-5deg);}
+.urun.ust {left:55%;top:0;width:43%;height:40%;transform:rotate(5deg);}
+.urun.alt {left:53%;top:43%;width:45%;height:56%;transform:rotate(4deg);}
+.urun.ayakkabi {left:5%;top:68%;width:43%;height:29%;transform:rotate(-8deg);}
+.duzen:not(:has(.dis)) .ust {left:0;width:54%;height:63%;transform:rotate(-5deg);}
+.duzen:not(:has(.dis)) .alt {left:57%;top:4%;width:41%;height:88%;}
+.duzen:not(:has(.alt)) .ust {left:52%;top:3%;width:46%;height:92%;}
+.duzen:not(:has(.alt,.dis)) {aspect-ratio:1.25;}
+.duzen:not(:has(.alt,.dis)) .ust {left:1%;width:55%;}
+.duzen:not(:has(.alt,.dis)) .ayakkabi {left:58%;width:39%;top:35%;}
+.ekler {display:flex;justify-content:center;gap:5%;border-top:1px solid #25362e20;padding:8px;}
+.ekler img,.ekler svg {width:18%;height:clamp(40px,14vw,64px);object-fit:contain;filter:drop-shadow(0 3px 2px #35241020);}
+.pano figcaption {font:13px/1.6 'Segoe UI',sans-serif;color:#49594f;border-top:1px solid #25362e28;padding-top:10px;}
+.pano figcaption span:not(:last-child)::after {content:'  ·  ';color:#ac8252;white-space:pre;}
+.koleksiyon summary {cursor:pointer;padding:14px 0;}
+.koleksiyon>p {font-size:13px;margin:0 0 12px;}
+.kutu img.urun-foto {object-fit:contain;padding:6px 6px 22px;}
+@media(max-width:370px){.pano{padding:12px}.pano .dugme{font-size:11px;padding:8px}}
+.mini-svg { width: 44px; height: 44px; flex: none; }
+.mini-svg svg { width: 100%; height: 100%; display: block; }
+.dolap-satir { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+.dolap-satir select { min-width: 0; padding: 9px 10px; font-size: 14px; }
+#dolap-ad { flex: 1; min-width: 0; background: rgba(255,255,255,0.18); border-radius: 999px; padding: 10px 14px; font-size: 16px; }
+#ekle-dugme, #foto-dugme { flex: none; }
+.dolap-not { font-size: 12px; opacity: 0.75; margin: 4px 0 0 0; min-height: 16px; }
+.dolap-liste { margin-top: 12px; }
+.dolap-liste li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; padding: 8px 0; }
+.dolap-liste li .sol { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.dolap-liste small { display: block; font-size: 12px; opacity: 0.75; }
+.kucuk { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; background: rgba(255,255,255,0.2); }
+.sil { padding: 4px 12px; font-size: 13px; flex: none; }
+.kolaj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.kutu { position: relative; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px 6px 22px 6px; font-size: 13px; }
+.kutu img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.kutu .mini-svg { width: 60%; height: 60%; }
+.kutu .etiket { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 7px; font-size: 11px; text-align: left; background: rgba(0,0,0,0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kutu.hazir { opacity: 0.7; border: 1px dashed rgba(255,255,255,0.5); }
+.dolap-bos { font-size: 14px; opacity: 0.8; }
+.alt-baslik { margin-top: 18px !important; }
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;max-width:1400px;margin:auto;padding:16px}.pano{margin:0}</style><main><figure class="pano">
+<header>
+<div><small>15° · İstanbul</small>
+<h2>Old Money</h2></div>
+
+</header>
+<div class="duzen">
+
+<div class="urun dis" title="Bej süet ceket">
+
+<img src="../public/urunler/1054.webp?v=9c5fea24e0" alt="Bej süet ceket"
+     data-yedek="/yedek/1054.svg?kalip=erkek"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun ust" title="Siyah V yaka kazak">
+
+<img src="../public/urunler/1258.webp?v=1b194b3338" alt="Siyah V yaka kazak"
+     data-yedek="/yedek/1258.svg?kalip=erkek"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun alt" title="Bej bootcut jean">
+
+<img src="../public/urunler/1347.webp?v=0de5e883f3" alt="Bej bootcut jean"
+     data-yedek="/yedek/1347.svg?kalip=erkek"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun ayakkabi" title="Gri çift tokalı monk">
+
+<img src="../public/urunler/1437.webp?v=6a46aa8ab7" alt="Gri çift tokalı monk"
+     data-yedek="/yedek/1437.svg?kalip=erkek"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+</div>
+
+<figcaption><span>Bej süet ceket</span><span>Siyah V yaka kazak</span><span>Bej bootcut jean</span><span>Gri çift tokalı monk</span></figcaption>
+</figure><figure class="pano">
+<header>
+<div><small>15° · İstanbul</small>
+<h2>Streetwear</h2></div>
+
+</header>
+<div class="duzen">
+
+<div class="urun dis" title="Gri overshirt">
+
+<img src="../public/urunler/1119.webp?v=34aef7daf9" alt="Gri overshirt"
+     data-yedek="/yedek/1119.svg?kalip=notr"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun ust" title="Bej fermuarlı hoodie">
+
+<img src="../public/urunler/1256.webp?v=208320dd7c" alt="Bej fermuarlı hoodie"
+     data-yedek="/yedek/1256.svg?kalip=notr"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun alt" title="Gri düz paça eşofman">
+
+<img src="../public/urunler/1368.webp?v=bcca771d68" alt="Gri düz paça eşofman"
+     data-yedek="/yedek/1368.svg?kalip=notr"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun ayakkabi" title="Bej Desert bot">
+
+<img src="../public/urunler/1036.webp?v=ae54f081a5" alt="Bej Desert bot"
+     data-yedek="/yedek/1036.svg?kalip=notr"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+</div>
+
+<figcaption><span>Gri overshirt</span><span>Bej fermuarlı hoodie</span><span>Gri düz paça eşofman</span><span>Bej Desert bot</span></figcaption>
+</figure><figure class="pano">
+<header>
+<div><small>15° · İstanbul</small>
+<h2>Smart Casual</h2></div>
+
+</header>
+<div class="duzen">
+
+<div class="urun dis" title="Siyah oversize blazer">
+
+<img src="../public/urunler/1180.webp?v=4a781d6e40" alt="Siyah oversize blazer"
+     data-yedek="/yedek/1180.svg?kalip=kadin"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun ust" title="Mavi Oxford gömlek">
+
+<img src="../public/urunler/1060.webp?v=0694d0d8cd" alt="Mavi Oxford gömlek"
+     data-yedek="/yedek/1060.svg?kalip=kadin"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun alt" title="Siyah chino pantolon">
+
+<img src="../public/urunler/1084.webp?v=abdf786ef3" alt="Siyah chino pantolon"
+     data-yedek="/yedek/1084.svg?kalip=kadin"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun ayakkabi" title="Kahverengi blok topuklu bot">
+
+<img src="../public/urunler/1427.webp?v=982ee1f4d6" alt="Kahverengi blok topuklu bot"
+     data-yedek="/yedek/1427.svg?kalip=kadin"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+</div>
+
+<figcaption><span>Siyah oversize blazer</span><span>Mavi Oxford gömlek</span><span>Siyah chino pantolon</span><span>Kahverengi blok topuklu bot</span></figcaption>
+</figure><figure class="pano">
+<header>
+<div><small>15° · İstanbul</small>
+<h2>Minimalist</h2></div>
+
+</header>
+<div class="duzen">
+
+<div class="urun dis" title="Haki kapitone yelek">
+
+<img src="../public/urunler/1198.webp?v=3f77445c41" alt="Haki kapitone yelek"
+     data-yedek="/yedek/1198.svg?kalip=erkek"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun ust" title="Kırmızı uzun kollu tişört">
+
+<img src="../public/urunler/57.webp?v=2fb47a5b87" alt="Kırmızı uzun kollu tişört"
+     data-yedek="/yedek/57.svg?kalip=erkek"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun alt" title="Siyah kargo pantolon">
+
+<img src="../public/urunler/1356.webp?v=fedcc47ccb" alt="Siyah kargo pantolon"
+     data-yedek="/yedek/1356.svg?kalip=erkek"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun ayakkabi" title="Bej minimalist sneaker">
+
+<img src="../public/urunler/1028.webp?v=5fcf8758ff" alt="Bej minimalist sneaker"
+     data-yedek="/yedek/1028.svg?kalip=erkek"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+</div>
+
+<figcaption><span>Haki kapitone yelek</span><span>Kırmızı uzun kollu tişört</span><span>Siyah kargo pantolon</span><span>Bej minimalist sneaker</span></figcaption>
+</figure><figure class="pano">
+<header>
+<div><small>15° · İstanbul</small>
+<h2>Vintage</h2></div>
+
+</header>
+<div class="duzen">
+
+<div class="urun dis" title="Gri overshirt">
+
+<img src="../public/urunler/1119.webp?v=34aef7daf9" alt="Gri overshirt"
+     data-yedek="/yedek/1119.svg?kalip=notr"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun ust" title="Gri flanel gömlek">
+
+<img src="../public/urunler/1275.webp?v=6b9b42deed" alt="Gri flanel gömlek"
+     data-yedek="/yedek/1275.svg?kalip=notr"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun alt" title="Bej bootcut jean">
+
+<img src="../public/urunler/1347.webp?v=0de5e883f3" alt="Bej bootcut jean"
+     data-yedek="/yedek/1347.svg?kalip=notr"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun ayakkabi" title="Siyah minimalist sneaker">
+
+<img src="../public/urunler/1027.webp?v=f2beee9d67" alt="Siyah minimalist sneaker"
+     data-yedek="/yedek/1027.svg?kalip=notr"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+</div>
+
+<figcaption><span>Gri overshirt</span><span>Gri flanel gömlek</span><span>Bej bootcut jean</span><span>Siyah minimalist sneaker</span></figcaption>
+</figure><figure class="pano">
+<header>
+<div><small>15° · İstanbul</small>
+<h2>Elegant</h2></div>
+
+</header>
+<div class="duzen">
+
+<div class="urun dis" title="Bej kısa trençkot">
+
+<img src="../public/urunler/1156.webp?v=62976a5567" alt="Bej kısa trençkot"
+     data-yedek="/yedek/1156.svg?kalip=kadin"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun ust" title="Lacivert kısa triko hırka">
+
+<img src="../public/urunler/1286.webp?v=820e05136d" alt="Lacivert kısa triko hırka"
+     data-yedek="/yedek/1286.svg?kalip=kadin"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun alt" title="Kahverengi fitilli kadife pantolon">
+
+<img src="../public/urunler/1361.webp?v=05670195c1" alt="Kahverengi fitilli kadife pantolon"
+     data-yedek="/yedek/1361.svg?kalip=kadin"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+<div class="urun ayakkabi" title="Pembe babet">
+
+<img src="../public/urunler/124.webp?v=b61e918b16" alt="Pembe babet"
+     data-yedek="/yedek/124.svg?kalip=kadin"
+     onerror="this.onerror=null;this.src=this.dataset.yedek">
+
+</div>
+
+</div>
+
+<figcaption><span>Bej kısa trençkot</span><span>Lacivert kısa triko hırka</span><span>Kahverengi fitilli kadife pantolon</span><span>Pembe babet</span></figcaption>
+</figure></main>
