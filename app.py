@@ -311,8 +311,15 @@ def _sinyal(stil):
 
 
 def _dna(cevap, oylar):
-    return dna.profil(cevap, ((oy, [katalog.URUNLER[i] for i in ids])
+    oran = dna.profil(cevap, ((oy, [katalog.URUNLER[i] for i in ids])
                              for ids, oy in oylar.items()))
+    stil = request.cookies.get("ng_ilham")
+    if oran and stil in oran and request.cookies.get("ng_kisisel") != "0":
+        kaynak = max(oran, key=oran.get)
+        if oran[kaynak] > oran[stil]+2:
+            oran[kaynak] -= 1
+            oran[stil] += 1
+    return oran
 
 
 @app.get("/stil-dna")
@@ -385,7 +392,7 @@ def kesfet():
             kartlar.append((PROFILLER[s], c))
             if len(kartlar) == 8:
                 break
-    return render_template("kartlar.html", kartlar=kartlar[:8], kayit=True, cinsiyet=grup,
+    return render_template("kartlar.html", kartlar=kartlar[:8], kayit=True, cinsiyet=grup, amac=amac if liste is None else "",
                            renkler=katalog.RENK, hissedilen=t if liste is None else None,
                            yagmur=y if liste is None else 0,
                            senaryo=f"{t} °C · {dict(AMACLAR)[amac]}" if liste is None else "")
@@ -405,6 +412,8 @@ def planla():
             or d.get("stil") not in ("", *PROFILLER)
             or not ids(d.get("ids")) or not ids(d.get("kapali"))
             or type(d.get("tek")) is not bool
+            or not isinstance(d.get("ekle",{}),dict) or len(d.get("ekle",{}))>1
+            or not all(x and ids(x) and len(x)<=12 for x in d.get("ekle",{}).values())
             or not isinstance(d.get("onceki",{}),dict) or len(d.get("onceki",{}))>7
             or not all(ids(x) and len(x)<=12 for x in d.get("onceki",{}).values())
             or not isinstance(d.get("kilit"),dict) or len(d["kilit"])>7
@@ -423,7 +432,13 @@ def planla():
             if d.get(key):
                 planlama.date.fromisoformat(d[key])
         veri = planlama.tahmin(api_getir,d["sehir"])
-        return planlama.olustur(veri,d,_sinyal(d["stil"]))
+        try:
+            r = planlama.olustur(veri,d,_sinyal(d["stil"]))
+            if d.get("ekle") and not set(d["ekle"]).issubset(x["tarih"] for x in r["gunler"]):
+                return {"hata":"Hedef tarih plan dışında. Planı güncelle."},422
+            return r
+        except ValueError as exc:
+            return {"hata":str(exc)},422
     except OverflowError:
         return {"hata":"Plan sınırı aşıldı. Daha kısa bir aralık seç."},422
     except (IndexError, ValueError, TypeError, KeyError, AttributeError):
@@ -432,8 +447,8 @@ def planla():
 
 @app.get("/dolap-urunler")
 def dolap_urunler():
-    alanlar = "id ad kategori parca renk stiller cinsiyet malzeme hava webp".split()
-    return [{a: p.get(a) for a in alanlar} for p in katalog.KATALOG]
+    alanlar = "id model_id ad kategori parca renk stiller cinsiyet malzeme hava webp".split()
+    return [dict({a: p.get(a) for a in alanlar}, hex=katalog.RENK[p["renk"]]) for p in katalog.KATALOG]
 
 
 @app.post("/dolap-analiz")

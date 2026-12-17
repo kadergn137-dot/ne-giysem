@@ -50,6 +50,10 @@ else (()=>{
     try{
       state=demo?structuredClone(demo[mode]):db.read()[mode]||{seed:0,locks:[],form:{tek:!!Dolap11.oku().tek}};
       for(const [k,v] of Object.entries(state.form))if(el[k])el[k][el[k].type==='checkbox'?'checked':'value']=v;
+      if(mode==='etkinlik'&&state.form.ic===undefined){
+        const v=el.etkin.selectedOptions[0].dataset;
+        el.ic.checked=v.ic==='1';el.cikis.value=v.start.padStart(2,'0')+':00';el.donus.value=v.end.padStart(2,'0')+':00';
+      }
       dates();
       if(state.data){
         if(!demo&&state.signature!==signature()){status.textContent='Dolap veya tercihler değişti. Planı yenile.';return}
@@ -139,6 +143,7 @@ else (()=>{
           if(h.y>=50&&c.ids.some(i=>products[i].parca.toLocaleLowerCase('tr').includes('şemsiye')))
             card.append(node('small','Yağış için şemsiye eklendi.'));
           card.append(look(c),node('strong',name(c.stil)));
+          if(window.studio13)card.append(btn('Kaydet · Giydim · Paylaş',()=>studio13.actions({ids:c.ids,ad:name(c.stil),amac:d.amac})));
           if(c.neden)card.append(node('p',c.neden));
           const details=fold('Parçalar');
           details.append(node('p',c.ids.map(i=>products[i].ad).join(' · ')));card.append(details);
@@ -163,8 +168,31 @@ else (()=>{
     out.append(grid);
   }
   f.onsubmit=e=>{e.preventDefault();run()};
-  f.onchange=()=>{dates();token++;if(!demo){state.form=values();state.signature=null;persist();out.replaceChildren();status.textContent='Yeni tercihlerle plan oluştur.'}};
+  f.onchange=e=>{
+    if(e.target===el.etkin){
+      const v=el.etkin.selectedOptions[0].dataset;
+      el.ic.checked=v.ic==='1';
+      el.cikis.value=v.start.padStart(2,'0')+':00';
+      el.donus.value=v.end.padStart(2,'0')+':00';
+    }
+    dates();token++;if(!demo){state.form=values();state.signature=null;persist();out.replaceChildren();status.textContent='Yeni tercihlerle plan oluştur.'}};
   root.querySelectorAll('[data-mode12]').forEach(b=>b.onclick=()=>tab(b.dataset.mode12));
+  if(!demo)window.savedPlan13=async(key,tarih,ids)=>{
+    const old=db.read()[key];
+    if(!old?.data||!old.signature)throw Error('Önce bir plan oluştur.');
+    const v=old.form,d=Dolap11.oku(),sig=signature();
+    const body={...v,mod:key,seed:old.seed,ids:d.ids,kapali:d.kapali,
+      ic:key==='etkinlik'&&v.ic,cikis:+v.cikis.slice(0,2),donus:+v.donus.slice(0,2),
+      amaclar:Array.from({length:7},(_,i)=>v['a'+i]),ekle:{[tarih]:ids},
+      kilit:key==='hafta'?db.fixed(old.data.gunler,[],tarih):{}};
+    const response=await fetch('/planla',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const data=await response.json();
+    if(!response.ok)throw Error(data.hata||'Plan doğrulanamadı.');
+    if(sig!==signature())throw Error('Dolap değişti. Yeniden dene.');
+    db.save(key,{...old,data,signature:sig,time:new Date().toLocaleString('tr-TR'),
+      locks:key==='hafta'?[...new Set([...old.locks,tarih])]:[]});
+    mode=key;location.hash='#haftam';
+  };
   const enter=()=>{if(location.hash==='#haftam'||demo)tab(mode);else token++};
   window.addEventListener('hashchange',enter);
   window.addEventListener('storage',e=>{if(e.key==='ng-dolap11')enter()});

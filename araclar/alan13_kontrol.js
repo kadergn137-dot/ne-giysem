@@ -1,0 +1,53 @@
+const assert=require('node:assert/strict');
+const {alan13,fileShare13}=require('../static/alan13.js');
+const data=new Map();
+const memory={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+const sample=process.argv.includes('--ornek')?JSON.parse(require('fs').readFileSync(0,'utf8')):null;
+const products=sample?.products||Object.fromEntries([32,58,92,1025,1632,1106].map((id,i)=>[id,{
+  model_id:id,kategori:['dis','ust','alt','ayakkabi','ayakkabi','ust'][i],ad:'Ürün '+id,webp:id+'.webp',hex:'#333333'}]));
+const a={ids:[32,58,92,1025],ad:'Minimalist',amac:'Günlük'},b={...a,ids:[1632,58,92,32]};
+const legacy=JSON.stringify([a,b]);
+data.set('ne-giysem-panolar',legacy);
+const db=alan13(memory,products);
+assert.equal(db.read().saved.length,1);
+db.save(b);
+assert.equal(db.read().saved.length,1);
+assert.equal(data.get('ne-giysem-panolar'),legacy);
+assert.equal(alan13(memory,products).read().saved.length,1);
+const id=db.main(a.ids);
+db.board('1','Günlük');db.board('1','Hafta sonu');
+assert.equal(db.read().boards[0].title,'Hafta sonu');
+db.member('1',id,true);db.member('1',id,true);
+assert.deepEqual(db.read().boards[0].keys,[id]);
+db.member('1',id,false);assert.equal(db.read().boards[0].keys.length,0);
+db.board('1',null);assert.equal(db.read().boards.length,0);
+db.price(32,'1200');assert.equal(db.stats([32])[0].cpw,null);
+db.wear(a.ids,'2026-01-01');db.wear(b.ids,'2026-01-01');
+assert.equal(db.read().wear.length,1);
+db.wear(a.ids,'2026-01-02');assert.equal(db.stats([32])[0].cpw,600);
+assert.equal(db.stats([58])[0].cpw,null);
+db.wear(a.ids,'2026-01-01',true);assert.equal(db.stats([32])[0].cpw,1200);
+db.wear(a.ids,'2026-01-02',true);
+assert.equal(db.stats([32])[0].count,0);
+const card=db.share({...a,location:'PRIVATE',history:'PRIVATE'});
+assert.deepEqual(card.items.map(x=>x.src),a.ids.map(i=>products[i].webp));
+assert(!JSON.stringify(card).includes('PRIVATE'));
+assert(!JSON.stringify(card).includes('1200'));
+assert(!fileShare13({},{}));assert(fileShare13({share(){},canShare:()=>true},{}));
+db.remove(id);assert.equal(db.read().saved.length,0);
+if(sample){
+  const t=performance.now();
+  const outfits=sample.outfits;
+  outfits.forEach(o=>db.save(o));db.save(a);db.save(b);
+  db.board('1','Her gün');db.board('2','Ofis');
+  for(const o of db.read().saved)db.member(o.amac==='İş'?'2':'1',o.key,true);
+  const days=[-55,-9,-4,-1];
+  for(const [j,n] of days.entries()){
+    const day=new Date();day.setDate(day.getDate()+n);
+    db.wear(outfits[j].ids,day.toISOString().slice(0,10));
+  }
+  for(const [j,i] of [...new Set(db.read().wear.flatMap(x=>x.ids))].slice(0,5).entries())db.price(i,500+j*250);
+  const cpw=db.stats(sample.ids).filter(p=>p.cpw!==null);
+  console.error('migrasyon OK, saved/boards/wear/CPW/ms',db.read().saved.length,db.read().boards.length,db.read().wear.length,cpw.length,(performance.now()-t).toFixed(2));
+  process.stdout.write(JSON.stringify(db.read()));
+}else console.log('OK');

@@ -9,7 +9,7 @@
 <label>Başlangıç<input name="ilk" type="date"></label>
 <label data-for12="seyahat">Bitiş<input type="date" name="son"></label>
 <label data-for12="seyahat">Seyahat amacı<select name="tur"><option>Karışık</option><option>Günlük</option><option>İş</option></select></label>
-<label data-for12="etkinlik">Etkinlik<select name="etkin">{% for a in plan.ETKINLIK %}<option>{{ a }}</option>{% endfor %}</select></label>
+<label data-for12="etkinlik">Etkinlik (düğünde davetli)<select name="etkin">{% for a in plan.ETKINLIK %}<option data-ic="{{ 1 if plan.SENARYO[a].ic else 0 }}" data-start="{{ plan.SENARYO[a].cikis }}" data-end="{{ plan.SENARYO[a].donus }}">{{ a }}</option>{% endfor %}</select></label>
 <label data-for12="etkinlik">Giyim kodu<select name="formal"><option value="">Etkinliğe göre</option>{% for k,v in amaclar %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
 <label>Çıkış<input name="cikis" type="time" step="3600" required value="08:00"></label>
 <label>Dönüş<input name="donus" type="time" step="3600" required value="20:00"></label>

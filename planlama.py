@@ -9,12 +9,22 @@ import gardrop as g
 import katalog as k
 
 U = g.U
-ETKINLIK = {
-    "İş toplantısı":"is", "Sunum":"is", "Akşam yemeği":"date", "Date":"date",
-    "Doğum günü":"date", "Düğün":"resmi", "Nişan":"resmi", "Mezuniyet":"resmi",
-    "Bayram":"is", "Davet":"resmi", "Konser":"gunluk", "Okul etkinliği":"gunluk",
-    "Hafta sonu":"gunluk",
-}
+# Amaç ailesi, iç mekân varsayımı, hareketlilik, başlangıç ve dönüş.
+SENARYO = {}
+for adlar, aile, ic, hareket, saat, donus in (
+    ("İş toplantısı|Sunum|Ofis|İş görüşmesi", "is", True, False, 9, 18),
+    ("Akşam yemeği|Date|Aile yemeği|Doğum günü", "date", True, False, 18, 22),
+    ("Düğün|Nişan|Davet", "resmi", True, False, 18, 23),
+    ("Mezuniyet", "resmi", False, True, 14, 21),
+    ("Bayram|Bayram ziyareti", "is", True, True, 11, 19),
+    ("Okul|Üniversite|Okul etkinliği", "gunluk", True, True, 8, 17),
+    ("Konser", "gunluk", False, True, 18, 23),
+    ("Kahve", "gunluk", True, False, 14, 17),
+    ("Hafta sonu|Şehir gezisi", "gunluk", False, True, 10, 19),
+):
+    for ad in adlar.split("|"):
+        SENARYO[ad] = dict(amac=aile, ic=ic, hareket=hareket, cikis=saat, donus=donus)
+ETKINLIK = {ad: s["amac"] for ad, s in SENARYO.items()}
 AMAC = {"Günlük":"gunluk","İş":"is","Okul":"gunluk","Resmî":"resmi",
         "Akşam / Date":"date","Hafta sonu":"gunluk"}
 GUNLER = "Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi Pazar".split()
@@ -117,6 +127,8 @@ def adaylar(h, amac, ayar, aktif, kapali, sinyal, rng, sabit=()):
         puan,f = sonuc
         yakin = deneyim.carpan([U[i] for i in ids],sinyal,None)
         q = puan + 24*(yakin-1) + 2*sum(i in aktif for i in ids)
+        if ayar.get("mod")=="etkinlik" and SENARYO[ayar["etkin"]]["hareket"]:
+            q += 2*any(U[i]["kategori"]=="ayakkabi" and U[i]["tur"] in ("sneaker","bot") for i in ids)
         if ayar.get("ic"):
             q += sum(1 for p in (U[i] for i in ids) if p["kategori"]=="ust" and p.get("yalitim",3)<=2)
         if ayar.get("ic") and h["ust"]-t >= 5:
@@ -128,7 +140,7 @@ def adaylar(h, amac, ayar, aktif, kapali, sinyal, rng, sabit=()):
         if not all(yuva):
             continue
         uygun_plan.append((s,yuva))
-        if len(sabit)==len(yuva) and all(i in kat for i,kat in zip(sabit,yuva)):
+        if len(sabit)==len(yuva) and len(set(sabit))==len(sabit) and all(set(sabit).intersection(kat) for kat in yuva):
             ekle(tuple(sabit),s)
     if tek:
         try:
@@ -275,6 +287,39 @@ def paket(gunler,ayar):
             for i in sorted(cantada)]
 
 
+def kayit_dogrula(ids, h, a, ayar, aktif, kapali):
+    """Kayıtlı ürünler olduğu gibi kalır. Eksik veya yanlış parça tamamlanmaz."""
+    if not ids or len(set(ids)) != len(ids):
+        raise ValueError("Kayıt eksik veya tekrarlı.")
+    if kapali.intersection(ids):
+        raise ValueError("Bu görünümde bugün kullanamadığın bir parça var.")
+    if ayar["tek"] and not aktif.issuperset(ids):
+        raise ValueError("Görünümün tamamı aktif dolabında yok.")
+    c = [U[i] for i in ids]
+    if not all(k.koleksiyona_uygun(p,ayar["grup"]) for p in c):
+        raise ValueError("Bu görünüm seçilen koleksiyona uygun değil.")
+    if any(not g.moda.uygun(p) for p in c):
+        raise ValueError("Kayıtta artık önerilmeyen bir parça var.")
+    if h["y"] >= 50 and any(p.get("yagmur_riski") for p in c):
+        raise ValueError("Ayakkabı beklenen yağışa uygun değil.")
+    if h["y"] >= 50 and not any(p.get("aksesuar_rolu")=="yagis" for p in c):
+        raise ValueError("Yağış tahmini için bu kayıtta şemsiye eksik.")
+    if any(k.hava_bandi(h["t"]) not in p["hava"] for p in c):
+        raise ValueError("Parçalardan biri bu sıcaklık aralığına uygun değil.")
+    if any(a not in p["amac"] for p in c if p.get("aksesuar_rolu") not in k.KIS_ROLLERI):
+        raise ValueError("Kayıt bu günün amacına uygun değil.")
+    ana = {i for i in ids if U[i]["kategori"]!="aksesuar"}
+    for s, katlar, roller in g.planlar(h["t"],h["y"],ayar["grup"],a,ayar["stil"],kapali):
+        if len(ana)!=len(katlar) or not all(ana.intersection(kat) for kat in katlar):
+            continue
+        if not all(set(ids).intersection(r) for r in roller):
+            continue
+        sonuc = uygun(ids,h,a,s)
+        if sonuc:
+            return dict(ids=tuple(ids),stil=s,f=sonuc[1],q=sonuc[0])
+    raise ValueError("Kayıt stil, resmiyet veya hava kurallarını karşılamıyor.")
+
+
 def olustur(veri, ayar, sinyal):
     mod = ayar["mod"]
     etkin = mod=="etkinlik"
@@ -304,6 +349,9 @@ def olustur(veri, ayar, sinyal):
             a = AMAC[ad]
         d = dict(tarih=gun,gun=GUNLER[tarih.weekday()],hava=h,ad=ad,amac=a)
         gunler.append(d)
+        hedef = ayar.get("ekle",{}).get(gun)
+        if not h and hedef:
+            raise ValueError("Bu tarih için hava doğrulanamadı.")
         if not h:
             d["not"]="Bu tarih veya dönüş saati için güvenilir tahmin yok."
             havuzlar.append([])
@@ -311,7 +359,10 @@ def olustur(veri, ayar, sinyal):
         sabit = ayar.get("kilit",{}).get(gun,[])
         seed = ayar["seed"]
         liste = adaylar(h,a,ayar,aktif,kapali,sinyal,Random(seed*31+n),sabit)
-        if sabit:
+        if hedef:
+            kilit[n] = kayit_dogrula(hedef,h,a,ayar,aktif,kapali)
+            liste = [kilit[n]] + [c for c in liste if g.iskelet(c["ids"])!=g.iskelet(hedef)]
+        elif sabit:
             eski = next((c for c in liste if list(c["ids"])==sabit),None)
             if eski:
                 kilit[n] = eski
@@ -341,7 +392,9 @@ def olustur(veri, ayar, sinyal):
                 d["eksik"]=cache[key]
         havuzlar.append(liste)
     if etkin:
-        gunler[0]["secenek"] = secenekler(havuzlar[0])
+        gunler[0]["secenek"] = ([kilit[0]] if 0 in kilit else secenekler(havuzlar[0]))
+        if 0 in kilit:
+            kilit[0]["etiket"]="Kaydedilen seçim"
         for c in gunler[0]["secenek"]:
             c["neden"] = deneyim.aciklama([U[i] for i in c["ids"]],h["t"],h["y"])
         if gunler[0]["secenek"]:

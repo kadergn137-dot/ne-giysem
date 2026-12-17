@@ -86,6 +86,7 @@ else (()=>{
     $('ozet11').textContent=x.ids.length+' parça · '+(x.ids.length-x.kapali.length)+' aktif · '+x.kapali.length+' bugün kapalı';
     $('elde11').replaceChildren(...x.ids.filter(i=>map.has(i)).map(i=>tile(i,'list')));
     browse();
+    document.dispatchEvent(new Event("dolap13"));
   }
   function result(r,x){
     if(r.hata){log.textContent=r.hata;return}

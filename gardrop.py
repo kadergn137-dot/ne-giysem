@@ -35,6 +35,11 @@ def planlar(t, y, grup, amac, stil, kapali):
                 continue
         havuz[p["kategori"]].append(p)
     roller = sorted(k.KIS_ROLLERI) if t <= 2 else []
+    # Üç eksik kış aksesuarının toplam kaybı 30 puanı aşıyorsa botsuz
+    # veya korumasız seçimle eşiği düşürmek yerine bir koruyucu yuva aç.
+    if 2 < t < 10 and (10-t)*4.5 > 30:
+        havuz["koruma"] = [p for rol in sorted(k.KIS_ROLLERI) for p in havuz[rol]]
+        roller.append("koruma")
     if y >= 50:
         roller.append("yagis")
     if any(not havuz[r] for r in roller):
@@ -189,6 +194,8 @@ def analiz(aktif, kapali, t, y, grup, amac, stil="", sinyal=None, sadece=False):
         for rows in veri.values():
             for ids, ss, _ in list(rows.values()):
                 for p in ekler:
+                    if any(U[i].get("aksesuar_rolu")==p["aksesuar_rolu"] for i in ids):
+                        continue
                     v = (*ids, p["id"])
                     c = [U[i] for i in v]
                     for s in sorted(ss):

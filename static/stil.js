@@ -11,6 +11,7 @@
     timer = setTimeout(() => $('.toast').textContent = '', 2300);
   }
   function saved() {
+    if(globalThis.studio13?.store)return studio13.store.read().saved;
     try {
       const data = JSON.parse(localStorage.getItem(key) || '[]');
       return data.filter(x => Array.isArray(x?.ids) && x.ids.every(Number.isInteger));
@@ -53,6 +54,7 @@
   }
   function mark() {
     syncVotes();
+    if(globalThis.studio13?.store)return studio13.mark();
     const keys = new Set(saved().map(o => identity(o.ids)));
     all('figure .bookmark').forEach(b => {
       const on = keys.has(voteId(b.closest('figure')));
@@ -63,6 +65,7 @@
     });
   }
   async function favorites() {
+    if(globalThis.studio13)return studio13.home();
     const box = $('#favoriler'), list = saved();
     box.replaceChildren();
     if (!list.length) {
@@ -84,6 +87,7 @@
     } catch { box.textContent = 'Kayıtlar açılamadı. Lütfen tekrar dene.'; }
   }
   function toggle(b) {
+    if(globalThis.studio13)return studio13.bookmark(b);
     const figure = b.closest('figure'), values = ids(figure);
     const list = saved();
     const index = list.findIndex(x => identity(x.ids) === identity(values));

@@ -8,12 +8,15 @@
 <link rel="stylesheet" href="/static/dolap11.css">
 <script defer src="/static/dolap11.js"></script>
 <script defer src="/static/plan.js"></script>
+<script defer src="/static/alan13.js"></script>
+<script defer src="/static/studio13.js"></script>
 <script defer src="/static/studio10.js"></script>
 <title>Ne Giysem? · Günün panosu</title>
 <script src="{{ url_for('static',filename='tema.js') }}"></script>
 <link rel="stylesheet" href="{{ url_for('static',filename='stil.css') }}">
 <link rel="stylesheet" href="/static/studio10.css">
 <link rel="stylesheet" href="/static/plan.css">
+<link rel="stylesheet" href="/static/studio13.css">
 <script defer src="{{ url_for('static',filename='stil.js') }}"></script>
 </head><body class="studio">
 {% from 'pano.html' import ikon, urun, pano with context %}
@@ -23,7 +26,7 @@
 <a class="wordmark" href="#akis">ne giysem<span>?</span></a>
 {% if not hata %}
 <nav aria-label="Ana menü">
-{% for key,label,i in [('akis','Akış','grid'),('kesfet','Keşfet','compass'),('haftam','Haftam','stack'),('kayitlar','Kaydedilenler','save'),('dolap-panel','Dolabım','aski')] %}
+{% for key,label,i in [('akis','Akış','grid'),('kesfet','Keşfet','compass'),('haftam','Planla','stack'),('kayitlar','Kaydedilenler','save'),('dolap-panel','Dolabım','aski')] %}
 <a href="#{{ key }}">{{ ikon(i) }}<span>{{ label }}</span></a>
 {% endfor %}
 </nav>
@@ -86,6 +89,7 @@
 <select name="kaynak" aria-label="Pano kaynağı"><option value="">Yeni öneriler</option><option value="kayit">Kaydettiklerim</option><option value="oy">Beğendiklerim</option></select>
 </form>
 <p class="dipnot">Keşfet’teki sıcaklıklar örnek senaryolardır. Güncel tahmin için Akış’a dön.</p>
+<details class="a13"><summary>Neden bunları görüyorum?</summary><p id="neden13">Seçtiğin filtreler ve uygun reçeteler kullanılır.</p></details>
 <div class="masonry" id="ilham"></div><p id="kesdurum" role="status"></p>
 <button class="primary" id="kesdevam" hidden>Daha fazla göster</button>
 <details class="rehber"><summary>Stil rehberi</summary><select id="stil-sec" aria-label="Stil rehberi">
@@ -100,7 +104,7 @@
 </details>
 </section>
 <section id="kayitlar" hidden><div class="bar intro"><h1>Kaydedilenler</h1></div>
-<p>Bu tarayıcıya kaydettiğin kombinler</p>
+<div id="alan13" class="a13"></div>
 <button type="button" id="oy-sil" hidden>Beğeni geçmişini temizle</button><div id="favoriler" class="grid"></div></section>
 {% include 'plan.html' %}
 {% include 'dolap.html' %}
