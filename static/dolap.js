@@ -97,7 +97,7 @@ async function kombinOlustur() {
       var secilen = adaylar.find(function (parca) { return secim.includes(parca.id); })
         || adaylar[Math.floor(Math.random() * adaylar.length)];
       sonuc.push({ etiket: KATEGORILER[kat], metin: secilen.ad, foto: secilen.foto, svg: "", dolaptan: true });
-    } else if (HAZIR[kat]) {
+    } else if (HAZIR[kat] && !Dolap11.oku().kapali.includes(HAZIR[kat].id)) {
       sonuc.push({ etiket: KATEGORILER[kat], metin: HAZIR[kat].ad, foto: "", uid: HAZIR[kat].id, webp: HAZIR[kat].webp, dolaptan: false });
     }
   }
@@ -132,6 +132,7 @@ function kutuYap(oge) {
 // Peş peşe tıklamalarda oturum çerezinin güncellenmesini bekle.
 var dolapSirasi = Promise.resolve();
 function kombinuGoster() {
+  if (Dolap11.oku().tek) return;
   dolapSirasi = dolapSirasi.then(async function () {
     var sonuc = await kombinOlustur();
     var kutu = document.getElementById("dolap-kombin");

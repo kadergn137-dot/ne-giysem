@@ -1,0 +1,27 @@
+#zeki{margin:20px auto;max-width:1060px;overflow-wrap:anywhere}
+#zeki details{border:1px solid var(--muted);padding:14px;border-radius:18px;margin:12px 0}
+#zeki summary{cursor:pointer;font-weight:600;padding:10px 0}
+#zeki :is(button,select,input[type=search]){max-width:100%;white-space:normal;height:auto;min-height:44px;padding:10px 14px;margin:5px 0;background:var(--soft);color:var(--ink);border-radius:18px;font-size:14px}
+#zeki .primary{background:var(--ink);color:var(--panel)}
+#zeki label{display:inline-flex;align-items:center;min-height:44px;gap:8px;margin:0 8px}
+#zeki input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+#zeki .raf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,45%),1fr));gap:10px;margin:12px 0}
+#zeki .tile11{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:14px;align-items:center;text-align:center}
+#zeki small{font-size:13px;line-height:1.45}
+#zeki img{width:100%;height:138px;object-fit:contain;background:var(--stage);border-radius:16px}
+#zeki .gain11 img{width:78px;height:78px;vertical-align:middle;margin-right:12px}
+#zeki .gain11 .raf{border-top:1px solid var(--soft);padding-top:10px}
+#zeki h3{margin-top:24px}
+#zeki p{line-height:1.5}
+@media(max-width:500px){#zeki details{padding:10px}#zeki .tile11 button{padding:9px;font-size:13px}}
+
+#zeki .idea11{display:grid;grid-template-columns:minmax(90px,22%) 1fr;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:18px 0}
+#zeki .idea11 h4{font-size:19px;margin:6px 0}
+#zeki .idea11 p{font-size:14px;margin:6px 0}
+#zeki .idea11 details{grid-column:1/-1;margin:0;min-width:0;border:0;padding:0}
+#zeki .hero11{background:var(--soft);padding:18px;border-radius:22px}
+#zeki .hero11 h4{font-size:clamp(20px,3vw,30px)}
+#zeki .look11{background:var(--panel);padding:14px;border-radius:16px;margin-top:12px}
+#zeki .look11 select{width:100%}
+#zeki .look11 .raf{grid-template-columns:repeat(auto-fit,minmax(min(110px,44%),1fr))}
+#zeki .idea11 summary{white-space:normal;padding:10px 15px}

@@ -13,6 +13,7 @@ import requests
 import katalog
 import deneyim
 import dna
+import gardrop
 
 
 class OturumArayuzu(SecureCookieSessionInterface):
@@ -101,7 +102,7 @@ def dolap_kombin():
 
 @app.after_request
 def guvenlik_basliklari(yanit):
-    if request.endpoint in ("kombin", "anasayfa", "dolap_kombin", "kayitlar", "kesfet", "stil_dna"):
+    if request.endpoint in ("kombin", "anasayfa", "dolap_kombin", "kayitlar", "kesfet", "stil_dna", "dolap_analiz"):
         yanit.cache_control.private = True
         yanit.cache_control.no_store = True
     yanit.headers["X-Content-Type-Options"] = "nosniff"
@@ -387,6 +388,39 @@ def kesfet():
                            renkler=katalog.RENK, hissedilen=t if liste is None else None,
                            yagmur=y if liste is None else 0,
                            senaryo=f"{t} °C · {dict(AMACLAR)[amac]}" if liste is None else "")
+
+
+@app.get("/dolap-urunler")
+def dolap_urunler():
+    alanlar = "id ad kategori parca renk stiller cinsiyet malzeme hava webp".split()
+    return [{a: p.get(a) for a in alanlar} for p in katalog.KATALOG]
+
+
+@app.post("/dolap-analiz")
+def dolap_analiz():
+    request.max_content_length = 16384
+    d = request.get_json(silent=True)
+    if not isinstance(d, dict):
+        abort(400)
+    for key in ("ids", "kapali"):
+        ids = d.get(key)
+        if not isinstance(ids, list) or len(ids) > len(katalog.KATALOG) or not all(
+                type(i) is int and i in katalog.URUNLER for i in ids):
+            abort(400)
+    t, y, hedef = d.get("t"), d.get("y"), d.get("hedef", 12)
+    if (type(t) not in (float, int) or not -90 <= t <= 65 or
+            type(y) not in (int, float) or not 0 <= y <= 100 or
+            type(hedef) is not int or not 10 <= hedef <= 15):
+        abort(400)
+    grup, amac, stil = tercihler()
+    kapali = set(d["kapali"])
+    args = (set(d["ids"]) - kapali, kapali, t, y, grup, amac, stil, _sinyal(stil))
+    try:
+        if d.get("kapsul"):
+            return gardrop.kapsul(*args, hedef) or {"hata": "Bu koşullarda yeterli kapsül yok."}
+        return gardrop.analiz(*args)
+    except OverflowError:
+        return {"hata": "Çok fazla eşleşme var. Akış’tan tek stil seçerek tekrar dene."}
 
 
 @app.get("/sw.js")

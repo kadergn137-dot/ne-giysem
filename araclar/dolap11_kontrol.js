@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const data=new Map([['ne-giysem-dolap','[{"ad":"Kazak"}]']]);
+global.localStorage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+const d=require('../static/dolap11.js');
+d.degistir('ids',0);
+d.degistir('kapali',0);
+assert.deepEqual(d.oku().kapali,[0]);
+d.degistir('kapali',0);
+assert.deepEqual(d.oku().kapali,[]);
+d.yaz({...d.oku(),gun:'dün',kapali:[0],tek:true,hedef:13});
+assert.deepEqual(d.oku().kapali,[]);
+assert.deepEqual(d.oku().ids,[0]);
+d.degistir('ids',0);
+assert.deepEqual(d.oku().ids,[]);
+assert.equal(d.oku().tek,true);
+assert.equal(d.oku().hedef,13);
+assert.equal(data.get('ne-giysem-dolap'),'[{"ad":"Kazak"}]');
+console.log('OK');

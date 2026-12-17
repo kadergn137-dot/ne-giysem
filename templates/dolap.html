@@ -1,6 +1,21 @@
 <section id="dolap-panel" hidden>
 <span class="kucuk">Kişisel koleksiyon</span><h2>Dolabım</h2>
 <p>Fotoğraflar ve kayıtlar yalnızca bu tarayıcıda saklanır.</p>
+<div id="zeki" data-t="{{ hissedilen }}" data-y="{{ yagmur }}" data-grup="{{ cinsiyet }}" data-stil="{{ stil or '' }}" data-amac="{{ amac }}">
+<details id="bul"><summary>Katalogdan ekle</summary>
+<input type="search" id="ara11" placeholder="Ürün, renk, stil veya materyal" aria-label="Katalogda ara">
+<div id="urun11" class="raf"></div><button id="devam11">Daha fazla göster</button></details>
+<details open><summary>Katalog dolabım</summary>
+<p id="ozet11"></p><div class="raf" id="elde11"></div></details>
+<label><input type="checkbox" id="tek11"> Sadece Dolabımdan Kombin Yap</label>
+<p>Akış filtreleri · {{ hissedilen }} °C · Yağış %{{ yagmur }} · {{ dict(amaclar)[amac] }} · {{ profiller.get(stil, 'Tüm stiller') }}</p>
+<button id="hesap11" class="primary">Kombin oluştur</button>
+<label>Kapsül boyutu <select id="boy11">{% for i in range(10,16) %}<option>{{ i }}</option>{% endfor %}</select></label>
+<button id="kapsul11">Kapsül oluştur</button>
+<p role="status" id="durum11"></p><div id="rapor11"></div>
+</div>
+<h3>Kişisel fotoğraflı kayıtlar</h3>
+<p>Katalog kimliği olmayan kayıtlar ayrı tutulur ve doğrulanmış kombin sayılarına katılmaz.</p>
 <details id="ekleme"><summary>{{ ikon('arti') }} Kıyafet ekle</summary>
 <div class="satir"><button id="foto-dugme">Fotoğraf seç</button>
 <img id="foto-onizleme" alt="Seçilen fotoğraf" style="display:none">
@@ -21,10 +36,10 @@
 <p id="dolap-mesaj" role="status"></p>
 <div class="filtre alanlar">{{ alanlar(true) }}</div>
 <ul id="dolap-liste"></ul>
-<h3>Dolabımdan kombin</h3>
+<div id="eski11"><h3>Fotoğraflı dolap önerisi</h3>
 <p>Hava ve amacına uyan parçalar kullanılır. Eksikler katalogdan tamamlanır.</p>
 <button class="ana" id="yenile-dugme">{{ ikon('tekrar') }} Dolabımdan kombin oluştur</button>
-<div id="dolap-kombin" aria-live="polite"></div>
+<div id="dolap-kombin" aria-live="polite"></div></div>
 </section>
 <script>
 const KAPSAM={{ kapsam|tojson }}, HAZIR={{ hazir_kategori|tojson }},

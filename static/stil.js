@@ -112,6 +112,7 @@
       text.textContent = value;
       list.append(term,text);
     }
+    details.dispatchEvent(new CustomEvent('dolap-urun',{detail:Number(data.uid)}));
     details.showModal();
   }
   function openBoard(figure) {
