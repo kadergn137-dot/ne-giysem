@@ -14,6 +14,7 @@ import katalog
 import deneyim
 import dna
 import gardrop
+import planlama
 
 
 class OturumArayuzu(SecureCookieSessionInterface):
@@ -102,7 +103,7 @@ def dolap_kombin():
 
 @app.after_request
 def guvenlik_basliklari(yanit):
-    if request.endpoint in ("kombin", "anasayfa", "dolap_kombin", "kayitlar", "kesfet", "stil_dna", "dolap_analiz"):
+    if request.endpoint in ("kombin", "anasayfa", "dolap_kombin", "kayitlar", "kesfet", "stil_dna", "dolap_analiz", "planla"):
         yanit.cache_control.private = True
         yanit.cache_control.no_store = True
     yanit.headers["X-Content-Type-Options"] = "nosniff"
@@ -242,7 +243,7 @@ def sayfa(veri, hata, sehir, cinsiyet, amac, stil, kombin=None, kapsam=None, aki
         hazir.setdefault(parca["kategori"], {"ad": parca["ad"], "id": parca["id"]})
     return render_template(
         "stil.html", **(veri or {"sehir": sehir}), hata=hata, cinsiyet=cinsiyet,
-        amac=amac, stil=stil, profiller=PROFILLER, panolar=panolar,
+        amac=amac, stil=stil, profiller=PROFILLER, panolar=panolar, plan=planlama,
         sorular=[(s[0], [katalog.URUNLER[x[0]] for x in s[1:]]) for s in dna.SORULAR], akis=akis,
         kapsam=kapsam, hazir_kombin=kombin, hazir_kategori=hazir,
         cinsiyetler=CINSIYETLER, amaclar=AMACLAR, renkler=katalog.RENK,
@@ -388,6 +389,45 @@ def kesfet():
                            renkler=katalog.RENK, hissedilen=t if liste is None else None,
                            yagmur=y if liste is None else 0,
                            senaryo=f"{t} °C · {dict(AMACLAR)[amac]}" if liste is None else "")
+
+
+@app.post("/planla")
+def planla():
+    request.max_content_length = 32768
+    d = request.get_json(silent=True)
+    if not isinstance(d, dict):
+        abort(400)
+    def ids(x):
+        return isinstance(x,list) and len(x)<=len(katalog.KATALOG) and all(
+            type(i) is int and i in katalog.URUNLER for i in x)
+    if (d.get("mod") not in ("hafta","etkinlik","seyahat")
+            or d.get("grup") not in ("kadin","erkek","notr")
+            or d.get("stil") not in ("", *PROFILLER)
+            or not ids(d.get("ids")) or not ids(d.get("kapali"))
+            or type(d.get("tek")) is not bool
+            or not isinstance(d.get("onceki",{}),dict) or len(d.get("onceki",{}))>7
+            or not all(ids(x) and len(x)<=12 for x in d.get("onceki",{}).values())
+            or not isinstance(d.get("kilit"),dict) or len(d["kilit"])>7
+            or not all(ids(x) and len(x)<=12 for x in d["kilit"].values())
+            or not isinstance(d.get("sehir"),str) or not 1<=len(d["sehir"].strip())<=80
+            or not all(type(d.get(k)) is int and 0<=d[k]<24 for k in ("cikis","donus"))
+            or type(d.get("seed")) is not int or not 0<=d["seed"]<1000000000
+            or not isinstance(d.get("amaclar"),list) or len(d["amaclar"])!=7
+            or not all(a in tuple(planlama.AMAC) for a in d["amaclar"])
+            or d.get("etkin") not in tuple(planlama.ETKINLIK)
+            or d.get("formal") not in ("",*gardrop.AMACLAR)
+            or d.get("tur") not in ("İş","Günlük","Karışık")):
+        abort(400)
+    try:
+        for key in ("ilk","son"):
+            if d.get(key):
+                planlama.date.fromisoformat(d[key])
+        veri = planlama.tahmin(api_getir,d["sehir"])
+        return planlama.olustur(veri,d,_sinyal(d["stil"]))
+    except OverflowError:
+        return {"hata":"Plan sınırı aşıldı. Daha kısa bir aralık seç."},422
+    except (IndexError, ValueError, TypeError, KeyError, AttributeError):
+        return {"hata":"Şehir, tarih veya hava verisi doğrulanamadı. Tekrar dene."},422
 
 
 @app.get("/dolap-urunler")

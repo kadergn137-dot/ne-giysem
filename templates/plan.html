@@ -1,0 +1,30 @@
+<section id="haftam" hidden>
+<h1>Planım</h1>
+<div class="p-tabs" role="group" aria-label="Plan türü">
+<button data-mode12="hafta">Haftam</button><button data-mode12="etkinlik">Etkinlik</button><button data-mode12="seyahat">Seyahat</button>
+</div>
+<form id="p-form">
+<div class="p-fields">
+<label>Şehir<input name="sehir" maxlength="80" required value="{{ sehir }}"></label>
+<label>Başlangıç<input name="ilk" type="date"></label>
+<label data-for12="seyahat">Bitiş<input type="date" name="son"></label>
+<label data-for12="seyahat">Seyahat amacı<select name="tur"><option>Karışık</option><option>Günlük</option><option>İş</option></select></label>
+<label data-for12="etkinlik">Etkinlik<select name="etkin">{% for a in plan.ETKINLIK %}<option>{{ a }}</option>{% endfor %}</select></label>
+<label data-for12="etkinlik">Giyim kodu<select name="formal"><option value="">Etkinliğe göre</option>{% for k,v in amaclar %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+<label>Çıkış<input name="cikis" type="time" step="3600" required value="08:00"></label>
+<label>Dönüş<input name="donus" type="time" step="3600" required value="20:00"></label>
+</div>
+<details><summary>Tercihler ve günlük amaçlar</summary>
+<div class="p-fields">
+<label>Koleksiyon<select name="grup">{% for k,v in cinsiyetler %}<option value="{{ k }}" {{ 'selected' if k==cinsiyet }}>{{ 'Nötr' if k=='notr' else v }}</option>{% endfor %}</select></label>
+<label>Stil<select name="stil"><option value="">Tüm stiller</option>{% for k,v in profiller.items() %}<option value="{{ k }}" {{ 'selected' if k==stil }}>{{ v }}</option>{% endfor %}</select></label>
+{% for i in range(7) %}<label data-for12="hafta"><span class="p-day">{{ i+1 }}. gün</span><select name="a{{ i }}">{% for a in plan.AMAC %}<option>{{ a }}</option>{% endfor %}</select></label>{% endfor %}
+</div></details>
+<small>Boş başlangıç tarihi için şehirdeki bugün kullanılır. Seyahat en fazla 14 gün. Saatler yerel saattir.</small>
+<div class="p-actions"><label><input type="checkbox" name="tek"> Sadece dolabımdan</label>
+<label data-for12="etkinlik"><input type="checkbox" name="ic"> İç mekân</label>
+<label data-for12="seyahat"><input type="checkbox" name="hafif" checked> Hafif bavul</label>
+<button class="primary" type="submit">Planı oluştur</button></div>
+</form>
+<p id="p-status" role="status"></p><div id="p-result"></div>
+</section>

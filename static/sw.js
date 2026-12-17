@@ -1,5 +1,5 @@
-const CACHE='ne-giysem-v11-2';
-const shell=['/static/dolap11.css','/static/dolap11.js','/static/dolap.js','/static/offline.html','/static/stil.css','/static/studio10.css','/static/stil.js',
+const CACHE='ne-giysem-v12-1';
+const shell=['/static/plan.css','/static/plan.js','/static/dolap11.css','/static/dolap11.js','/static/dolap.js','/static/offline.html','/static/stil.css','/static/studio10.css','/static/stil.js',
   '/static/tema.js','/static/studio10.js','/static/app.webmanifest',
   '/static/icon-180.png','/static/icon-192.png','/static/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell))));

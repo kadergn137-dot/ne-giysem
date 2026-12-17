@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');
+const store=new Map([['ng-dolap11','old']]);
+global.localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+const p=require('../static/plan.js');
+const days=[1,2,3].map(i=>({tarih:String(i),secim:{ids:[i]}}));
+p.save('hafta',{locks:['1'],data:{gunler:days}});
+p.save('seyahat',{bavul:[3,5]});
+assert.deepEqual(p.read().hafta.locks,['1']);
+assert.deepEqual(p.fixed(days,['1'],'2'),{1:[1],3:[3]});
+assert.deepEqual(p.fixed(days,['1']),{1:[1]});
+assert.equal(store.get('ng-dolap11'),'old');
+console.log('OK');
