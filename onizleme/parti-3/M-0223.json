@@ -1,0 +1,41 @@
+{
+  "model_id": "M-0223",
+  "koleksiyon": "Unisex",
+  "model": "Yüksek bilekli kanvas sneaker",
+  "kalip": "Düz yüksek konç, metal gözler, çapraz bağcık ve kauçuk burun koruması",
+  "malzeme": "Pamuk kanvas ve vulkanize kauçuk",
+  "kategori": "Ayakkabı",
+  "renkler": [
+    "Siyah",
+    "Lacivert"
+  ],
+  "stiller": [
+    "ST",
+    "VI"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "cikti": "parti-3/M-0223.json",
+  "ana_renk": "Siyah",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-3113b961-748c-49f3-b558-66fce372f461.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1655,
+      "model_id": "M-0223",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1655.webp",
+      "sha256": "aecc94404086232b70f8980963f087ff156b53052c80cc72972d0ae08442961a",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1656,
+      "model_id": "M-0223",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1656.webp",
+      "sha256": "9a610d01d523dd76ed4cc33b2a9f366b91f389e3b48f501b3b341b5465b7166b",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    }
+  ]
+}

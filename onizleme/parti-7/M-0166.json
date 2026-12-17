@@ -1,0 +1,67 @@
+{
+  "model_id": "M-0166",
+  "model": "Düz kesim kış parkası",
+  "koleksiyon": "Erkek",
+  "kategori": "Dış giyim",
+  "kalip": "Diz üstü düz gövde, körüklü cepler ve yüksek çene koruması",
+  "malzeme": "yalıtımlı dokuma",
+  "stiller": [
+    "MI",
+    "ST"
+  ],
+  "renkler": [
+    "Haki",
+    "Siyah",
+    "Lacivert",
+    "Gri",
+    "Bordo"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Haki",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-c4c7eadd-4807-4f49-a2aa-40319a4ca2ea.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1826,
+      "model_id": "M-0166",
+      "renk": "Haki",
+      "gorsel": "gorseller/1826.webp",
+      "sha256": "e72551166fa33236dbf41b1bf65b922e3a14fb8a398865643120e75c806019ef",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1827,
+      "model_id": "M-0166",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1827.webp",
+      "sha256": "bfb18ee2d7648c9d36e0d1fbe7311750b4ca4fcfd225b26d8b324ce4f702f944",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1828,
+      "model_id": "M-0166",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1828.webp",
+      "sha256": "d3491b3d849d8b3be19b619573a5f07dd315640fe30ca2999169573685416fe5",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1829,
+      "model_id": "M-0166",
+      "renk": "Gri",
+      "gorsel": "gorseller/1829.webp",
+      "sha256": "8f926400275d1a7fcb7d7290b63d3287c5338d7f4990f1328555705f7bde832e",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1830,
+      "model_id": "M-0166",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1830.webp",
+      "sha256": "13b1e7392779031c6b2dbbdcf31c87172e4b6fb135681a9c4bee060c6d61243f",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

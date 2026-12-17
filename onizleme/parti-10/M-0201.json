@@ -1,0 +1,58 @@
+{
+  "model_id": "M-0201",
+  "model": "Dikdörtgen gözlük",
+  "koleksiyon": "Erkek",
+  "kategori": "Aksesuar",
+  "kalip": "Kalın paralel sap ve alçak köprü",
+  "malzeme": "asetat",
+  "stiller": [
+    "MI",
+    "ST"
+  ],
+  "renkler": [
+    "Siyah",
+    "Kahverengi",
+    "Gri",
+    "Lacivert"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Kahverengi",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-4cf939f6-f70d-4c0a-bdd6-83b7ac1ab7f9.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1921,
+      "model_id": "M-0201",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1921.webp",
+      "sha256": "f53f4bb332d2e35d0551bf506bde50668bf439aa27a7fdaf36776564736ed263",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1922,
+      "model_id": "M-0201",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1922.webp",
+      "sha256": "ff8389ade00a7a77eb0afe1c5d0ff6a6c357db2217e50926a33e40edf2f1d75f",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1923,
+      "model_id": "M-0201",
+      "renk": "Gri",
+      "gorsel": "gorseller/1923.webp",
+      "sha256": "8c029157b37d07d5aeb7d223cfd34e0c4a89703adfa4c9792a46534a9ded85b4",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1924,
+      "model_id": "M-0201",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1924.webp",
+      "sha256": "37e819679f5797e277a37dfbffc9b98bbd65a8ee5221273134efb810e0ca707e",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

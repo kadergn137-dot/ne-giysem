@@ -1,0 +1,67 @@
+{
+  "model_id": "M-0186",
+  "model": "Çift dizli iş pantolonu",
+  "koleksiyon": "Erkek",
+  "kategori": "Alt giyim",
+  "kalip": "Diz takviyesi, alet cebi ve geniş düz paça",
+  "malzeme": "kanvas",
+  "stiller": [
+    "ST",
+    "VI"
+  ],
+  "renkler": [
+    "Siyah",
+    "Haki",
+    "Kahverengi",
+    "Bej",
+    "Lacivert"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Haki",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-7c32db60-f924-4e1e-9249-188bd159043f.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1684,
+      "model_id": "M-0186",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1684.webp",
+      "sha256": "62501eb4f2bdb2e7101f17df09ac26120eb870ef0f0e0ccad1971c669c446ec6",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1685,
+      "model_id": "M-0186",
+      "renk": "Haki",
+      "gorsel": "gorseller/1685.webp",
+      "sha256": "f73637dedcfd3e574cbd9bc6416c4913e5360146be3d503b6797b0e4937eb0df",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1686,
+      "model_id": "M-0186",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1686.webp",
+      "sha256": "3976d5a0f710cac7e780d504dc1ba9576d3be18aa449824acd7b30b37b096c99",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1687,
+      "model_id": "M-0186",
+      "renk": "Bej",
+      "gorsel": "gorseller/1687.webp",
+      "sha256": "07a8623cf5aee9d147ec0b175568538d0140eaa85ec24d779b121427e8e1e3e1",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1688,
+      "model_id": "M-0186",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1688.webp",
+      "sha256": "63f08dbffcb749255f9938f4f1ffc06783d1241859ad6607b1c0a1f7ad8d1c5f",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

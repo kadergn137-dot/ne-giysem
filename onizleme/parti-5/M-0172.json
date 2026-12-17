@@ -1,0 +1,77 @@
+{
+  "model_id": "M-0172",
+  "model": "Uzun kollu ragbi polo",
+  "koleksiyon": "Erkek",
+  "kategori": "Üst ve tek parça",
+  "kalip": "Sert kontrast yaka, yatay paneller ve geniş düz gövde",
+  "malzeme": "kalın jarse",
+  "stiller": [
+    "VI",
+    "ST"
+  ],
+  "renkler": [
+    "Lacivert",
+    "Gri",
+    "Bordo",
+    "Yeşil",
+    "Kırmızı",
+    "Beyaz"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Lacivert",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-58798f15-cf01-423f-ab68-0d171de7be8b.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1733,
+      "model_id": "M-0172",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1733.webp",
+      "sha256": "be0f0cf4caf2bd53d294675ccfa9078102e63a2222376a646961bfdae99dd69d",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1734,
+      "model_id": "M-0172",
+      "renk": "Gri",
+      "gorsel": "gorseller/1734.webp",
+      "sha256": "4b48122003618c3df03c4e244702786f9e499b8fe4c950d0a925559c066e7a48",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1735,
+      "model_id": "M-0172",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1735.webp",
+      "sha256": "b695c8c3c991611b6cceb8ae952381ebaf9381d5f724a7938d893fb62ff4d031",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1736,
+      "model_id": "M-0172",
+      "renk": "Yeşil",
+      "gorsel": "gorseller/1736.webp",
+      "sha256": "208f7b3e3fb05dc91a1c2a47c95d4f3615af5c52b181fe8467f68c6e4e8ed90c",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1737,
+      "model_id": "M-0172",
+      "renk": "Kırmızı",
+      "gorsel": "gorseller/1737.webp",
+      "sha256": "7fe63b7874f1463566495ea89253dfdfb360d892112e7b3a9571846815566b80",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1738,
+      "model_id": "M-0172",
+      "renk": "Beyaz",
+      "gorsel": "gorseller/1738.webp",
+      "sha256": "1cb44fe4108fd1102a8ad219a7bcc96052ff1baed9f03ce6a0b3e274270dd045",
+      "islem": "OpenAI ImageGen ile referanstan bağımsız renk üretimi",
+      "kaynak_kimligi": "exec-13605f8a-c197-4714-a5e8-34f5759a03bd.png"
+    }
+  ]
+}

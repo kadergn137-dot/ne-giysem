@@ -1,0 +1,68 @@
+{
+  "model_id": "M-0145",
+  "model": "Yandan tokalı pantolon",
+  "koleksiyon": "Kadın",
+  "kategori": "Alt giyim",
+  "kalip": "Yüksek korsaj, çift yan toka, tek pile, uzun düz paça",
+  "malzeme": "yün gabardin",
+  "stiller": [
+    "OM",
+    "SC",
+    "EL"
+  ],
+  "renkler": [
+    "Siyah",
+    "Lacivert",
+    "Gri",
+    "Kahverengi",
+    "Bej"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Gri",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-a06633a3-dcef-4ab8-9597-4b1a84e10eb9.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1662,
+      "model_id": "M-0145",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1662.webp",
+      "sha256": "986c817abf10af92b5c952239e3669ff4b6c9514de683e3d0de2541f94dec8c2",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1663,
+      "model_id": "M-0145",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1663.webp",
+      "sha256": "f3acf60727f1eb6c665a392df02f23e0ce776bb584aca51ecbeb5f6d534de555",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1664,
+      "model_id": "M-0145",
+      "renk": "Gri",
+      "gorsel": "gorseller/1664.webp",
+      "sha256": "ad2740d16c91341e13a42b456532bae44cbb27ed1dc943cb2a9b64017e3ff3d7",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1665,
+      "model_id": "M-0145",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1665.webp",
+      "sha256": "8329b6eca2f139dfad16cea5f9559a01b6174f57c92524e795db98db7da8cd7f",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1666,
+      "model_id": "M-0145",
+      "renk": "Bej",
+      "gorsel": "gorseller/1666.webp",
+      "sha256": "c62a7f40cb882fc6c18835f6d307bbafe595a80a9a0145f2c8157e4cbe595b87",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "model_id": "M-0179",
+  "model": "Resmi takım yeleği",
+  "koleksiyon": "Erkek",
+  "kategori": "Üst ve tek parça",
+  "kalip": "Altı düğme, sivri ön uç, arka ayar bandı",
+  "malzeme": "kamgarn",
+  "stiller": [
+    "EL",
+    "SC"
+  ],
+  "renkler": [
+    "Siyah",
+    "Lacivert",
+    "Gri",
+    "Kahverengi",
+    "Bordo"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Gri",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-099dd2e7-120a-47e2-998c-adf24fbdaa5f.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1790,
+      "model_id": "M-0179",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1790.webp",
+      "sha256": "68375d612aa9a1ef586ac2f04320773ce7f87fe5260374e436c31327a68895b8",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1791,
+      "model_id": "M-0179",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1791.webp",
+      "sha256": "79d3917a40ddf10bce083784b5511eba0519fdfe12cd0d6470e46c907b2f3498",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1792,
+      "model_id": "M-0179",
+      "renk": "Gri",
+      "gorsel": "gorseller/1792.webp",
+      "sha256": "e776523bb14070277967f5a33e595fa16d177b3496dbcb422f1a94eaf39ce453",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1793,
+      "model_id": "M-0179",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1793.webp",
+      "sha256": "976404600c8eea7e5b511752d342d4edf80b511be26b9dd85f6f40736ce97a87",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1794,
+      "model_id": "M-0179",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1794.webp",
+      "sha256": "50507d0636493dc7a26ec4362b15812a5648bd68df738de5fa995f5fd97aed18",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "model_id": "M-0219",
+  "model": "Retro court sneaker",
+  "koleksiyon": "Unisex",
+  "kategori": "Ayakkabı",
+  "kalip": "Alçak profil, delikli yan panel, süet burun ve doğal kauçuk taban",
+  "malzeme": "Deri ve süet",
+  "stiller": [
+    "VI",
+    "ST"
+  ],
+  "renkler": [
+    "Krem",
+    "Beyaz"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Krem",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-187fd071-68c2-4598-9297-40ee61657410.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1627,
+      "model_id": "M-0219",
+      "renk": "Krem",
+      "gorsel": "gorseller/1627.webp",
+      "sha256": "ab2c229e3dc72674fa2a44af4c1d0f33e99f416c6fd769b9b9c1101b50280099",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1628,
+      "model_id": "M-0219",
+      "renk": "Beyaz",
+      "gorsel": "gorseller/1628.webp",
+      "sha256": "b7396f430f3b3bf935e090c5e29c4932de22647bafdf43e1431ea1a3b0656b62",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    }
+  ]
+}

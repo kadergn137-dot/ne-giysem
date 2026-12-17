@@ -27,5 +27,17 @@
 <div class="bar dip"><div class="dots">
 {% for renk in parcalar|map(attribute='renk')|unique %}<i title="{{ renk }}" style="background:{{ renkler[renk] }}"></i>{% endfor %}
 </div><button class="incele" aria-label="{{ ad }} kombinini incele" aria-haspopup="dialog">{{ ikon('expand') }}{% if ilk %} Ayrıntılar{% endif %}</button></div>
+<div class="karar">
+<details><summary>Neden bu kombin?</summary>
+<p>{{ neden(parcalar, hissedilen|default(none), yagmur|default(0), katman|default(none)) }}</p>
+</details>
+<div class="oylar" role="group" aria-label="Kombini değerlendir">
+{% for kod,metin in [('p','Beğendim'),('n','Beğenmedim')] %}
+<button type="button" data-oy="{{ kod }}" aria-pressed="false" aria-label="{{ metin }}" title="{{ metin }}">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10H3v11h4zm0 0 5-8q3 0 2 5l-.5 2H20q2 0 1 4l-2 7q0 1-2 1H7z"/></svg>
+{% if ilk %}{{ metin }}{% endif %}</button>
+{% endfor %}
+</div>
+</div>
 </figure>
 {% endmacro %}

@@ -1,0 +1,67 @@
+{
+  "model_id": "M-0174",
+  "model": "V yaka kriket süveteri",
+  "koleksiyon": "Erkek",
+  "kategori": "Üst ve tek parça",
+  "kalip": "Derin V yaka, kolsuz, kenarlarda çift çizgili ribana",
+  "malzeme": "saç örgülü yün",
+  "stiller": [
+    "OM",
+    "VI"
+  ],
+  "renkler": [
+    "Krem",
+    "Lacivert",
+    "Gri",
+    "Bordo",
+    "Yeşil"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Krem",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-b5fdaa26-f1fc-4e4c-8d61-07f743d86337.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1744,
+      "model_id": "M-0174",
+      "renk": "Krem",
+      "gorsel": "gorseller/1744.webp",
+      "sha256": "508ea2030ad49aecabfc983f6333f721f6d9eaa306537e5bea480e2f494bb64f",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1745,
+      "model_id": "M-0174",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1745.webp",
+      "sha256": "5343a659cf0ddebe07490796f83caf6b6512bd56adeffc0d14225ffbf14ed93d",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1746,
+      "model_id": "M-0174",
+      "renk": "Gri",
+      "gorsel": "gorseller/1746.webp",
+      "sha256": "5e110e14d2d16b2581342a154d9af213363d10c2846e48bddd5599f7e5d043d7",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1747,
+      "model_id": "M-0174",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1747.webp",
+      "sha256": "9d4efeb9580aed62cbe08a300983e89a86416f4e20c0de2034949c5f3cc667cf",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1748,
+      "model_id": "M-0174",
+      "renk": "Yeşil",
+      "gorsel": "gorseller/1748.webp",
+      "sha256": "db5ce0cf49ef570c0b54a3cec63ed88db67cb8b9aacfb9160a2d0fa89c1f2c16",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "model_id": "M-0197",
+  "model": "Sürüş eldiveni",
+  "koleksiyon": "Erkek",
+  "kategori": "Aksesuar",
+  "kalip": "Boğum perforasyonu, açık bilek ve çıtçıt",
+  "malzeme": "deri",
+  "stiller": [
+    "VI",
+    "SC"
+  ],
+  "renkler": [
+    "Siyah",
+    "Kahverengi",
+    "Bordo",
+    "Camel"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Kahverengi",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-0825b572-5729-4d21-8766-b2534a63c93d.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1893,
+      "model_id": "M-0197",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1893.webp",
+      "sha256": "0b6aaad453c8ff512567a07dfbce1361000130eeddf1a77400883bc92247c175",
+      "islem": "OpenAI ImageGen ile ayrı stüdyo görseli",
+      "kaynak_kimligi": "exec-6ddb48d9-0ba8-4356-afbd-1ff6d48c7bc8.png"
+    },
+    {
+      "id": 1894,
+      "model_id": "M-0197",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1894.webp",
+      "sha256": "792cb7655b45f3d7de7c14eeef8c410141b0e67b66e69fad0a8f9b9d520c6ffb",
+      "islem": "OpenAI ImageGen ile ayrı stüdyo görseli",
+      "kaynak_kimligi": "exec-9ec1b325-dab8-4fa6-a6e5-de6b3a311111.png"
+    },
+    {
+      "id": 1895,
+      "model_id": "M-0197",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1895.webp",
+      "sha256": "d1f23fecd8e30b37266fb7bbbfb887033f4524cdb5279ee391e84d14e44ca4e1",
+      "islem": "OpenAI ImageGen ile ayrı stüdyo görseli",
+      "kaynak_kimligi": "exec-247409e0-bd9b-4915-bd95-d6844e7d3d47.png"
+    },
+    {
+      "id": 1896,
+      "model_id": "M-0197",
+      "renk": "Camel",
+      "gorsel": "gorseller/1896.webp",
+      "sha256": "aeacd3f49198e6ca255a568511579ae0b77c07fdb8712c372bd334e25aba8f63",
+      "islem": "OpenAI ImageGen ile ayrı stüdyo görseli",
+      "kaynak_kimligi": "exec-37438f53-f82b-49c4-86d5-1ab6b8603e18.png"
+    }
+  ]
+}

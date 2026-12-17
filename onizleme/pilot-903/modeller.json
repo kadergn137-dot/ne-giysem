@@ -1,0 +1,178 @@
+[
+  {
+    "id": "P01",
+    "tur": "Chelsea bot",
+    "koleksiyon": "Kadın",
+    "kesim": "İnce bilek, badem burun ve blok topuk",
+    "materyal": "Deri",
+    "renk": "Bordo",
+    "gorsel": "gorseller/P01.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "3a3d4703c06802735f0b94f3d117a8fac5291a0c275d2d0e12dbe45eac8a1655"
+  },
+  {
+    "id": "P02",
+    "tur": "Chelsea bot",
+    "koleksiyon": "Erkek",
+    "kesim": "Yuvarlak burun, geniş lastik ve alçak topuk",
+    "materyal": "Deri",
+    "renk": "Bordo",
+    "gorsel": "gorseller/P02.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "e5a41b0917d84453430934b0989c0f7dd081033aa02aefcf33e025aad443c127"
+  },
+  {
+    "id": "P03",
+    "tur": "Jean",
+    "koleksiyon": "Kadın",
+    "kesim": "Yüksek bel, geniş paça",
+    "materyal": "Pamuk denim",
+    "renk": "İndigo",
+    "gorsel": "gorseller/P03.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "2bded07f8ae2eb941abcecf55ef0ed79a97343d850aa90c8e10a9fb9541cf501"
+  },
+  {
+    "id": "P04",
+    "tur": "Jean",
+    "koleksiyon": "Erkek",
+    "kesim": "Orta bel, bileğe daralan paça",
+    "materyal": "Pamuk denim",
+    "renk": "İndigo",
+    "gorsel": "gorseller/P04.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "9c98dfd5b8f90d057dbab635d17e92c42fbec37d7b8db1b043d659961df22681"
+  },
+  {
+    "id": "P05",
+    "tur": "Chino",
+    "koleksiyon": "Kadın",
+    "kesim": "Yüksek bel, ön pile ve hafif daralan duble paça",
+    "materyal": "Pamuk dimi",
+    "renk": "Bej",
+    "gorsel": "gorseller/P05.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "8c4f668af88b794c4f481ab6374cfaf8a4a84dc3f0ba4ac2ee994ef128e835f9"
+  },
+  {
+    "id": "P06",
+    "tur": "Chino",
+    "koleksiyon": "Erkek",
+    "kesim": "Düz ön, tam boy düz paça",
+    "materyal": "Pamuk dimi",
+    "renk": "Bej",
+    "gorsel": "gorseller/P06.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "433b81a3c310103ee25f274ec6bffadbdceb81082f325a8bc807c02c4231ab5a"
+  },
+  {
+    "id": "P07",
+    "tur": "Gömlek",
+    "koleksiyon": "Kadın",
+    "kesim": "Pensli bel ve uzun manşet",
+    "materyal": "Pamuk poplin",
+    "renk": "Açık mavi",
+    "gorsel": "gorseller/P07.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "2ea901df5fa994cd91ebcf5a4eb0714e384b1aa13379a2364cf59d4b1b1e0253"
+  },
+  {
+    "id": "P08",
+    "tur": "Gömlek",
+    "koleksiyon": "Erkek",
+    "kesim": "Düz gövde, düğmeli yaka ve göğüs cebi",
+    "materyal": "Oxford pamuk",
+    "renk": "Açık mavi",
+    "gorsel": "gorseller/P08.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "a91873f01d6d20a3cce2ed4d0f4c1e217a728b0ee8f7f047984b007871f1ccac"
+  },
+  {
+    "id": "P09",
+    "tur": "Kazak",
+    "koleksiyon": "Kadın",
+    "kesim": "V yaka, ince örgü, oturan bel",
+    "materyal": "Merino yünü",
+    "renk": "Gri melanj",
+    "gorsel": "gorseller/P09.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "6ff2d88420941e01c15c4119632711e122009338b796fe0b5c9671cadd8cc68b"
+  },
+  {
+    "id": "P10",
+    "tur": "Kazak",
+    "koleksiyon": "Erkek",
+    "kesim": "Bisiklet yaka, kalın saç örgüsü",
+    "materyal": "Yün",
+    "renk": "Gri melanj",
+    "gorsel": "gorseller/P10.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "860cd4e2d323dce54c812212841def7b4d039cef0dc64cf401b04670ea7d47db"
+  },
+  {
+    "id": "P11",
+    "tur": "Blazer",
+    "koleksiyon": "Kadın",
+    "kesim": "Tek düğme, belirgin bel ve yuvarlak etek",
+    "materyal": "Yünlü dokuma",
+    "renk": "Lacivert",
+    "gorsel": "gorseller/P11.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "eee74f951c54f1336431f02dd9abed5b45cdec67c90dab5f23c7539e7ddedfe5"
+  },
+  {
+    "id": "P12",
+    "tur": "Blazer",
+    "koleksiyon": "Erkek",
+    "kesim": "İki düğme, geniş omuz ve uzun gövde",
+    "materyal": "Yünlü dokuma",
+    "renk": "Lacivert",
+    "gorsel": "gorseller/P12.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "f7d34410d914eff153d8e1960430d496aaab5c1b0a481698c0b9725d1092c2f1"
+  },
+  {
+    "id": "P13",
+    "tur": "Kaban",
+    "koleksiyon": "Kadın",
+    "kesim": "Hafif bel oyuntusu, tek sıra düğme ve düz etek",
+    "materyal": "Yünlü kaşe",
+    "renk": "Camel",
+    "gorsel": "gorseller/P13.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "a2c2f71e0a70ea88d6205b0e38f0cfc0c01f247103b3489f4855dddc80647250"
+  },
+  {
+    "id": "P14",
+    "tur": "Kaban",
+    "koleksiyon": "Erkek",
+    "kesim": "Kruvaze ön, geniş klapa ve düz gövde",
+    "materyal": "Yünlü kaşe",
+    "renk": "Camel",
+    "gorsel": "gorseller/P14.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "e99ab78ef463081d60848835eef4e52779cb70538ad1256eb65893594dae946d"
+  },
+  {
+    "id": "P15",
+    "tur": "Loafer",
+    "koleksiyon": "Kadın",
+    "kesim": "Metal köprü, ince taban ve alçak saya",
+    "materyal": "Deri",
+    "renk": "Koyu kahverengi",
+    "gorsel": "gorseller/P15.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "4eed905f11c8e35e48e219ca6338d705789aa414526e1f4f3c1e5127046eac37"
+  },
+  {
+    "id": "P16",
+    "tur": "Loafer",
+    "koleksiyon": "Erkek",
+    "kesim": "Penny bant, yüksek saya ve katmanlı topuk",
+    "materyal": "Deri",
+    "renk": "Koyu kahverengi",
+    "gorsel": "gorseller/P16.png",
+    "kaynak": "OpenAI ImageGen",
+    "sha256": "6b990226f30ee7992c2abfcd51bd131b3ea0451dd056a63b4030ee766e57df8e"
+  }
+]

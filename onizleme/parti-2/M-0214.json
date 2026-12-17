@@ -1,0 +1,77 @@
+{
+  "model_id": "M-0214",
+  "model": "Boxy tişört",
+  "koleksiyon": "Unisex",
+  "kategori": "Üst ve tek parça",
+  "kalip": "Geniş kısa gövde, dirseğe yaklaşan kol ve kalın ribana yaka",
+  "malzeme": "Ağır gramajlı pamuk jarse",
+  "stiller": [
+    "MI",
+    "ST",
+    "VI"
+  ],
+  "renkler": [
+    "Mavi",
+    "Beyaz",
+    "Siyah",
+    "Krem",
+    "Haki",
+    "Gri"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Mavi",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-5724e437-6f3e-4a86-8a53-3e1fe4a6c5f2.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1602,
+      "model_id": "M-0214",
+      "renk": "Mavi",
+      "gorsel": "gorseller/1602.webp",
+      "sha256": "f41750a9013b42548ba860009c6175095884ed001e9e866400a0e96a709bd53f",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1603,
+      "model_id": "M-0214",
+      "renk": "Beyaz",
+      "gorsel": "gorseller/1603.webp",
+      "sha256": "6e6f294cd25996ea613feba44a70b98ff5e94e30d12c80cbbb6e0f1902288cdd",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1604,
+      "model_id": "M-0214",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1604.webp",
+      "sha256": "5c7705f8c27481fb2f7f1a266c06632d932da2c6a96f27cefe14132a4e54f02e",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1605,
+      "model_id": "M-0214",
+      "renk": "Krem",
+      "gorsel": "gorseller/1605.webp",
+      "sha256": "bb7271001da96541d7edd236e114b9376d3deec576ad19bc515e1f0bde7fa680",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1606,
+      "model_id": "M-0214",
+      "renk": "Haki",
+      "gorsel": "gorseller/1606.webp",
+      "sha256": "ea0962256d3697b4ba53e19255b39a9fd8250b36264d6d40dc515efb9a49813b",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1607,
+      "model_id": "M-0214",
+      "renk": "Gri",
+      "gorsel": "gorseller/1607.webp",
+      "sha256": "d29ac58b5ec0c581bec856aa3513431799e605c1f23e54dadbf69ed04b67e313",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    }
+  ]
+}

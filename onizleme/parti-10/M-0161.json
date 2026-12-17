@@ -1,0 +1,58 @@
+{
+  "model_id": "M-0161",
+  "model": "Kedi gözü gözlük",
+  "koleksiyon": "Kadın",
+  "kategori": "Aksesuar",
+  "kalip": "Kalkık köşeler ve dar oval cam",
+  "malzeme": "asetat",
+  "stiller": [
+    "VI",
+    "EL"
+  ],
+  "renkler": [
+    "Siyah",
+    "Kahverengi",
+    "Bordo",
+    "Gri"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Kahverengi",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-f90a328a-74e8-40fc-b14b-13b84b062d1a.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1909,
+      "model_id": "M-0161",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1909.webp",
+      "sha256": "83f7228809441a048052c856475f38c8f8d4ed4e7994c8e8743096e00e6e462f",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1910,
+      "model_id": "M-0161",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1910.webp",
+      "sha256": "c2d717b69349c5488d01c860343343d8ca39db0ae5116aa2954d8d324dd2499e",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1911,
+      "model_id": "M-0161",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1911.webp",
+      "sha256": "a54bde69dbd23260416a64be1c289e13c4a873afcdf29f75b637035970b67674",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1912,
+      "model_id": "M-0161",
+      "renk": "Gri",
+      "gorsel": "gorseller/1912.webp",
+      "sha256": "ddfd8a5c5378da9c2ae30056d38f274d0f56a8892ec00ec07af06b2012bb296c",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

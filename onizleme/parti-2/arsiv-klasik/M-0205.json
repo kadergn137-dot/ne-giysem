@@ -1,0 +1,78 @@
+{
+  "model_id": "M-0205",
+  "model": "Düz kesim poplin gömlek",
+  "koleksiyon": "Unisex",
+  "kategori": "Üst ve tek parça",
+  "kalip": "Penssiz düz yanlar, geniş arka kutu pili, gizli pat ve düz manşet",
+  "malzeme": "pamuk poplin",
+  "stiller": [
+    "OM",
+    "SC",
+    "EL",
+    "MI"
+  ],
+  "renkler": [
+    "Beyaz",
+    "Krem",
+    "Mavi",
+    "Lacivert",
+    "Gri",
+    "Pembe"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Mavi",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-fe39fbab-e617-4ae7-85da-ccf2bcb39a20.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1557,
+      "model_id": "M-0205",
+      "renk": "Beyaz",
+      "gorsel": "gorseller/1557.webp",
+      "sha256": "cc8ddf47a7837fb0731d26c0ba0ba99c6dacf154eb8b2f953e191e9021afd1b9",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1558,
+      "model_id": "M-0205",
+      "renk": "Krem",
+      "gorsel": "gorseller/1558.webp",
+      "sha256": "7f4057fd49c829203ed15c01b82d10db709377724c6fc7c7dbc8ab47d0ef7542",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1559,
+      "model_id": "M-0205",
+      "renk": "Mavi",
+      "gorsel": "gorseller/1559.webp",
+      "sha256": "8fd3ce64e9aaed724a89c29529628fa4726013bc3e00e2d1476f41a8acf9cadf",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1560,
+      "model_id": "M-0205",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1560.webp",
+      "sha256": "c567c8660b94c7f892c9cfff5befb07730121bf2db3439004864d1a0d038857f",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1561,
+      "model_id": "M-0205",
+      "renk": "Gri",
+      "gorsel": "gorseller/1561.webp",
+      "sha256": "59c723a7bd7fd5136b9f9cd9947fbda52acfa9338c44d88fa053ac8889619a43",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1562,
+      "model_id": "M-0205",
+      "renk": "Pembe",
+      "gorsel": "gorseller/1562.webp",
+      "sha256": "d3ef9e5f89a0c60a16de7ae2f8f602b0559c9c1ead4088f9b72b3415e9f8e7af",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    }
+  ]
+}

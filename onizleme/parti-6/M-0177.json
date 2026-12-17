@@ -1,0 +1,68 @@
+{
+  "model_id": "M-0177",
+  "model": "Çift cepli western gömlek",
+  "koleksiyon": "Erkek",
+  "kategori": "Üst ve tek parça",
+  "kalip": "Sivri ön ve arka roba, çıtçıtlı manşetler",
+  "malzeme": "ince denim",
+  "stiller": [
+    "VI",
+    "SC"
+  ],
+  "renkler": [
+    "Mavi",
+    "Siyah",
+    "Lacivert",
+    "Gri",
+    "Beyaz"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Mavi",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-a86d9f4f-2176-447c-80fd-c660cdbd0215.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1780,
+      "model_id": "M-0177",
+      "renk": "Mavi",
+      "gorsel": "gorseller/1780.webp",
+      "sha256": "2b453327fde1955cfd265c29d604a148b2ef9904d756d6065939e8ae0ed274b6",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1781,
+      "model_id": "M-0177",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1781.webp",
+      "sha256": "536e95263658d7ce26cda09b1dddb329f1f2b3319d00b3c765a3d7be9848efbd",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1782,
+      "model_id": "M-0177",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1782.webp",
+      "sha256": "b4a9ffec9889be4abd12f46d38d635026224f14495170f9b0929a85e16c8d5b1",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1783,
+      "model_id": "M-0177",
+      "renk": "Gri",
+      "gorsel": "gorseller/1783.webp",
+      "sha256": "1d637af8db57f811eb0d5c40a63141bb880f71665ae83601cc10fe8e84a55632",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1784,
+      "model_id": "M-0177",
+      "renk": "Beyaz",
+      "gorsel": "gorseller/1784.webp",
+      "sha256": "b4f2d59b42ef0b4fab81d08ca49250f68f8fc6788c3baedc976f60e61bfc5711",
+      "islem": "OpenAI ImageGen ile referanstan bağımsız renk üretimi",
+      "kaynak_kimligi": "exec-98ac0a25-854e-4a26-b580-0c2f309aad2d.png"
+    }
+  ]
+}

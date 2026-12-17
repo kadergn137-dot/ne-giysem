@@ -1,0 +1,72 @@
+{
+  "model_id": "M-0167",
+  "model": "Aviator ceket",
+  "koleksiyon": "Erkek",
+  "kategori": "Dış giyim",
+  "kalip": "Geniş kürklü yaka, belde ayar tokaları ve kalın manşet",
+  "malzeme": "kürklü süet",
+  "stiller": [
+    "VI",
+    "ST"
+  ],
+  "renkler": [
+    "Kahverengi",
+    "Camel",
+    "Siyah",
+    "Bordo",
+    "Krem"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Kahverengi",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-82087686-5957-47ac-81ce-3b884dd3d64f.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1831,
+      "model_id": "M-0167",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1831.webp",
+      "sha256": "cef979585bff37177535fc27f38329eb99685c8cce82d2f65475111553b87bd1",
+      "islem": "OpenAI ImageGen ile referanstan bağımsız renk üretimi",
+      "kaynak_kimligi": "exec-e9894b6e-4a32-42a2-acec-cd416b32b8b3.png"
+    },
+    {
+      "id": 1832,
+      "model_id": "M-0167",
+      "renk": "Camel",
+      "gorsel": "gorseller/1832.webp",
+      "sha256": "f6bfdc713c1303465e7af811766b8c7ac9d5f12584b9b374bc78d599ab969c7a",
+      "islem": "OpenAI ImageGen ile referanstan bağımsız renk üretimi",
+      "kaynak_kimligi": "exec-070890c3-6d69-407c-9d33-2ee4339d0f73.png"
+    },
+    {
+      "id": 1833,
+      "model_id": "M-0167",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1833.webp",
+      "sha256": "38e67e1ba4115798791bdf580fb9df4978b1b0d8050d5f9901332d035dc8df54",
+      "islem": "OpenAI ImageGen ile referanstan bağımsız renk üretimi",
+      "kaynak_kimligi": "exec-b370989c-9e93-4422-b586-da038300cc79.png"
+    },
+    {
+      "id": 1834,
+      "model_id": "M-0167",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1834.webp",
+      "sha256": "d25484a888f6de9b0c329b2bc0878d9281088305eff9ed2ce85116a4334c5689",
+      "islem": "OpenAI ImageGen ile referanstan bağımsız renk üretimi",
+      "kaynak_kimligi": "exec-c5eca60f-85fc-4b40-bf20-a4e999cee16d.png"
+    },
+    {
+      "id": 1835,
+      "model_id": "M-0167",
+      "renk": "Krem",
+      "gorsel": "gorseller/1835.webp",
+      "sha256": "a08cce046fb5136a8c924b99e430eaedb94713dabcb3d4065d3d573a0651e310",
+      "islem": "OpenAI ImageGen ile referanstan bağımsız renk üretimi",
+      "kaynak_kimligi": "exec-aa5f0138-354f-43c5-864c-a243466edaa5.png"
+    }
+  ]
+}

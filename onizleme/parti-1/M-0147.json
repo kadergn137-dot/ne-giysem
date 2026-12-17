@@ -1,0 +1,77 @@
+{
+  "model_id": "M-0147",
+  "model": "Bilek boyu chino",
+  "koleksiyon": "Kadın",
+  "kategori": "Alt giyim",
+  "kalip": "Yüksek bel, ön pile ve hafif daralan duble paça",
+  "malzeme": "pamuk dimi",
+  "stiller": [
+    "MI",
+    "SC",
+    "OM"
+  ],
+  "renkler": [
+    "Bej",
+    "Haki",
+    "Lacivert",
+    "Krem",
+    "Gri",
+    "Siyah"
+  ],
+  "pilot": "P05",
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Bej",
+  "kaynak_sha256": "8c4f668af88b794c4f481ab6374cfaf8a4a84dc3f0ba4ac2ee994ef128e835f9",
+  "kaynak": "OpenAI ImageGen · onaylı pilot",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1526,
+      "model_id": "M-0147",
+      "renk": "Bej",
+      "gorsel": "gorseller/1526.webp",
+      "sha256": "6080ca6b6cfb7a7b8138dbbff93f46eb2f18f225c96e3e92fb862e5ca746dce9",
+      "islem": "Pilot"
+    },
+    {
+      "id": 1527,
+      "model_id": "M-0147",
+      "renk": "Haki",
+      "gorsel": "gorseller/1527.webp",
+      "sha256": "ab303b97433268bebd08fda6a1a6c37bb3707ceee76cc8b295afe0ee73dd2af1",
+      "islem": "Yerel renk dönüşümü"
+    },
+    {
+      "id": 1528,
+      "model_id": "M-0147",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1528.webp",
+      "sha256": "3b169107454fb67d75c6b3b18611a067b4033f8234c965c3e1ba8e0632c94255",
+      "islem": "Yerel renk dönüşümü"
+    },
+    {
+      "id": 1529,
+      "model_id": "M-0147",
+      "renk": "Krem",
+      "gorsel": "gorseller/1529.webp",
+      "sha256": "78362bccebb54a8916bc05958b368d3da9422c0ba94ff253bef58aff3e84f065",
+      "islem": "Yerel renk dönüşümü"
+    },
+    {
+      "id": 1530,
+      "model_id": "M-0147",
+      "renk": "Gri",
+      "gorsel": "gorseller/1530.webp",
+      "sha256": "d44742cc5b7e0e4025251b461b98cbdd33dad368dbad0179d2cd647a5c0c3f30",
+      "islem": "Yerel renk dönüşümü"
+    },
+    {
+      "id": 1531,
+      "model_id": "M-0147",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1531.webp",
+      "sha256": "99ef7a5811938cc8622351e717bb148a80a49ad29d1043a2f9d7c8308a473779",
+      "islem": "Yerel renk dönüşümü"
+    }
+  ]
+}

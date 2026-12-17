@@ -1,0 +1,67 @@
+{
+  "model_id": "M-0135",
+  "model": "A kesim yağmurluk",
+  "koleksiyon": "Kadın",
+  "kategori": "Dış giyim",
+  "kalip": "Sırtta körük, diz boyu genişleyen gövde, gizli kapüşon",
+  "malzeme": "kaplamalı dokuma",
+  "stiller": [
+    "MI",
+    "SC"
+  ],
+  "renkler": [
+    "Haki",
+    "Bej",
+    "Siyah",
+    "Lacivert",
+    "Mavi"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Haki",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-44fbc2d2-9a86-4b02-a19b-87d59bd65d9f.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1846,
+      "model_id": "M-0135",
+      "renk": "Haki",
+      "gorsel": "gorseller/1846.webp",
+      "sha256": "3412ef0fe70abf2e20e2e7b461b248b6eeed6460e8b8d4216bf86fab3397717a",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1847,
+      "model_id": "M-0135",
+      "renk": "Bej",
+      "gorsel": "gorseller/1847.webp",
+      "sha256": "ba90b5c4e04b6bc60d5dd7b966a85afc81626328dfda0dce892633f19a738fcd",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1848,
+      "model_id": "M-0135",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1848.webp",
+      "sha256": "edcc56bd468fed6aca3180b49489007c5a92e73824cdf1395e0ef0cfc1499981",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1849,
+      "model_id": "M-0135",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1849.webp",
+      "sha256": "83bf3651f0915622ad0b4ff41a7354aff6fc6226e4089c7cf83eb519fbf2f4cd",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1850,
+      "model_id": "M-0135",
+      "renk": "Mavi",
+      "gorsel": "gorseller/1850.webp",
+      "sha256": "2edb5158d92ed78539b770a594c2dc91af1779f467be2b0dbe63b4e98faaa0a0",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

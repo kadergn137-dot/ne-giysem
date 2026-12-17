@@ -1,0 +1,76 @@
+{
+  "model_id": "M-0189",
+  "model": "Kordonlu tatil şortu",
+  "koleksiyon": "Erkek",
+  "kategori": "Alt giyim",
+  "kalip": "Yuvarlak yan yırtmaç, esnek bel ve kısa paça",
+  "malzeme": "keten pamuk",
+  "stiller": [
+    "MI",
+    "OM"
+  ],
+  "renkler": [
+    "Bej",
+    "Haki",
+    "Lacivert",
+    "Beyaz",
+    "Mavi",
+    "Siyah"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Bej",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-0c40b43f-abe0-4fdc-a9ce-05d3f893d787.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1700,
+      "model_id": "M-0189",
+      "renk": "Bej",
+      "gorsel": "gorseller/1700.webp",
+      "sha256": "8534160e8e2e47b0203e6cb5b69a3250aa164e75b2bfbc73709dec60722df962",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1701,
+      "model_id": "M-0189",
+      "renk": "Haki",
+      "gorsel": "gorseller/1701.webp",
+      "sha256": "69a94b838a3fe9b98fd0f02ae75241b62a8833effd9616bc49a87a5f39f94f65",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1702,
+      "model_id": "M-0189",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1702.webp",
+      "sha256": "7a7e6952eba5c13661e9ed906eac62ca8ffcd6e5e3a546e53abec41c3cbffa28",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1703,
+      "model_id": "M-0189",
+      "renk": "Beyaz",
+      "gorsel": "gorseller/1703.webp",
+      "sha256": "8d16191894c89b3df0f4395966b3ed2e9259ae3a8fd5dfd72dd193258a3b635b",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1704,
+      "model_id": "M-0189",
+      "renk": "Mavi",
+      "gorsel": "gorseller/1704.webp",
+      "sha256": "ccb152335e897ac1cbe52aaa167f6650adc078390fbd0814590c819019d1300f",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1705,
+      "model_id": "M-0189",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1705.webp",
+      "sha256": "b2c917ceab981a4e342e8eec896ab343a096bde5bcd8df9abab4b13c494a9ea3",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

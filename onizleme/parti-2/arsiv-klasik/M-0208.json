@@ -1,0 +1,60 @@
+{
+  "model_id": "M-0208",
+  "model": "Klasik Derby",
+  "koleksiyon": "Unisex",
+  "kategori": "Ayakkabı",
+  "kalip": "Üç gözlü açık bağcık, yuvarlak burun, ince kenar ve alçak ökçe",
+  "malzeme": "düz deri",
+  "stiller": [
+    "OM",
+    "SC",
+    "EL",
+    "MI"
+  ],
+  "renkler": [
+    "Siyah",
+    "Kahverengi",
+    "Bordo",
+    "Camel"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Camel",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-31afbcc3-0372-43d1-a1c4-2fd8b2533da1.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1573,
+      "model_id": "M-0208",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1573.webp",
+      "sha256": "d8103788d79d786322c3967e85a9223263981582f1af7893ac5dc4969d6cac52",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1574,
+      "model_id": "M-0208",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1574.webp",
+      "sha256": "d05bc972cc0a0b62da0a488ed5b14611c8bd559567cfb43fcc0f89de300a8a5b",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1575,
+      "model_id": "M-0208",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1575.webp",
+      "sha256": "1faef402f2e444918678fc4e2a3e7f472e6937be9d733e585b5e595585c9d52d",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1576,
+      "model_id": "M-0208",
+      "renk": "Camel",
+      "gorsel": "gorseller/1576.webp",
+      "sha256": "99eca4b23ff0ea44ba6f61640dd0c136e2f03f8f4dcf83d48f142dc0ac595f25",
+      "islem": "Ana görsel"
+    }
+  ]
+}

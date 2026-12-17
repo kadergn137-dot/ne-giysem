@@ -1,0 +1,1984 @@
+{
+  "hedef": {
+    "model": 210,
+    "urun": 1061,
+    "yeni_model": 82,
+    "yeni_urun": 394
+  },
+  "referans": "pilot-903/modeller.json",
+  "referans_sha256": {
+    "P01": "3a3d4703c06802735f0b94f3d117a8fac5291a0c275d2d0e12dbe45eac8a1655",
+    "P02": "e5a41b0917d84453430934b0989c0f7dd081033aa02aefcf33e025aad443c127",
+    "P03": "2bded07f8ae2eb941abcecf55ef0ed79a97343d850aa90c8e10a9fb9541cf501",
+    "P04": "9c98dfd5b8f90d057dbab635d17e92c42fbec37d7b8db1b043d659961df22681",
+    "P05": "8c4f668af88b794c4f481ab6374cfaf8a4a84dc3f0ba4ac2ee994ef128e835f9",
+    "P06": "433b81a3c310103ee25f274ec6bffadbdceb81082f325a8bc807c02c4231ab5a",
+    "P07": "2ea901df5fa994cd91ebcf5a4eb0714e384b1aa13379a2364cf59d4b1b1e0253",
+    "P08": "a91873f01d6d20a3cce2ed4d0f4c1e217a728b0ee8f7f047984b007871f1ccac",
+    "P09": "6ff2d88420941e01c15c4119632711e122009338b796fe0b5c9671cadd8cc68b",
+    "P10": "860cd4e2d323dce54c812212841def7b4d039cef0dc64cf401b04670ea7d47db",
+    "P11": "eee74f951c54f1336431f02dd9abed5b45cdec67c90dab5f23c7539e7ddedfe5",
+    "P12": "f7d34410d914eff153d8e1960430d496aaab5c1b0a481698c0b9725d1092c2f1",
+    "P13": "a2c2f71e0a70ea88d6205b0e38f0cfc0c01f247103b3489f4855dddc80647250",
+    "P14": "e99ab78ef463081d60848835eef4e52779cb70538ad1256eb65893594dae946d",
+    "P15": "4eed905f11c8e35e48e219ca6338d705789aa414526e1f4f3c1e5127046eac37",
+    "P16": "6b990226f30ee7992c2abfcd51bd131b3ea0451dd056a63b4030ee766e57df8e"
+  },
+  "kurallar": [
+    "İlk partide eşleşen pilotları önce kontrol et. Uygun temel görseli tekrar üretme. P05 ve P13 için son onaylanan kesim esas alınır. Pilot kodları referanstır, ürün kimliği değildir.",
+    "Her partide önce bir ana renk ile kalıbı doğrula. Kadın ve erkek karşılıklarını etiketsiz yan yana incele. Kesim, oran ve yapı ayrışmalı. Aynı temel görseli, yeniden ölçeklemeyi veya renk değişimini ayrı model olarak kabul etme.",
+    "Mağazada karşılığı olmayan tasarımları reddet. Unisex kalıbın ortak kullanıma uygunluğunu doğrula.",
+    "P01 ve P02 son Chelsea görselleri deri dokusu ve koyu bordo standardıdır. Bordodan kahverengiye, lacivertten parlak maviye kayma ret nedenidir. Yalnız listelenen paletleri kullan.",
+    "Onaylanan temelden sonra varyasyonlara geç. Her modelin durumunu ve çıktı yolunu kaydet. Kesintide bekleyen ilk kayıttan sürdür. Ana katalog ve mevcut kimlikler ayrı tutulur."
+  ],
+  "partiler": [
+    {
+      "parti": 1,
+      "konu": "Pilot eşleştirmesi",
+      "modeller": [
+        {
+          "model_id": "M-0148",
+          "model": "Blok topuk Chelsea",
+          "koleksiyon": "Kadın",
+          "kategori": "Ayakkabı",
+          "kalip": "İnce konç, dar elastik panel, uzun badem burun ve 5 cm blok topuk",
+          "malzeme": "düz deri",
+          "stiller": [
+            "SC",
+            "MI",
+            "EL"
+          ],
+          "renkler": [
+            "Siyah",
+            "Kahverengi",
+            "Bordo",
+            "Camel",
+            "Krem"
+          ],
+          "pilot": "P01",
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-1/M-0148.json"
+        },
+        {
+          "model_id": "M-0150",
+          "model": "Kare burun loafer",
+          "koleksiyon": "Kadın",
+          "kategori": "Ayakkabı",
+          "kalip": "İnce kösele kenar, alçak saya, metal köprü",
+          "malzeme": "parlak deri",
+          "stiller": [
+            "OM",
+            "SC"
+          ],
+          "renkler": [
+            "Siyah",
+            "Krem",
+            "Bordo",
+            "Kahverengi",
+            "Camel"
+          ],
+          "pilot": "P15",
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-1/M-0150.json"
+        },
+        {
+          "model_id": "M-0147",
+          "model": "Bilek boyu chino",
+          "koleksiyon": "Kadın",
+          "kategori": "Alt giyim",
+          "kalip": "Yüksek bel, arka bel pensleri, kalçada pay, kısa dar paça ve yan yırtmaç",
+          "malzeme": "pamuk dimi",
+          "stiller": [
+            "MI",
+            "SC",
+            "OM"
+          ],
+          "renkler": [
+            "Bej",
+            "Haki",
+            "Lacivert",
+            "Krem",
+            "Gri",
+            "Siyah"
+          ],
+          "pilot": "P05",
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-1/M-0147.json"
+        },
+        {
+          "model_id": "M-0183",
+          "model": "Relaxed taper jean",
+          "koleksiyon": "Erkek",
+          "kategori": "Alt giyim",
+          "kalip": "Bol kalça, kademeli daralan paça ve kıvrık paça",
+          "malzeme": "yıkanmış denim",
+          "stiller": [
+            "ST",
+            "MI"
+          ],
+          "renkler": [
+            "Mavi",
+            "Siyah",
+            "Lacivert",
+            "Gri",
+            "Beyaz"
+          ],
+          "pilot": "P04",
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-1/M-0183.json"
+        },
+        {
+          "model_id": "M-0138",
+          "model": "Pensli poplin gömlek",
+          "koleksiyon": "Kadın",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Arka pens, uzatılmış manşet, kavisli etek",
+          "malzeme": "poplin",
+          "stiller": [
+            "SC",
+            "OM"
+          ],
+          "renkler": [
+            "Beyaz",
+            "Mavi",
+            "Lacivert",
+            "Krem",
+            "Pembe"
+          ],
+          "pilot": "P07",
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-1/M-0138.json"
+        },
+        {
+          "model_id": "M-0164",
+          "model": "Yapılandırılmış takım ceketi",
+          "koleksiyon": "Erkek",
+          "kategori": "Dış giyim",
+          "kalip": "Geniş çentikli yaka, belirgin omuz, çift yırtmaç ve iki düğme",
+          "malzeme": "kamgarn",
+          "stiller": [
+            "EL",
+            "SC"
+          ],
+          "renkler": [
+            "Siyah",
+            "Lacivert",
+            "Gri",
+            "Kahverengi",
+            "Bordo"
+          ],
+          "pilot": "P12",
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-1/M-0164.json"
+        },
+        {
+          "model_id": "M-0130",
+          "model": "Prenses dikişli kaban",
+          "koleksiyon": "Kadın",
+          "kategori": "Dış giyim",
+          "kalip": "Belden şekillenen parçalı gövde, arkada yürüyüş pili, midi boy",
+          "malzeme": "kaşe",
+          "stiller": [
+            "EL",
+            "OM"
+          ],
+          "renkler": [
+            "Siyah",
+            "Camel",
+            "Gri",
+            "Kahverengi",
+            "Lacivert"
+          ],
+          "pilot": "P13",
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-1/M-0130.json"
+        }
+      ]
+    },
+    {
+      "parti": 2,
+      "konu": "Unisex",
+      "modeller": [
+        {
+          "model_id": "M-0218",
+          "model": "Fermuarlı kapüşonlu hırka",
+          "koleksiyon": "Unisex",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Düşük omuz, tam boy metal fermuar, bölünmüş kanguru cep ve ribana manşet",
+          "malzeme": "Şardonlu pamuklu üç iplik",
+          "stiller": [
+            "MI",
+            "ST"
+          ],
+          "renkler": [
+            "Gri",
+            "Siyah",
+            "Lacivert",
+            "Krem",
+            "Haki"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-2/M-0218.json"
+        },
+        {
+          "model_id": "M-0211",
+          "model": "Düz renk günlük sneaker",
+          "koleksiyon": "Unisex",
+          "kategori": "Ayakkabı",
+          "kalip": "Geniş yuvarlak burun, alçak bilek, düz bağcık ve kauçuk taban",
+          "malzeme": "Taneli deri",
+          "stiller": [
+            "MI",
+            "SC",
+            "ST"
+          ],
+          "renkler": [
+            "Krem",
+            "Beyaz",
+            "Gri",
+            "Siyah"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-2/M-0211.json"
+        },
+        {
+          "model_id": "M-0219",
+          "model": "Retro court sneaker",
+          "koleksiyon": "Unisex",
+          "kategori": "Ayakkabı",
+          "kalip": "Alçak profil, delikli yan panel, süet burun ve doğal kauçuk taban",
+          "malzeme": "Deri ve süet",
+          "stiller": [
+            "VI",
+            "ST"
+          ],
+          "renkler": [
+            "Krem",
+            "Beyaz"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-2/M-0219.json"
+        },
+        {
+          "model_id": "M-0220",
+          "model": "Retro runner",
+          "koleksiyon": "Unisex",
+          "kategori": "Ayakkabı",
+          "kalip": "Havadar file, kavisli süet katmanlar ve yükselen köpük taban",
+          "malzeme": "File ve süet",
+          "stiller": [
+            "VI",
+            "ST"
+          ],
+          "renkler": [
+            "Gri",
+            "Lacivert"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-2/M-0220.json"
+        },
+        {
+          "model_id": "M-0221",
+          "model": "Minimal deri sneaker",
+          "koleksiyon": "Unisex",
+          "kategori": "Ayakkabı",
+          "kalip": "Dikişsiz yan panel, yalın burun ve ince taban",
+          "malzeme": "Düz deri",
+          "stiller": [
+            "MI",
+            "SC"
+          ],
+          "renkler": [
+            "Beyaz",
+            "Krem"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-2/M-0221.json"
+        },
+        {
+          "model_id": "M-0222",
+          "model": "Kanvas lifestyle sneaker",
+          "koleksiyon": "Unisex",
+          "kategori": "Ayakkabı",
+          "kalip": "Alçak bilek, metal bağcık gözleri ve geniş kauçuk kenar",
+          "malzeme": "Kanvas ve süet",
+          "stiller": [
+            "ST",
+            "VI"
+          ],
+          "renkler": [
+            "Lacivert",
+            "Siyah"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-2/M-0222.json"
+        },
+        {
+          "model_id": "M-0212",
+          "model": "Kapüşonlu şişme mont",
+          "koleksiyon": "Unisex",
+          "kategori": "Dış giyim",
+          "kalip": "Kutu gövde, geniş yatay dolgu kanalları ve esnek manşet",
+          "malzeme": "Mat naylon",
+          "stiller": [
+            "ST",
+            "MI"
+          ],
+          "renkler": [
+            "Gri",
+            "Siyah",
+            "Haki",
+            "Lacivert",
+            "Kahverengi"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-2/M-0212.json"
+        },
+        {
+          "model_id": "M-0213",
+          "model": "Oversize sweatshirt",
+          "koleksiyon": "Unisex",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Düşük omuz, geniş kol, ribana bel ve bisiklet yaka",
+          "malzeme": "Kalın pamuklu üç iplik",
+          "stiller": [
+            "ST",
+            "MI",
+            "VI"
+          ],
+          "renkler": [
+            "Gri",
+            "Krem",
+            "Lacivert",
+            "Bordo",
+            "Haki",
+            "Siyah"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-2/M-0213.json"
+        },
+        {
+          "model_id": "M-0214",
+          "model": "Boxy tişört",
+          "koleksiyon": "Unisex",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Geniş kısa gövde, dirseğe yaklaşan kol ve kalın ribana yaka",
+          "malzeme": "Ağır gramajlı pamuk jarse",
+          "stiller": [
+            "MI",
+            "ST",
+            "VI"
+          ],
+          "renkler": [
+            "Mavi",
+            "Beyaz",
+            "Siyah",
+            "Krem",
+            "Haki",
+            "Gri"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-2/M-0214.json"
+        },
+        {
+          "model_id": "M-0216",
+          "model": "Yarım fermuarlı rüzgârlık",
+          "koleksiyon": "Unisex",
+          "kategori": "Dış giyim",
+          "kalip": "Reglan kol, kanguru cep ve ayarlanabilir etek ucu",
+          "malzeme": "Hafif ripstop",
+          "stiller": [
+            "ST",
+            "MI"
+          ],
+          "renkler": [
+            "Lacivert",
+            "Siyah",
+            "Haki",
+            "Gri",
+            "Bordo"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-2/M-0216.json"
+        },
+        {
+          "model_id": "M-0217",
+          "model": "Bol düz paça jean",
+          "koleksiyon": "Unisex",
+          "kategori": "Alt giyim",
+          "kalip": "Orta bel, rahat kalça, geniş düz paça ve beş cep",
+          "malzeme": "Yıkanmış pamuk denim",
+          "stiller": [
+            "VI",
+            "ST",
+            "MI"
+          ],
+          "renkler": [
+            "Mavi",
+            "Lacivert",
+            "Siyah",
+            "Gri"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-2/M-0217.json"
+        }
+      ]
+    },
+    {
+      "parti": 3,
+      "konu": "Ayakkabı",
+      "modeller": [
+        {
+          "model_id": "M-0149",
+          "model": "Platform postal",
+          "koleksiyon": "Kadın",
+          "kategori": "Ayakkabı",
+          "kalip": "Yüksek dar konç, çift katmanlı testere taban, arka fermuar",
+          "malzeme": "mat deri",
+          "stiller": [
+            "ST",
+            "VI"
+          ],
+          "renkler": [
+            "Siyah",
+            "Bordo"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-3/M-0149.json"
+        },
+        {
+          "model_id": "M-0151",
+          "model": "Burun kapaklı Oxford",
+          "koleksiyon": "Kadın",
+          "kategori": "Ayakkabı",
+          "kalip": "Badem burun, kapalı bağcık, ince bilek oyuğu ve kısa blok topuk",
+          "malzeme": "deri",
+          "stiller": [
+            "EL",
+            "VI"
+          ],
+          "renkler": [
+            "Bordo",
+            "Siyah"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-3/M-0151.json"
+        },
+        {
+          "model_id": "M-0152",
+          "koleksiyon": "Kadın",
+          "model": "Alçak profilli retro sneaker",
+          "kalip": "İnce doğal kauçuk taban, uzatılmış burun, süet takviye ve düz bağcık",
+          "malzeme": "Deri ve süet",
+          "kategori": "Ayakkabı",
+          "renkler": [
+            "Krem",
+            "Gri"
+          ],
+          "stiller": [
+            "VI",
+            "ST"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-3/M-0152.json"
+        },
+        {
+          "model_id": "M-0153",
+          "koleksiyon": "Kadın",
+          "model": "Teknik retro runner",
+          "kalip": "File pencereler, dokuma bağcık köprüleri, topuk desteği ve parçalı köpük taban",
+          "malzeme": "File, süet ve sentetik paneller",
+          "kategori": "Ayakkabı",
+          "renkler": [
+            "Gri",
+            "Lacivert"
+          ],
+          "stiller": [
+            "ST",
+            "VI"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-3/M-0153.json"
+        },
+        {
+          "model_id": "M-0154",
+          "model": "Arkası açık kısa topuklu ayakkabı",
+          "koleksiyon": "Kadın",
+          "kategori": "Ayakkabı",
+          "kalip": "Sivri burun, ayarlı ince arka kayış ve kısa topuk",
+          "malzeme": "deri",
+          "stiller": [
+            "EL",
+            "OM"
+          ],
+          "renkler": [
+            "Krem",
+            "Siyah"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-3/M-0154.json"
+        },
+        {
+          "model_id": "M-0155",
+          "model": "Diz altı yağmur çizmesi",
+          "koleksiyon": "Kadın",
+          "kategori": "Ayakkabı",
+          "kalip": "Baldırda ayar körüğü, dar bilek, kalın oluklu taban",
+          "malzeme": "kauçuk",
+          "stiller": [
+            "MI",
+            "ST"
+          ],
+          "renkler": [
+            "Haki",
+            "Lacivert"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-3/M-0155.json"
+        },
+        {
+          "model_id": "M-0191",
+          "model": "Mokasen dikişli kış botu",
+          "koleksiyon": "Erkek",
+          "kategori": "Ayakkabı",
+          "kalip": "U burun dikişi, geniş konç ve kalın kama taban",
+          "malzeme": "yağlı deri",
+          "stiller": [
+            "VI",
+            "ST"
+          ],
+          "renkler": [
+            "Kahverengi",
+            "Siyah"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-3/M-0191.json"
+        },
+        {
+          "model_id": "M-0192",
+          "koleksiyon": "Erkek",
+          "model": "Court sneaker",
+          "kalip": "Geniş delikli burun, katmanlı bağcık paneli, dolgulu bilek ve kalın çanak taban",
+          "malzeme": "Taneli deri",
+          "kategori": "Ayakkabı",
+          "renkler": [
+            "Beyaz",
+            "Krem"
+          ],
+          "stiller": [
+            "ST",
+            "VI"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-3/M-0192.json"
+        },
+        {
+          "model_id": "M-0193",
+          "model": "Klasik kayık ayakkabısı",
+          "koleksiyon": "Erkek",
+          "kategori": "Ayakkabı",
+          "kalip": "Çevresel bağcık, iki göz ve ince kanallı taban",
+          "malzeme": "mat deri",
+          "stiller": [
+            "OM",
+            "VI"
+          ],
+          "renkler": [
+            "Lacivert",
+            "Kahverengi"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-3/M-0193.json"
+        },
+        {
+          "model_id": "M-0194",
+          "model": "Kapalı burun balıkçı sandaleti",
+          "koleksiyon": "Erkek",
+          "kategori": "Ayakkabı",
+          "kalip": "Geniş örgülü bantlar ve ayarlı bilek tokası",
+          "malzeme": "deri",
+          "stiller": [
+            "SC",
+            "MI"
+          ],
+          "renkler": [
+            "Camel",
+            "Kahverengi"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-3/M-0194.json"
+        },
+        {
+          "model_id": "M-0223",
+          "koleksiyon": "Unisex",
+          "model": "Yüksek bilekli kanvas sneaker",
+          "kalip": "Düz yüksek konç, metal gözler, çapraz bağcık ve kauçuk burun koruması",
+          "malzeme": "Pamuk kanvas ve vulkanize kauçuk",
+          "kategori": "Ayakkabı",
+          "renkler": [
+            "Siyah",
+            "Lacivert"
+          ],
+          "stiller": [
+            "ST",
+            "VI"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-3/M-0223.json"
+        }
+      ],
+      "sneaker_referanslari": {
+        "aileler": [
+          {
+            "model": "Alçak profilli retro sneaker",
+            "kalip": "İnce doğal kauçuk taban, uzatılmış burun, süet takviye ve düz bağcık",
+            "malzeme": "Deri ve süet"
+          },
+          {
+            "model": "Teknik retro runner",
+            "kalip": "File pencereler, dokuma bağcık köprüleri, topuk desteği ve parçalı köpük taban",
+            "malzeme": "File, süet ve sentetik paneller"
+          },
+          {
+            "model": "Court sneaker",
+            "kalip": "Geniş delikli burun, katmanlı bağcık paneli, dolgulu bilek ve kalın çanak taban",
+            "malzeme": "Taneli deri"
+          },
+          {
+            "model": "Yüksek bilekli kanvas sneaker",
+            "kalip": "Düz yüksek konç, metal gözler, çapraz bağcık ve kauçuk burun koruması",
+            "malzeme": "Pamuk kanvas ve vulkanize kauçuk"
+          }
+        ],
+        "ilke": "Kadın ve erkek koleksiyonlarında dört aileyi ayrı kalıp ve oranlarla çeşitlendir. Unisex için yalnız ortak kullanıma uygun tasarımları seç. Logo, marka grafiği veya birebir kopya kullanma."
+      }
+    },
+    {
+      "parti": 4,
+      "konu": "Alt giyim",
+      "modeller": [
+        {
+          "model_id": "M-0144",
+          "model": "Kavisli paça jean",
+          "koleksiyon": "Kadın",
+          "kategori": "Alt giyim",
+          "kalip": "Yüksek bel, dışa kavisli yan dikiş ve dar bilek",
+          "malzeme": "denim",
+          "stiller": [
+            "ST",
+            "VI"
+          ],
+          "renkler": [
+            "Mavi",
+            "Siyah",
+            "Lacivert",
+            "Beyaz",
+            "Gri"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-4/M-0144.json"
+        },
+        {
+          "model_id": "M-0145",
+          "model": "Yandan tokalı pantolon",
+          "koleksiyon": "Kadın",
+          "kategori": "Alt giyim",
+          "kalip": "Yüksek korsaj, çift yan toka, tek pile, uzun düz paça",
+          "malzeme": "yün gabardin",
+          "stiller": [
+            "OM",
+            "SC",
+            "EL"
+          ],
+          "renkler": [
+            "Siyah",
+            "Lacivert",
+            "Gri",
+            "Kahverengi",
+            "Bej"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-4/M-0145.json"
+        },
+        {
+          "model_id": "M-0146",
+          "model": "Paraşüt pantolon",
+          "koleksiyon": "Kadın",
+          "kategori": "Alt giyim",
+          "kalip": "Alçak roba, balon paça, diz pensi ve ayarlı bilek",
+          "malzeme": "hafif ripstop",
+          "stiller": [
+            "ST",
+            "MI"
+          ],
+          "renkler": [
+            "Siyah",
+            "Haki",
+            "Gri",
+            "Bordo",
+            "Lacivert"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-4/M-0146.json"
+        },
+        {
+          "model_id": "M-0182",
+          "model": "Düz paça iş jean'i",
+          "koleksiyon": "Erkek",
+          "kategori": "Alt giyim",
+          "kalip": "Orta bel, rahat üst bacak, geniş düz paça, yan alet cebi ve çekiç halkası",
+          "malzeme": "sert denim",
+          "stiller": [
+            "VI",
+            "ST"
+          ],
+          "renkler": [
+            "Mavi",
+            "Lacivert",
+            "Siyah",
+            "Gri",
+            "Beyaz"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-4/M-0182.json"
+        },
+        {
+          "model_id": "M-0184",
+          "model": "Gurkha pantolon",
+          "koleksiyon": "Erkek",
+          "kategori": "Alt giyim",
+          "kalip": "Çapraz çift kemer, yüksek bel, ileri pile ve duble paça",
+          "malzeme": "pamuk gabardin",
+          "stiller": [
+            "OM",
+            "EL"
+          ],
+          "renkler": [
+            "Bej",
+            "Haki",
+            "Kahverengi",
+            "Lacivert",
+            "Krem"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-4/M-0184.json"
+        },
+        {
+          "model_id": "M-0185",
+          "model": "Smokin pantolonu",
+          "koleksiyon": "Erkek",
+          "kategori": "Alt giyim",
+          "kalip": "Kemer köprüsüz bel, düz ön, dış dikişte saten şerit",
+          "malzeme": "kamgarn",
+          "stiller": [
+            "EL"
+          ],
+          "renkler": [
+            "Siyah",
+            "Lacivert"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-4/M-0185.json"
+        },
+        {
+          "model_id": "M-0186",
+          "model": "Çift dizli iş pantolonu",
+          "koleksiyon": "Erkek",
+          "kategori": "Alt giyim",
+          "kalip": "Diz takviyesi, alet cebi ve geniş düz paça",
+          "malzeme": "kanvas",
+          "stiller": [
+            "ST",
+            "VI"
+          ],
+          "renkler": [
+            "Siyah",
+            "Haki",
+            "Kahverengi",
+            "Bej",
+            "Lacivert"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-4/M-0186.json"
+        },
+        {
+          "model_id": "M-0187",
+          "model": "Yazlık takım pantolonu",
+          "koleksiyon": "Erkek",
+          "kategori": "Alt giyim",
+          "kalip": "Tek pile, yan ayar tokası, hafif daralan ütülü paça",
+          "malzeme": "tropikal yün",
+          "stiller": [
+            "SC",
+            "EL"
+          ],
+          "renkler": [
+            "Lacivert",
+            "Gri",
+            "Bej",
+            "Krem",
+            "Kahverengi"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-4/M-0187.json"
+        },
+        {
+          "model_id": "M-0188",
+          "model": "Kargo şort",
+          "koleksiyon": "Erkek",
+          "kategori": "Alt giyim",
+          "kalip": "Diz hizası, iki hacimli yan cep, düz kemer",
+          "malzeme": "ripstop",
+          "stiller": [
+            "ST",
+            "VI"
+          ],
+          "renkler": [
+            "Haki",
+            "Siyah",
+            "Bej",
+            "Gri",
+            "Lacivert",
+            "Mavi"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-4/M-0188.json"
+        },
+        {
+          "model_id": "M-0189",
+          "model": "Kordonlu tatil şortu",
+          "koleksiyon": "Erkek",
+          "kategori": "Alt giyim",
+          "kalip": "Yuvarlak yan yırtmaç, esnek bel ve kısa paça",
+          "malzeme": "keten pamuk",
+          "stiller": [
+            "MI",
+            "OM"
+          ],
+          "renkler": [
+            "Bej",
+            "Haki",
+            "Lacivert",
+            "Beyaz",
+            "Mavi",
+            "Siyah"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-4/M-0189.json"
+        },
+        {
+          "model_id": "M-0190",
+          "model": "Kalın eşofman altı",
+          "koleksiyon": "Erkek",
+          "kategori": "Alt giyim",
+          "kalip": "Geniş ribana bel, dikişli ön hat ve fermuarlı paça",
+          "malzeme": "üç iplik",
+          "stiller": [
+            "ST",
+            "MI"
+          ],
+          "renkler": [
+            "Siyah",
+            "Lacivert",
+            "Gri",
+            "Bordo",
+            "Haki"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-4/M-0190.json"
+        }
+      ]
+    },
+    {
+      "parti": 5,
+      "konu": "Üst giyim I",
+      "modeller": [
+        {
+          "model_id": "M-0137",
+          "model": "Asimetrik omuzlu triko",
+          "koleksiyon": "Kadın",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Çapraz katlanan omuz, uzun dar kol ve kalça üstü bitiş",
+          "malzeme": "merino",
+          "stiller": [
+            "EL",
+            "MI"
+          ],
+          "renkler": [
+            "Siyah",
+            "Krem",
+            "Gri",
+            "Kahverengi",
+            "Bordo"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-5/M-0137.json"
+        },
+        {
+          "model_id": "M-0139",
+          "model": "Kısa yarım fermuarlı triko",
+          "koleksiyon": "Kadın",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Geniş denizci yakası, geniş kol, belde kısa ribana",
+          "malzeme": "pamuk örgü",
+          "stiller": [
+            "OM",
+            "ST"
+          ],
+          "renkler": [
+            "Krem",
+            "Lacivert",
+            "Gri",
+            "Bordo",
+            "Kahverengi"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-5/M-0139.json"
+        },
+        {
+          "model_id": "M-0142",
+          "model": "Kontrast biyeli triko polo",
+          "koleksiyon": "Kadın",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Dar uzun pat, dirsek boyu kol, yuvarlak etek",
+          "malzeme": "ince örgü",
+          "stiller": [
+            "OM",
+            "SC"
+          ],
+          "renkler": [
+            "Krem",
+            "Lacivert",
+            "Beyaz",
+            "Bordo",
+            "Yeşil",
+            "Pembe"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-5/M-0142.json"
+        },
+        {
+          "model_id": "M-0143",
+          "model": "Büzgülü kapüşonlu üst",
+          "koleksiyon": "Kadın",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Düşük omuz, kısa gövde, ayarlı yan kordonlar",
+          "malzeme": "üç iplik",
+          "stiller": [
+            "ST",
+            "MI"
+          ],
+          "renkler": [
+            "Siyah",
+            "Gri",
+            "Krem",
+            "Lacivert",
+            "Pembe",
+            "Mavi"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-5/M-0143.json"
+        },
+        {
+          "model_id": "M-0172",
+          "model": "Uzun kollu ragbi polo",
+          "koleksiyon": "Erkek",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Sert kontrast yaka, yatay paneller ve geniş düz gövde",
+          "malzeme": "kalın jarse",
+          "stiller": [
+            "VI",
+            "ST"
+          ],
+          "renkler": [
+            "Lacivert",
+            "Gri",
+            "Bordo",
+            "Yeşil",
+            "Kırmızı",
+            "Beyaz"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-5/M-0172.json"
+        },
+        {
+          "model_id": "M-0173",
+          "model": "Düz uzun boğazlı triko",
+          "koleksiyon": "Erkek",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Tam katlanan yaka, düz yan hat ve reglan kol",
+          "malzeme": "ince merino",
+          "stiller": [
+            "EL",
+            "MI"
+          ],
+          "renkler": [
+            "Siyah",
+            "Lacivert",
+            "Gri",
+            "Kahverengi",
+            "Krem"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-5/M-0173.json"
+        },
+        {
+          "model_id": "M-0174",
+          "model": "V yaka kriket süveteri",
+          "koleksiyon": "Erkek",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Derin V yaka, kolsuz, kenarlarda çift çizgili ribana",
+          "malzeme": "saç örgülü yün",
+          "stiller": [
+            "OM",
+            "VI"
+          ],
+          "renkler": [
+            "Krem",
+            "Lacivert",
+            "Gri",
+            "Bordo",
+            "Yeşil"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-5/M-0174.json"
+        },
+        {
+          "model_id": "M-0176",
+          "model": "Kanguru cepli yarım fermuarlı üst",
+          "koleksiyon": "Erkek",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Dik yaka, geniş ön cep, esnek yan paneller",
+          "malzeme": "şardonlu pamuk",
+          "stiller": [
+            "ST",
+            "MI"
+          ],
+          "renkler": [
+            "Siyah",
+            "Lacivert",
+            "Gri",
+            "Haki",
+            "Krem",
+            "Mavi"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-5/M-0176.json"
+        },
+        {
+          "model_id": "M-0181",
+          "model": "Bisiklet yaka kış trikosu",
+          "koleksiyon": "Erkek",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Kalın balıkçı örgüsü, düz uzun gövde, omuzda düğme",
+          "malzeme": "yün",
+          "stiller": [
+            "OM",
+            "MI"
+          ],
+          "renkler": [
+            "Krem",
+            "Lacivert",
+            "Gri",
+            "Kahverengi",
+            "Bordo",
+            "Haki"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-5/M-0181.json"
+        }
+      ]
+    },
+    {
+      "parti": 6,
+      "konu": "Üst giyim II",
+      "modeller": [
+        {
+          "model_id": "M-0140",
+          "model": "Drapeli ipek gömlek",
+          "koleksiyon": "Kadın",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Yan dikişte toplanan anvelop ön ve dökümlü manşet",
+          "malzeme": "ipek krep",
+          "stiller": [
+            "EL",
+            "VI"
+          ],
+          "renkler": [
+            "Krem",
+            "Siyah",
+            "Bordo",
+            "Lacivert",
+            "Yeşil"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-6/M-0140.json"
+        },
+        {
+          "model_id": "M-0141",
+          "model": "Kutu kalıp spor üst",
+          "koleksiyon": "Kadın",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Geniş dirsek kol, yan şerit ve kısa düz gövde",
+          "malzeme": "ağ örgü jarse",
+          "stiller": [
+            "ST",
+            "VI"
+          ],
+          "renkler": [
+            "Beyaz",
+            "Siyah",
+            "Gri",
+            "Lacivert",
+            "Mavi"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-6/M-0141.json"
+        },
+        {
+          "model_id": "M-0171",
+          "model": "Kesik yaka resmi gömlek",
+          "koleksiyon": "Erkek",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Geniş açılı yaka, gizli pat ve çift manşet",
+          "malzeme": "ince poplin",
+          "stiller": [
+            "EL",
+            "OM"
+          ],
+          "renkler": [
+            "Beyaz",
+            "Krem",
+            "Mavi"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-6/M-0171.json"
+        },
+        {
+          "model_id": "M-0175",
+          "model": "Ağır gramajlı tişört",
+          "koleksiyon": "Erkek",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Düşük omuz, dirseğe yakın kol, kalın yaka ve geniş kısa kutu gövde",
+          "malzeme": "pamuk jarse",
+          "stiller": [
+            "MI",
+            "ST"
+          ],
+          "renkler": [
+            "Siyah",
+            "Beyaz",
+            "Krem",
+            "Gri",
+            "Haki",
+            "Lacivert"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-6/M-0175.json"
+        },
+        {
+          "model_id": "M-0177",
+          "model": "Çift cepli western gömlek",
+          "koleksiyon": "Erkek",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Sivri ön ve arka roba, çıtçıtlı manşetler",
+          "malzeme": "ince denim",
+          "stiller": [
+            "VI",
+            "SC"
+          ],
+          "renkler": [
+            "Mavi",
+            "Siyah",
+            "Lacivert",
+            "Gri",
+            "Beyaz"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-6/M-0177.json"
+        },
+        {
+          "model_id": "M-0178",
+          "model": "Açık örgülü yaz polosu",
+          "koleksiyon": "Erkek",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Tam boy düğmeli ön, gevşek örgü, düz etek",
+          "malzeme": "pamuk keten",
+          "stiller": [
+            "OM",
+            "VI"
+          ],
+          "renkler": [
+            "Krem",
+            "Lacivert",
+            "Kahverengi",
+            "Bordo",
+            "Yeşil"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-6/M-0178.json"
+        },
+        {
+          "model_id": "M-0179",
+          "model": "Resmi takım yeleği",
+          "koleksiyon": "Erkek",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Altı düğme, sivri ön uç, arka ayar bandı",
+          "malzeme": "kamgarn",
+          "stiller": [
+            "EL",
+            "SC"
+          ],
+          "renkler": [
+            "Siyah",
+            "Lacivert",
+            "Gri",
+            "Kahverengi",
+            "Bordo"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-6/M-0179.json"
+        },
+        {
+          "model_id": "M-0180",
+          "model": "Rahat yaz gömleği",
+          "koleksiyon": "Erkek",
+          "kategori": "Üst ve tek parça",
+          "kalip": "Hakim yaka, yarım pat ve uzun yan yırtmaç",
+          "malzeme": "keten",
+          "stiller": [
+            "MI",
+            "SC"
+          ],
+          "renkler": [
+            "Beyaz",
+            "Krem",
+            "Lacivert",
+            "Mavi",
+            "Haki",
+            "Bej"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-6/M-0180.json"
+        }
+      ]
+    },
+    {
+      "parti": 7,
+      "konu": "Dış giyim I",
+      "modeller": [
+        {
+          "model_id": "M-0129",
+          "model": "Kısa bomber",
+          "koleksiyon": "Kadın",
+          "kategori": "Dış giyim",
+          "kalip": "Yuvarlak balon kol, derin manşet, üst bele oturan ribana",
+          "malzeme": "mat naylon",
+          "stiller": [
+            "ST",
+            "VI"
+          ],
+          "renkler": [
+            "Siyah",
+            "Haki",
+            "Bordo",
+            "Lacivert",
+            "Gri"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-7/M-0129.json"
+        },
+        {
+          "model_id": "M-0131",
+          "model": "Kısaltılmış Harrington",
+          "koleksiyon": "Kadın",
+          "kategori": "Dış giyim",
+          "kalip": "Reglan kol, arka roba pili, geniş lastikli etek",
+          "malzeme": "gabardin",
+          "stiller": [
+            "SC",
+            "VI"
+          ],
+          "renkler": [
+            "Bej",
+            "Haki",
+            "Lacivert",
+            "Camel",
+            "Kahverengi"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-7/M-0131.json"
+        },
+        {
+          "model_id": "M-0132",
+          "model": "Uzun gömlek ceket",
+          "koleksiyon": "Kadın",
+          "kategori": "Dış giyim",
+          "kalip": "Düşük omuz, oval etek, çıkarılabilir bağ kuşak",
+          "malzeme": "fırçalı yün",
+          "stiller": [
+            "MI",
+            "ST"
+          ],
+          "renkler": [
+            "Haki",
+            "Camel",
+            "Gri",
+            "Siyah",
+            "Lacivert"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-7/M-0132.json"
+        },
+        {
+          "model_id": "M-0133",
+          "model": "Beli oturan süet ceket",
+          "koleksiyon": "Kadın",
+          "kategori": "Dış giyim",
+          "kalip": "Geniş sivri yaka, kapaklı cep ve kavisli yan paneller",
+          "malzeme": "süet",
+          "stiller": [
+            "VI",
+            "OM"
+          ],
+          "renkler": [
+            "Kahverengi",
+            "Camel",
+            "Bordo",
+            "Haki",
+            "Siyah"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-7/M-0133.json"
+        },
+        {
+          "model_id": "M-0165",
+          "model": "Denizci kabanı",
+          "koleksiyon": "Erkek",
+          "kategori": "Dış giyim",
+          "kalip": "Kalça boyu, geniş kruvaze ön, dik el cepleri",
+          "malzeme": "kalın yün",
+          "stiller": [
+            "OM",
+            "VI"
+          ],
+          "renkler": [
+            "Siyah",
+            "Lacivert",
+            "Gri",
+            "Kahverengi",
+            "Camel"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-7/M-0165.json"
+        },
+        {
+          "model_id": "M-0166",
+          "model": "Düz kesim kış parkası",
+          "koleksiyon": "Erkek",
+          "kategori": "Dış giyim",
+          "kalip": "Diz üstü düz gövde, körüklü cepler ve yüksek çene koruması",
+          "malzeme": "yalıtımlı dokuma",
+          "stiller": [
+            "MI",
+            "ST"
+          ],
+          "renkler": [
+            "Haki",
+            "Siyah",
+            "Lacivert",
+            "Gri",
+            "Bordo"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-7/M-0166.json"
+        },
+        {
+          "model_id": "M-0167",
+          "model": "Aviator ceket",
+          "koleksiyon": "Erkek",
+          "kategori": "Dış giyim",
+          "kalip": "Geniş kürklü yaka, belde ayar tokaları ve kalın manşet",
+          "malzeme": "kürklü süet",
+          "stiller": [
+            "VI",
+            "ST"
+          ],
+          "renkler": [
+            "Kahverengi",
+            "Camel",
+            "Siyah",
+            "Bordo",
+            "Krem"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-7/M-0167.json"
+        },
+        {
+          "model_id": "M-0168",
+          "model": "Teknik kabuk mont",
+          "koleksiyon": "Erkek",
+          "kategori": "Dış giyim",
+          "kalip": "Bantlı dikiş, su itici fermuar, dirsek pensleri ve siperli kapüşon",
+          "malzeme": "membranlı kumaş",
+          "stiller": [
+            "ST",
+            "MI"
+          ],
+          "renkler": [
+            "Siyah",
+            "Lacivert",
+            "Haki",
+            "Gri",
+            "Mavi"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-7/M-0168.json"
+        }
+      ]
+    },
+    {
+      "parti": 8,
+      "konu": "Dış giyim II",
+      "modeller": [
+        {
+          "model_id": "M-0134",
+          "model": "Peplum blazer",
+          "koleksiyon": "Kadın",
+          "kategori": "Dış giyim",
+          "kalip": "Bel dikişinden açılan kısa etek, kapalı pat ve dar kol",
+          "malzeme": "yün krep",
+          "stiller": [
+            "EL",
+            "SC"
+          ],
+          "renkler": [
+            "Siyah",
+            "Lacivert",
+            "Gri",
+            "Krem",
+            "Bordo"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-8/M-0134.json"
+        },
+        {
+          "model_id": "M-0135",
+          "model": "A kesim yağmurluk",
+          "koleksiyon": "Kadın",
+          "kategori": "Dış giyim",
+          "kalip": "Sırtta körük, diz boyu genişleyen gövde, gizli kapüşon",
+          "malzeme": "kaplamalı dokuma",
+          "stiller": [
+            "MI",
+            "SC"
+          ],
+          "renkler": [
+            "Haki",
+            "Bej",
+            "Siyah",
+            "Lacivert",
+            "Mavi"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-8/M-0135.json"
+        },
+        {
+          "model_id": "M-0136",
+          "model": "Kolsuz uzun yelek",
+          "koleksiyon": "Kadın",
+          "kategori": "Dış giyim",
+          "kalip": "Kalça altı, yandan yırtmaçlı, tek gizli kopça",
+          "malzeme": "yünlü dimi",
+          "stiller": [
+            "MI",
+            "EL"
+          ],
+          "renkler": [
+            "Siyah",
+            "Lacivert",
+            "Gri",
+            "Krem",
+            "Bordo"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-8/M-0136.json"
+        },
+        {
+          "model_id": "M-0163",
+          "model": "Uzun şehir trençkotu",
+          "koleksiyon": "Erkek",
+          "kategori": "Dış giyim",
+          "kalip": "Düz omuz, fırtına robası, arka yırtmaç ve tam boy",
+          "malzeme": "gabardin",
+          "stiller": [
+            "OM",
+            "SC"
+          ],
+          "renkler": [
+            "Bej",
+            "Camel",
+            "Haki",
+            "Siyah",
+            "Lacivert",
+            "Gri"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-8/M-0163.json"
+        },
+        {
+          "model_id": "M-0169",
+          "model": "Safari ceket",
+          "koleksiyon": "Erkek",
+          "kategori": "Dış giyim",
+          "kalip": "Dört körüklü cep, arka hareket pili ve düz etek",
+          "malzeme": "keten dimi",
+          "stiller": [
+            "VI",
+            "SC"
+          ],
+          "renkler": [
+            "Haki",
+            "Bej",
+            "Krem",
+            "Kahverengi",
+            "Camel"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-8/M-0169.json"
+        },
+        {
+          "model_id": "M-0170",
+          "model": "Şal yakalı smokin ceketi",
+          "koleksiyon": "Erkek",
+          "kategori": "Dış giyim",
+          "kalip": "Tek kapama, parlak kesintisiz yaka ve biyeli cep",
+          "malzeme": "yün ve saten",
+          "stiller": [
+            "EL",
+            "OM"
+          ],
+          "renkler": [
+            "Siyah",
+            "Lacivert"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-8/M-0170.json"
+        }
+      ]
+    },
+    {
+      "parti": 9,
+      "konu": "Aksesuar I",
+      "modeller": [
+        {
+          "model_id": "M-0156",
+          "model": "Dar ipek fular",
+          "koleksiyon": "Kadın",
+          "kategori": "Aksesuar",
+          "kalip": "Sivri uçlu çift kat şerit, düğümlü görünüm",
+          "malzeme": "ipek dimi",
+          "stiller": [
+            "OM",
+            "EL",
+            "VI"
+          ],
+          "renkler": [
+            "Lacivert",
+            "Bordo",
+            "Kırmızı",
+            "Krem"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-9/M-0156.json"
+        },
+        {
+          "model_id": "M-0157",
+          "model": "Bağlamalı örgü başlık",
+          "koleksiyon": "Kadın",
+          "kategori": "Aksesuar",
+          "kalip": "Kulak kapaklı, çene altı bağcıklı kısa örgü",
+          "malzeme": "yün",
+          "stiller": [
+            "ST",
+            "VI"
+          ],
+          "renkler": [
+            "Krem",
+            "Gri",
+            "Siyah",
+            "Lacivert"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-9/M-0157.json"
+        },
+        {
+          "model_id": "M-0158",
+          "model": "Dirsek boyu eldiven",
+          "koleksiyon": "Kadın",
+          "kategori": "Aksesuar",
+          "kalip": "Uzun düz konç, bilekte yumuşak büzgü",
+          "malzeme": "napa deri",
+          "stiller": [
+            "EL",
+            "MI"
+          ],
+          "renkler": [
+            "Siyah",
+            "Kahverengi",
+            "Bordo",
+            "Camel"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-9/M-0158.json"
+        },
+        {
+          "model_id": "M-0162",
+          "model": "Geçmeli örgü atkı",
+          "koleksiyon": "Kadın",
+          "kategori": "Aksesuar",
+          "kalip": "Kısa geniş gövde, uçta örgü halka",
+          "malzeme": "yün karışımı",
+          "stiller": [
+            "SC",
+            "OM"
+          ],
+          "renkler": [
+            "Krem",
+            "Lacivert",
+            "Gri",
+            "Camel"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-9/M-0162.json"
+        },
+        {
+          "model_id": "M-0195",
+          "model": "Kısa liman beresi",
+          "koleksiyon": "Erkek",
+          "kategori": "Aksesuar",
+          "kalip": "Çift kat yüksek kıvrım ve sığ tepe",
+          "malzeme": "yün",
+          "stiller": [
+            "ST",
+            "VI"
+          ],
+          "renkler": [
+            "Siyah",
+            "Lacivert",
+            "Gri",
+            "Haki"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-9/M-0195.json"
+        },
+        {
+          "model_id": "M-0196",
+          "model": "Düz kış atkısı",
+          "koleksiyon": "Erkek",
+          "kategori": "Aksesuar",
+          "kalip": "Dar çift yüz, kısa saçak ve dokuma kenar",
+          "malzeme": "kaşmir karışımı",
+          "stiller": [
+            "EL",
+            "OM"
+          ],
+          "renkler": [
+            "Siyah",
+            "Lacivert",
+            "Gri",
+            "Camel"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-9/M-0196.json"
+        },
+        {
+          "model_id": "M-0197",
+          "model": "Sürüş eldiveni",
+          "koleksiyon": "Erkek",
+          "kategori": "Aksesuar",
+          "kalip": "Boğum perforasyonu, açık bilek ve çıtçıt",
+          "malzeme": "deri",
+          "stiller": [
+            "VI",
+            "SC"
+          ],
+          "renkler": [
+            "Siyah",
+            "Kahverengi",
+            "Bordo",
+            "Camel"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-9/M-0197.json"
+        },
+        {
+          "model_id": "M-0198",
+          "model": "Kışlık deri eldiven",
+          "koleksiyon": "Erkek",
+          "kategori": "Aksesuar",
+          "kalip": "Tam kapalı parmaklar, geniş ribana manşet ve astar",
+          "malzeme": "yün astarlı deri",
+          "stiller": [
+            "EL",
+            "SC"
+          ],
+          "renkler": [
+            "Siyah",
+            "Kahverengi",
+            "Bordo",
+            "Gri"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-9/M-0198.json"
+        }
+      ]
+    },
+    {
+      "parti": 10,
+      "konu": "Aksesuar II",
+      "modeller": [
+        {
+          "model_id": "M-0159",
+          "model": "Yarım ay çapraz çanta",
+          "koleksiyon": "Kadın",
+          "kategori": "Aksesuar",
+          "kalip": "Kavisli fermuar, pileli taban ve ayarlı uzun askı",
+          "malzeme": "naylon",
+          "stiller": [
+            "ST",
+            "MI"
+          ],
+          "renkler": [
+            "Siyah",
+            "Haki",
+            "Gri",
+            "Krem"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-10/M-0159.json"
+        },
+        {
+          "model_id": "M-0160",
+          "model": "Sert gövdeli el çantası",
+          "koleksiyon": "Kadın",
+          "kategori": "Aksesuar",
+          "kalip": "Trapez yanlar, çift kısa sap ve döner kilit",
+          "malzeme": "deri",
+          "stiller": [
+            "OM",
+            "SC"
+          ],
+          "renkler": [
+            "Siyah",
+            "Kahverengi",
+            "Camel",
+            "Bordo"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-10/M-0160.json"
+        },
+        {
+          "model_id": "M-0161",
+          "model": "Kedi gözü gözlük",
+          "koleksiyon": "Kadın",
+          "kategori": "Aksesuar",
+          "kalip": "Kalkık köşeler ve dar oval cam",
+          "malzeme": "asetat",
+          "stiller": [
+            "VI",
+            "EL"
+          ],
+          "renkler": [
+            "Siyah",
+            "Kahverengi",
+            "Bordo",
+            "Gri"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-10/M-0161.json"
+        },
+        {
+          "model_id": "M-0199",
+          "model": "Postacı çantası",
+          "koleksiyon": "Erkek",
+          "kategori": "Aksesuar",
+          "kalip": "Geniş yatay kapak, iki toka ve uzun askı",
+          "malzeme": "kanvas",
+          "stiller": [
+            "ST",
+            "VI"
+          ],
+          "renkler": [
+            "Haki",
+            "Kahverengi",
+            "Siyah",
+            "Lacivert"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-10/M-0199.json"
+        },
+        {
+          "model_id": "M-0200",
+          "model": "İnce evrak çantası",
+          "koleksiyon": "Erkek",
+          "kategori": "Aksesuar",
+          "kalip": "Köşeli gövde, kısa çift sap ve dar körük",
+          "malzeme": "deri",
+          "stiller": [
+            "EL",
+            "OM"
+          ],
+          "renkler": [
+            "Siyah",
+            "Kahverengi",
+            "Bordo",
+            "Camel"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-10/M-0200.json"
+        },
+        {
+          "model_id": "M-0201",
+          "model": "Dikdörtgen gözlük",
+          "koleksiyon": "Erkek",
+          "kategori": "Aksesuar",
+          "kalip": "Kalın paralel sap ve alçak köprü",
+          "malzeme": "asetat",
+          "stiller": [
+            "MI",
+            "ST"
+          ],
+          "renkler": [
+            "Siyah",
+            "Kahverengi",
+            "Gri",
+            "Lacivert"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-10/M-0201.json"
+        },
+        {
+          "model_id": "M-0202",
+          "model": "Düz kasket",
+          "koleksiyon": "Erkek",
+          "kategori": "Aksesuar",
+          "kalip": "Panelli basık tepe ve kısa sabit siper",
+          "malzeme": "tüvit",
+          "stiller": [
+            "VI",
+            "OM"
+          ],
+          "renkler": [
+            "Gri",
+            "Kahverengi",
+            "Haki",
+            "Camel"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-10/M-0202.json"
+        },
+        {
+          "model_id": "M-0203",
+          "model": "Tek askılı göğüs çantası",
+          "koleksiyon": "Erkek",
+          "kategori": "Aksesuar",
+          "kalip": "Çapraz fermuar, asimetrik gövde ve geniş kayış",
+          "malzeme": "ripstop",
+          "stiller": [
+            "MI",
+            "ST"
+          ],
+          "renkler": [
+            "Siyah",
+            "Haki",
+            "Lacivert",
+            "Gri"
+          ],
+          "pilot": null,
+          "durum": "incelemeye_hazir",
+          "cikti": "parti-10/M-0203.json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "model_id": "M-0187",
+  "model": "Yazlık takım pantolonu",
+  "koleksiyon": "Erkek",
+  "kategori": "Alt giyim",
+  "kalip": "Tek pile, yan ayar tokası, hafif daralan ütülü paça",
+  "malzeme": "tropikal yün",
+  "stiller": [
+    "SC",
+    "EL"
+  ],
+  "renkler": [
+    "Lacivert",
+    "Gri",
+    "Bej",
+    "Krem",
+    "Kahverengi"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Gri",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-8e312dee-ba47-4797-ae3b-7fc209f6b6b6.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1689,
+      "model_id": "M-0187",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1689.webp",
+      "sha256": "2812558966e89b593602cc4a278a5f65278b724ebd3feaaedc9f96672c59b19b",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1690,
+      "model_id": "M-0187",
+      "renk": "Gri",
+      "gorsel": "gorseller/1690.webp",
+      "sha256": "7d1f11089ca30f8ea56c3ef777478d3d2d084db8c08ce8460bedf22ffa69aed6",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1691,
+      "model_id": "M-0187",
+      "renk": "Bej",
+      "gorsel": "gorseller/1691.webp",
+      "sha256": "a1d68ee50fa4b61df6934c4beda488843345e39817909840c9fab2eaea7fabbf",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1692,
+      "model_id": "M-0187",
+      "renk": "Krem",
+      "gorsel": "gorseller/1692.webp",
+      "sha256": "f1509898edd8c3eeca47f002ebf6c745d5cb7df77537523b2e76e7bdd66cfb9c",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1693,
+      "model_id": "M-0187",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1693.webp",
+      "sha256": "f3b70b7fc65c0e036f9e4baed58205e0d1f2633501a2737e00a30163b65e7f6e",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

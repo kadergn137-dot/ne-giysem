@@ -1,0 +1,68 @@
+{
+  "model_id": "M-0209",
+  "model": "Kışlık şehir botu",
+  "koleksiyon": "Unisex",
+  "kategori": "Ayakkabı",
+  "kalip": "Düz orta konç, gizli yan fermuar, kaymaz alçak topuk",
+  "malzeme": "astarlı deri",
+  "stiller": [
+    "MI",
+    "EL",
+    "SC"
+  ],
+  "renkler": [
+    "Kahverengi",
+    "Siyah",
+    "Haki",
+    "Lacivert",
+    "Gri"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Haki",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-96f7de75-7b8c-42fa-a89e-5e5f70e17529.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1577,
+      "model_id": "M-0209",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1577.webp",
+      "sha256": "ce1eda4245b579c93b9cd0f26cc66601c05243e880efcfd95aba63a48152345b",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1578,
+      "model_id": "M-0209",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1578.webp",
+      "sha256": "5a98b6b45ebb73f3cc76bacf150c16303f011eefc0d529be1e708cb9d97be0f7",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1579,
+      "model_id": "M-0209",
+      "renk": "Haki",
+      "gorsel": "gorseller/1579.webp",
+      "sha256": "17cdb61c67356b5717130e01bf247385293e76a5ba21e766d8f7c289084bc49e",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1580,
+      "model_id": "M-0209",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1580.webp",
+      "sha256": "9a34667b2d982fe4a23b64bfe6a3a4d6eef69fe916278fdc4434f5c6f7123539",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1581,
+      "model_id": "M-0209",
+      "renk": "Gri",
+      "gorsel": "gorseller/1581.webp",
+      "sha256": "6d596a059307e53c08029e9c406bb5ed8ea1d4bc91afc737b7bf59fa0ee09145",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    }
+  ]
+}

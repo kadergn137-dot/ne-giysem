@@ -248,3 +248,14 @@ nav a.active{background:var(--ink);color:var(--bg)}
   .weather>span{font-size:13px}
   .pin .dip button{width:36px}
 }
+
+.gun-notu{background:var(--soft);padding:12px 16px;border-radius:16px;line-height:1.5}
+.studio .toast:not(:empty){white-space:normal;width:max-content;max-width:90vw}
+.karar{order:4;font-size:14px;border-top:1px solid var(--line);margin:5px 3px 0}
+.oylar{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.oylar button{min-width:44px;min-height:44px;padding:0 10px;border-radius:22px;gap:6px;background:var(--soft)}
+.oylar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.oylar [data-oy=n] svg{transform:rotate(180deg)}
+.oylar [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.karar summary{cursor:pointer;padding:12px 0;font-weight:600}
+.karar p{margin:0 0 12px;line-height:1.55;color:var(--muted)}

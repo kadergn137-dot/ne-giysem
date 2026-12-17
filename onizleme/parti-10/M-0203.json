@@ -1,0 +1,58 @@
+{
+  "model_id": "M-0203",
+  "model": "Tek askılı göğüs çantası",
+  "koleksiyon": "Erkek",
+  "kategori": "Aksesuar",
+  "kalip": "Çapraz fermuar, asimetrik gövde ve geniş kayış",
+  "malzeme": "ripstop",
+  "stiller": [
+    "MI",
+    "ST"
+  ],
+  "renkler": [
+    "Siyah",
+    "Haki",
+    "Lacivert",
+    "Gri"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Haki",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-80efe654-c2bb-4282-96ca-57d2d76ec704.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1929,
+      "model_id": "M-0203",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1929.webp",
+      "sha256": "932badfd6d58e9e39bed72478b7cfa6ce08307e060fb24cb142e9d99f6df345a",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1930,
+      "model_id": "M-0203",
+      "renk": "Haki",
+      "gorsel": "gorseller/1930.webp",
+      "sha256": "9376b9c2522bd582414325f16e7fc94b1c247462b19803df674ac0d830341e17",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1931,
+      "model_id": "M-0203",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1931.webp",
+      "sha256": "5d903d38d88a3cd752e64e20df61206e97f1c59ee198b1c3c9d21c91e90972b3",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1932,
+      "model_id": "M-0203",
+      "renk": "Gri",
+      "gorsel": "gorseller/1932.webp",
+      "sha256": "1d2aebfd80375f4c65b2e5ce6701914487d96263daffca05fe65fa6f9e4c3248",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

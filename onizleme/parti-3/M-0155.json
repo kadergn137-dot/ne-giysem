@@ -1,0 +1,40 @@
+{
+  "model_id": "M-0155",
+  "model": "Diz altı yağmur çizmesi",
+  "koleksiyon": "Kadın",
+  "kategori": "Ayakkabı",
+  "kalip": "Baldırda ayar körüğü, dar bilek, kalın oluklu taban",
+  "malzeme": "kauçuk",
+  "stiller": [
+    "MI",
+    "ST"
+  ],
+  "renkler": [
+    "Haki",
+    "Lacivert"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Haki",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-5ede7359-099f-4a7c-b3c6-fc7358e360fa.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1645,
+      "model_id": "M-0155",
+      "renk": "Haki",
+      "gorsel": "gorseller/1645.webp",
+      "sha256": "f80a0f7352486028b26391e08fb0f243caa8db0842387f2c86e1bdd3c63ca951",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1646,
+      "model_id": "M-0155",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1646.webp",
+      "sha256": "84a00b9c555b784bdf36115863bd6c2c41db54a6f2eb86ec5750f2ab7cd27565",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "model_id": "M-0213",
+  "model": "Oversize sweatshirt",
+  "koleksiyon": "Unisex",
+  "kategori": "Üst ve tek parça",
+  "kalip": "Düşük omuz, geniş kol, ribana bel ve bisiklet yaka",
+  "malzeme": "Kalın pamuklu üç iplik",
+  "stiller": [
+    "ST",
+    "MI",
+    "VI"
+  ],
+  "renkler": [
+    "Gri",
+    "Krem",
+    "Lacivert",
+    "Bordo",
+    "Haki",
+    "Siyah"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Gri",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-a581106a-dd93-431f-8142-789db413fd63.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1596,
+      "model_id": "M-0213",
+      "renk": "Gri",
+      "gorsel": "gorseller/1596.webp",
+      "sha256": "c28f3f9b376d1e6f1a4c83b1963bfe6f9e181063525ffce9922041af1df0d93c",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1597,
+      "model_id": "M-0213",
+      "renk": "Krem",
+      "gorsel": "gorseller/1597.webp",
+      "sha256": "e9f1c27c912cb0b8add193db5629f892276fb86c7049810cea34081942a31681",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1598,
+      "model_id": "M-0213",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1598.webp",
+      "sha256": "87a4eae4dccdcfbd69a2c6d12094bd5fcd07d248bd8b27f79ece57c1784ab015",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1599,
+      "model_id": "M-0213",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1599.webp",
+      "sha256": "224343e52a59ff7cee7eec1393a98b379297ff095d7509fb8c40c020b95c03d0",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1600,
+      "model_id": "M-0213",
+      "renk": "Haki",
+      "gorsel": "gorseller/1600.webp",
+      "sha256": "72b356325132de11997019a9053a761484bcb70c916fa0a261ff96519d4ee6e7",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1601,
+      "model_id": "M-0213",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1601.webp",
+      "sha256": "65b7c2e7fb9f59bbdba0f685d7a3c547af22dc617e98bb78a46ee120a1c72701",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    }
+  ]
+}

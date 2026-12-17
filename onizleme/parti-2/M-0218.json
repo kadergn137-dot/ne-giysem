@@ -1,0 +1,67 @@
+{
+  "model_id": "M-0218",
+  "model": "Fermuarlı kapüşonlu hırka",
+  "koleksiyon": "Unisex",
+  "kategori": "Üst ve tek parça",
+  "kalip": "Düşük omuz, tam boy metal fermuar, bölünmüş kanguru cep ve ribana manşet",
+  "malzeme": "Şardonlu pamuklu üç iplik",
+  "stiller": [
+    "MI",
+    "ST"
+  ],
+  "renkler": [
+    "Gri",
+    "Siyah",
+    "Lacivert",
+    "Krem",
+    "Haki"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Gri",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-6ac53bcc-cba4-40aa-9c01-a70f4b168f4a.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1622,
+      "model_id": "M-0218",
+      "renk": "Gri",
+      "gorsel": "gorseller/1622.webp",
+      "sha256": "7ce414ec004f7d054aad5cad5338e8cb0a407672beec78d9eb0d2aaad12fa758",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1623,
+      "model_id": "M-0218",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1623.webp",
+      "sha256": "924317f0c6c0b9f7ff8c38e9b359cd56fc1044a35a569279e4d2ebe4e36d92a0",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1624,
+      "model_id": "M-0218",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1624.webp",
+      "sha256": "ea0b7f4cea2001d839932790e4268b1b7827c462e4c2bfed5cf932f4417981a9",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1625,
+      "model_id": "M-0218",
+      "renk": "Krem",
+      "gorsel": "gorseller/1625.webp",
+      "sha256": "c37da4e57a5d50966105b4ea44031a6a8929908b02dad1994816e1f0788f2ae8",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1626,
+      "model_id": "M-0218",
+      "renk": "Haki",
+      "gorsel": "gorseller/1626.webp",
+      "sha256": "b6aadb607a685d7c223a0061c5f805555aa735b3d5ee916657bab5f145c31363",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    }
+  ]
+}

@@ -17,7 +17,41 @@
     } catch { return []; }
   }
   const ids = figure => [...figure.querySelectorAll('[data-uid]')].map(el => Number(el.dataset.uid));
+  const voteKey = 'ne-giysem-oylar';
+  const voteId = figure => ids(figure).sort((a,b) => a-b).join('-');
+  function votes() {
+    try {
+      const data = JSON.parse(localStorage.getItem(voteKey) || '[]');
+      return data.filter(x => typeof x === 'string' && /^[pn]\d{1,5}(-\d{1,5}){0,11}$/.test(x)).slice(0,24);
+    } catch { return []; }
+  }
+  function syncVotes() {
+    const data = votes();
+    const reset = $('#oy-sil');
+    if (reset) reset.hidden = !data.length;
+    // İlk sayfa yüklemesinde de çalışması için son 24 oyu aynı siteye ilet.
+    try {
+      document.cookie = 'ng_oy=' + data.join('.') + '; Path=/; SameSite=Strict; Max-Age=' +
+        (data.length ? 2592000 : 0) + (location.protocol === 'https:' ? '; Secure' : '');
+    } catch {}
+    all('figure [data-oy]').forEach(b => {
+      const active = data.includes(b.dataset.oy + voteId(b.closest('figure')));
+      b.setAttribute('aria-pressed', String(active));
+    });
+  }
+  function vote(b) {
+    const id = voteId(b.closest('figure'));
+    const current = votes(), next = current.filter(x => x.slice(1) !== id);
+    const value = b.dataset.oy + id;
+    const remove = current.includes(value);
+    if (!remove) next.unshift(value);
+    try { localStorage.setItem(voteKey, JSON.stringify(next.slice(0,24))); }
+    catch { return notify('Tercih bu tarayıcıya kaydedilemedi.'); }
+    syncVotes();
+    notify(remove ? 'Oy geri alındı.' : 'Tercihin kaydedildi.');
+  }
   function mark() {
+    syncVotes();
     const keys = new Set(saved().map(o => o.ids.join()));
     all('figure .bookmark').forEach(b => {
       const on = keys.has(ids(b.closest('figure')).join());
@@ -109,6 +143,13 @@
       $('#konum input[name=sehir]').select();
     }
     if (b.matches('.close')) b.closest('dialog').close();
+    if (b.id === 'oy-sil') {
+      try { localStorage.removeItem(voteKey); }
+      catch { return notify('Geçmiş temizlenemedi.'); }
+      syncVotes();
+      notify('Beğeni geçmişin temizlendi. Kaydettiğin kombinler korundu.');
+    }
+    if (b.matches('[data-oy]')) vote(b);
     if (b.matches('.bookmark')) toggle(b);
     if (b.matches('.incele')) openBoard(b.closest('figure'));
     if (b.matches('[data-uid]')) openProduct(b);
@@ -147,6 +188,7 @@
   }
   window.addEventListener('hashchange',page);
   window.addEventListener('storage', e => {
+    if (e.key === voteKey || e.key === null) syncVotes();
     if (e.key === key) {
       mark();
       if (location.hash === '#kayitlar') favorites();

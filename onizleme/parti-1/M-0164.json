@@ -1,0 +1,67 @@
+{
+  "model_id": "M-0164",
+  "model": "Yapılandırılmış takım ceketi",
+  "koleksiyon": "Erkek",
+  "kategori": "Dış giyim",
+  "kalip": "İki düğme, geniş omuz ve uzun gövde",
+  "malzeme": "kamgarn",
+  "stiller": [
+    "EL",
+    "SC"
+  ],
+  "renkler": [
+    "Siyah",
+    "Lacivert",
+    "Gri",
+    "Kahverengi",
+    "Bordo"
+  ],
+  "pilot": "P12",
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Lacivert",
+  "kaynak_sha256": "f7d34410d914eff153d8e1960430d496aaab5c1b0a481698c0b9725d1092c2f1",
+  "kaynak": "OpenAI ImageGen · onaylı pilot",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1542,
+      "model_id": "M-0164",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1542.webp",
+      "sha256": "826c157821884ded3be560380d56d50df286dce37b91bc0d3847712dd1c6ccc6",
+      "islem": "Yerel renk dönüşümü"
+    },
+    {
+      "id": 1543,
+      "model_id": "M-0164",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1543.webp",
+      "sha256": "95f3d8094da551a1b134a4f71068d224a5a5addea197517cd8f901c989524533",
+      "islem": "Pilot"
+    },
+    {
+      "id": 1544,
+      "model_id": "M-0164",
+      "renk": "Gri",
+      "gorsel": "gorseller/1544.webp",
+      "sha256": "fec1bc2f3a2f38b445bebed7ff3bfa0c604186b3f73e476072aa54b9d602909f",
+      "islem": "Yerel renk dönüşümü"
+    },
+    {
+      "id": 1545,
+      "model_id": "M-0164",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1545.webp",
+      "sha256": "d5d046a4cdf45db49c188ebcb44d649bd48d30413720c8dc6e685986e153fc2f",
+      "islem": "Yerel renk dönüşümü"
+    },
+    {
+      "id": 1546,
+      "model_id": "M-0164",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1546.webp",
+      "sha256": "db8c1507209f2f93c922da1e1c28c8d517c105c16098e1dc3e5123b2f24e1650",
+      "islem": "Yerel renk dönüşümü"
+    }
+  ]
+}

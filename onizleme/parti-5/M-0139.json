@@ -1,0 +1,67 @@
+{
+  "model_id": "M-0139",
+  "model": "Kısa yarım fermuarlı triko",
+  "koleksiyon": "Kadın",
+  "kategori": "Üst ve tek parça",
+  "kalip": "Geniş denizci yakası, geniş kol, belde kısa ribana",
+  "malzeme": "pamuk örgü",
+  "stiller": [
+    "OM",
+    "ST"
+  ],
+  "renkler": [
+    "Krem",
+    "Lacivert",
+    "Gri",
+    "Bordo",
+    "Kahverengi"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Krem",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-f42a2e3e-4c1a-4cc3-88c0-a17f2e6b8c37.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1716,
+      "model_id": "M-0139",
+      "renk": "Krem",
+      "gorsel": "gorseller/1716.webp",
+      "sha256": "1aa349ac025153edf68ac8a8c3e391890ccd65d7a24acfdfc92a74fa096f36b9",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1717,
+      "model_id": "M-0139",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1717.webp",
+      "sha256": "141a87d390275049b8a592ec24af49f49b76c730007ea76c870292833f1d7ff4",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1718,
+      "model_id": "M-0139",
+      "renk": "Gri",
+      "gorsel": "gorseller/1718.webp",
+      "sha256": "0f05b0bc5d4463c8123a14f90226d7589a5fba5e70c321b1c250370182f92a3c",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1719,
+      "model_id": "M-0139",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1719.webp",
+      "sha256": "8c9d621424a93ab0dcbaab38453480c6c01cdddc352a65ea0c69589dde7dc83b",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1720,
+      "model_id": "M-0139",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1720.webp",
+      "sha256": "2d1ee38960e3522ed8eabda0fc3fac8aef83bb389273ef31efecedd6376420d2",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

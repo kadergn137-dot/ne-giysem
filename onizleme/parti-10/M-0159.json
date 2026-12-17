@@ -1,0 +1,58 @@
+{
+  "model_id": "M-0159",
+  "model": "Yarım ay çapraz çanta",
+  "koleksiyon": "Kadın",
+  "kategori": "Aksesuar",
+  "kalip": "Kavisli fermuar, pileli taban ve ayarlı uzun askı",
+  "malzeme": "naylon",
+  "stiller": [
+    "ST",
+    "MI"
+  ],
+  "renkler": [
+    "Siyah",
+    "Haki",
+    "Gri",
+    "Krem"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Haki",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-28613f12-5891-48e8-bbf4-dde6991713c3.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1901,
+      "model_id": "M-0159",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1901.webp",
+      "sha256": "b9fd84d57eb1aa7d69e02ae74c93535fa83b1370d444387d132044a09fef13e4",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1902,
+      "model_id": "M-0159",
+      "renk": "Haki",
+      "gorsel": "gorseller/1902.webp",
+      "sha256": "0aec4356118f90f6a53d4c3ffa9c889a403e6560f5e854271b41ceb159a49476",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1903,
+      "model_id": "M-0159",
+      "renk": "Gri",
+      "gorsel": "gorseller/1903.webp",
+      "sha256": "07287f8951e8426ddcd246596202d7d33854d7f2d20e04a78157386b39321077",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1904,
+      "model_id": "M-0159",
+      "renk": "Krem",
+      "gorsel": "gorseller/1904.webp",
+      "sha256": "52e8de49d2fd14a120af7c3a5b911b39a5d9bab4bc10ddb0fe2e3b2164ac67e2",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

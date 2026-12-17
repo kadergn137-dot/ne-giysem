@@ -67,8 +67,9 @@ class KatalogTest(unittest.TestCase):
     def test_sogukta_koruma(self):
         for amac, cins in itertools.product(k.HEDEF, ("kadin", "erkek", "notr")):
             sonuc = k.kombin_sec(-10, amac, cins, 100, random.Random(42))
-            turler = {p["parca"] for p in sonuc}
-            self.assertTrue({"atkı", "bere", "eldiven", "şemsiye"} <= turler)
+            roller = {p.get("aksesuar_rolu") for p in sonuc}
+            self.assertTrue({"boyun", "bas", "el", "yagis"} <= roller)
+            self.assertTrue({"atki", "bere", "eldiven", "semsiye"} <= {p["tur"] for p in sonuc})
             self.assertTrue(any(p.get("soguk_ayakkabi") for p in sonuc))
             eksik = [p for p in sonuc if p["kategori"] != "aksesuar"]
             self.assertLessEqual(k.kombin_puanla(eksik, -10, amac), 49)

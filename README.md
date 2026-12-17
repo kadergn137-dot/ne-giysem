@@ -4,9 +4,17 @@
 
 Şehrini, kullanım amacını ve tarzını seç. Ne Giysem? hissedilen sıcaklığı, yağış olasılığını ve rüzgârı dikkate alarak günlük bir kombin panosu hazırlar. Parçaları inceleyebilir, kombini kaydedebilir veya kendi dolabından bir öneri oluşturabilirsin.
 
-**667 ürün · 128 model · 225 kombin reçetesi · 6 stil · 67 regresyon testi**
+**1.044 ürün · 215 model · 225 kombin reçetesi · 6 stil · 77 test**
 
 [Kurulum](#kurulum) · [Moda kuralları](MODA.md) · [Değişiklikler](CHANGELOG.md) · [Yol haritası](ROADMAP.md)
+
+## Koleksiyonlar
+
+Kadın koleksiyonunda 84 model ve 420 ürün, erkek koleksiyonunda 84 model ve 408 ürün, ortak koleksiyonda 47 model ve 216 ürün var. Hazır önerilerde kadın ve erkek seçenekleri kendi koleksiyonlarına ek olarak ortak parçaları kullanabilir. Nötr öneriler yalnızca ortak parçalardan oluşur. Kullanıcının kendi dolabına bu filtre uygulanmaz.
+
+Katalogdaki 13 eski ayakkabı rengi, görsel gerçekçilik kuralıyla hazır önerilerin dışında tutulur. Eski kayıtlar için kimlikleri korunur. Bir kategoride amaca tam uyan ürün yoksa motor koleksiyon ve hava sınırlarını koruyarak mevcut seçeneklere başvurur. Bu durum özellikle nötr resmî giyimde görülür.
+
+[72 gerçek motor çıktısını karşılaştır](onizleme/entegrasyon-905.html). Sayfayı yerelde yeniden üretmek için `python araclar/entegrasyon_onizleme.py` çalıştırın.
 
 ## Katalogdan bir örnek
 
@@ -33,7 +41,7 @@ Tablo, uygulamada kullanılan temsili WebP ürün görsellerini gösterir. Bu s�
 | [recete.py](recete.py) ve [moda.py](moda.py) | Model dizilimleri, kesim, kumaş, renk paleti ve resmiyet filtreleri |
 | [katalog.py](katalog.py) | Yedi sıcaklık bandı, puanlama, ağırlıklı seçim ve SVG yedekleri |
 | [templates/](templates/) ve [static/](static/) | Jinja, HTML, CSS ve bağımlılıksız tarayıcı JavaScript'i |
-| [public/urunler/](public/urunler/) | 667 yerel WebP dosyası, toplam yaklaşık 64,7 MB |
+| [public/urunler/](public/urunler/) | 1.044 yerel WebP dosyası, toplam yaklaşık 211,7 MB |
 
 Öneri motoru önce hava, amaç ve koleksiyon filtrelerini uygular. Uygun reçetelerden aday üretir. Reçete bulunamazsa filtrelenmiş havuzdan seçim yapar. Renk %30, stil %25, resmiyet %20 ve hava %25 ağırlık taşır. Ciddi uyumsuzluklara ek cezalar uygulanır. Benzer puanlı adaylarda çeşitlilik ve son beş ana kombin dikkate alınır.
 
@@ -69,7 +77,7 @@ Dolap fotoğrafları, kaydedilen kombinler ve tema tercihi tarayıcıda saklanı
 
 ## Testler
 
-16 Aralık 2026 tarihinde mevcut sanal ortamda **67 testin 67’si geçti**. Tek çalıştırma 6,616 saniye sürdü. Testler katalog bütünlüğünü, hava ve renk kurallarını, reçeteleri, oturum izolasyonunu, dolabı, WebP dosyalarını, Flask sayfalarını ve tema kontrastını kapsar. Bazı testlerde hava verisi sabitlenir. Gerçek tarayıcıda uçtan uca doğrulama bekliyor.
+Katalog entegrasyonunda mevcut sanal ortamda **77 test geçti**. Testler katalog bütünlüğünü, hava ve renk kurallarını, reçeteleri, oturum izolasyonunu, dolabı, WebP dosyalarını, Flask sayfalarını ve tema kontrastını kapsar. Bazı testlerde hava verisi sabitlenir. Gerçek tarayıcıda uçtan uca doğrulama bekliyor.
 
 ```sh
 python -m unittest discover

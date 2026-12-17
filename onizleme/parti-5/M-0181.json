@@ -1,0 +1,76 @@
+{
+  "model_id": "M-0181",
+  "model": "Bisiklet yaka kış trikosu",
+  "koleksiyon": "Erkek",
+  "kategori": "Üst ve tek parça",
+  "kalip": "Kalın balıkçı örgüsü, düz uzun gövde, omuzda düğme",
+  "malzeme": "yün",
+  "stiller": [
+    "OM",
+    "MI"
+  ],
+  "renkler": [
+    "Krem",
+    "Lacivert",
+    "Gri",
+    "Kahverengi",
+    "Bordo",
+    "Haki"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Gri",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-7ccb3af8-033e-47d2-8941-df640dbb5014.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1755,
+      "model_id": "M-0181",
+      "renk": "Krem",
+      "gorsel": "gorseller/1755.webp",
+      "sha256": "f0f0e771f61e3578b06565ed7d1d6df4ba11e7d4565598ee44bc0a4229be02aa",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1756,
+      "model_id": "M-0181",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1756.webp",
+      "sha256": "31b61b9a182b678140c44bfcf9ac2dba62e91b366b2621164e8e822c6076637d",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1757,
+      "model_id": "M-0181",
+      "renk": "Gri",
+      "gorsel": "gorseller/1757.webp",
+      "sha256": "aad95fd9589e11408805809a5e1f3d9acd75a9fb320803c3ba376d173452f2f7",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1758,
+      "model_id": "M-0181",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1758.webp",
+      "sha256": "41597d1df52d9dcd6ab3d1fbc2d11f88c0132ec2f638c4613c7e36cca635e93f",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1759,
+      "model_id": "M-0181",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1759.webp",
+      "sha256": "994764a57f3f5b0fcf308c3f821d7558cd1d4e4343c7a920f85f708d53204807",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1760,
+      "model_id": "M-0181",
+      "renk": "Haki",
+      "gorsel": "gorseller/1760.webp",
+      "sha256": "93a742083f590a62192afc255a3a17f7cabd12d57e56af6c1efbeb56451dc62e",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

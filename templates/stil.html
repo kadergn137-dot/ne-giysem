@@ -35,11 +35,14 @@
 <details><summary>{{ sicaklik|default(hissedilen) }}° · {{ durum|default('') }} <span>Hissedilen {{ hissedilen }}°</span></summary>
 <div class="forecast">
 {% if en_dusuk is defined %}<p>En düşük {{ en_dusuk }}° · En yüksek {{ en_yuksek }}° · Nem %{{ nem }}</p>{% endif %}
+{% if gun_ici %}<p>Gün içinde hissedilen</p><div>{% for saat in gun_ici %}<span>{{ saat.saat }} <b>{{ saat.hissedilen }} °C</b></span>{% endfor %}</div>{% endif %}
+{% if saatlik %}<p>Saatlik sıcaklık</p>{% endif %}
 <div>{% for saat in saatlik %}<span>{{ saat.saat }} <b>{{ saat.sicaklik }}°</b></span>{% endfor %}</div>
 </div></details>
 <span>Yağış %{{ yagmur }}</span><span>Rüzgâr {{ ruzgar|default('–') }} km/sa</span>
 </section>
 <section id="akis">
+{% if uyarilar %}<p class="gun-notu">{{ uyarilar|join(' ') }}</p>{% endif %}
 <div class="bar intro"><h1>Günün panosu</h1>
 <a class="primary" href="{{ yenile }}" aria-label="Başka kombin öner" title="Başka kombin öner">{{ ikon('shuffle') }} Karıştır</a></div>
 <form action="/kombin" class="filters" id="tercihler">
@@ -74,7 +77,8 @@
 {% endfor %}
 </section>
 <section id="kayitlar" hidden><div class="bar intro"><h1>Kaydedilenler</h1></div>
-<p>Bu tarayıcıya kaydettiğin kombinler</p><div id="favoriler" class="grid"></div></section>
+<p>Bu tarayıcıya kaydettiğin kombinler</p>
+<button type="button" id="oy-sil" hidden>Beğeni geçmişini temizle</button><div id="favoriler" class="grid"></div></section>
 {% include 'dolap.html' %}
 {% endif %}
 <footer>Ne Giysem? <a href="https://open-meteo.com/" rel="noreferrer">Hava verisi · Open-Meteo ↗</a></footer>

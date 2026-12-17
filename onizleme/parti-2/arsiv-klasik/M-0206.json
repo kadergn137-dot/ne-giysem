@@ -1,0 +1,68 @@
+{
+  "model_id": "M-0206",
+  "model": "Kışlık düz pantolon",
+  "koleksiyon": "Unisex",
+  "kategori": "Alt giyim",
+  "kalip": "Ayarlı iç bel, tam boy düz paça, hafif astar",
+  "malzeme": "yün dimi",
+  "stiller": [
+    "MI",
+    "SC",
+    "EL"
+  ],
+  "renkler": [
+    "Siyah",
+    "Lacivert",
+    "Gri",
+    "Kahverengi",
+    "Haki"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Gri",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-e252c4da-2675-49b0-957d-a63b1265c52c.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1563,
+      "model_id": "M-0206",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1563.webp",
+      "sha256": "7f898717265a945b3a3fab5908c756d4573f2232734bac721f2871f498e0e085",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1564,
+      "model_id": "M-0206",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1564.webp",
+      "sha256": "900578c8a02ceae985725302934825f2a8292af640b65a799fb091ad8af7fdd8",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1565,
+      "model_id": "M-0206",
+      "renk": "Gri",
+      "gorsel": "gorseller/1565.webp",
+      "sha256": "ba2e535746044f432a8f5be43eff05d2272c08c0567b1805719b4069f1107773",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1566,
+      "model_id": "M-0206",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1566.webp",
+      "sha256": "6a0deae6dc196c4eeef7ba10dd7250b2b744332eff6c2e71119e98d5a608847c",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1567,
+      "model_id": "M-0206",
+      "renk": "Haki",
+      "gorsel": "gorseller/1567.webp",
+      "sha256": "63b7fc0575e9f2991b519229d3d361890a51a272487e4c1b2233e27e6dda7cbe",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    }
+  ]
+}

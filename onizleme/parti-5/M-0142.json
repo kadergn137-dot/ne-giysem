@@ -1,0 +1,77 @@
+{
+  "model_id": "M-0142",
+  "model": "Kontrast biyeli triko polo",
+  "koleksiyon": "Kadın",
+  "kategori": "Üst ve tek parça",
+  "kalip": "Dar uzun pat, dirsek boyu kol, yuvarlak etek",
+  "malzeme": "ince örgü",
+  "stiller": [
+    "OM",
+    "SC"
+  ],
+  "renkler": [
+    "Krem",
+    "Lacivert",
+    "Beyaz",
+    "Bordo",
+    "Yeşil",
+    "Pembe"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Krem",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-84bfd88b-c81d-4f92-8cff-b16b703bcf75.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1721,
+      "model_id": "M-0142",
+      "renk": "Krem",
+      "gorsel": "gorseller/1721.webp",
+      "sha256": "3fba721b4a03269ddd9f2402c4b099ce34872f321d4d5f53322b26cd2e9c942e",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1722,
+      "model_id": "M-0142",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1722.webp",
+      "sha256": "21f99b8ec78b0b76222a368b722ce88c550b66e525814599e6f6504385fba113",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1723,
+      "model_id": "M-0142",
+      "renk": "Beyaz",
+      "gorsel": "gorseller/1723.webp",
+      "sha256": "3e109154ee76aa856ca4472240d9e8a45f29c3c6a17a5ae6430094f55d67b307",
+      "islem": "OpenAI ImageGen ile referanstan bağımsız renk üretimi",
+      "kaynak_kimligi": "exec-3e71a4d1-4494-41d7-9ebb-a1d3d3cf4c06.png"
+    },
+    {
+      "id": 1724,
+      "model_id": "M-0142",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1724.webp",
+      "sha256": "dce69ec1158d6bc9ff38c0bd35453f2ed179ee1a05a284f5b8bbadfb5a1b0a0c",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1725,
+      "model_id": "M-0142",
+      "renk": "Yeşil",
+      "gorsel": "gorseller/1725.webp",
+      "sha256": "b314f34ef656695977c3c5401e6da98c4372ed11aa8ecf5c0b3a52433da20e69",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1726,
+      "model_id": "M-0142",
+      "renk": "Pembe",
+      "gorsel": "gorseller/1726.webp",
+      "sha256": "5099fa88d2be725227b10a1d6fcd6a88f888b68e189e850cedf389ae89977fb3",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

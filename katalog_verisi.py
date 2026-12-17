@@ -80,13 +80,17 @@ def katalog_yukle(renkler, bantlar, ciziciler, dizin=VERI):
             "hava": m["hava"].copy(), "amac": m["amac"].copy(),
             "stiller": tuple(m["stiller"]), "resmiyet": m["resmiyet"],
             "svg": ciziciler[m["svg_yedek"]](renkler[renk]),
-            **{alan: m[alan] for alan in ("kesim", "yalitim", "nefes_alabilirlik", "su_dayanikliligi")
+            **{alan: m[alan] for alan in ("kesim", "yalitim", "nefes_alabilirlik", "su_dayanikliligi", "amac_zorunlu")
                if alan in m},
             "webp": None, **m["ozellikler"],
         }
 
     # Sadece kaynağı kayıtlı, onaylı yerel ürün görsellerini yayınla.
     manifest = oku("gorseller")
+    # Bir atlasın her hücresi ayrı tasarımdır. Sonradan çekilen renkler
+    # tekil çekim kimliğini değil modelin ortak kök görselini devralır.
+    aileler = {}
+    sahipler = {}
     for g in manifest["gorseller"]:
         if g["durum"] != "onayli":
             continue
@@ -95,7 +99,15 @@ def katalog_yukle(renkler, bantlar, ciziciler, dizin=VERI):
         _dogrula(kaynak and kaynak.get("lisans") and kaynak.get("kosullar"), uid, "lisans")
         _dogrula(g["dosya"] == f"/urunler/{uid}.webp", uid, "dosya")
         if uid in urunler:
+            mid = urunler[uid]["model_id"]
+            aile = (kaynak["kaynak_kimligi"], g["cell"])
+            _dogrula(aileler.setdefault(mid, aile) == aile, mid, "tasarım ailesi")
+            for kimlik in (aile, g["sha256"], (g.get("kaynak_kimligi", aile[0]), g["cell"])):
+                _dogrula(sahipler.setdefault(kimlik, mid) == mid, mid, "ortak görsel")
             urunler[uid]["webp"] = g["dosya"] + "?v=" + g["sha256"][:10]
+
+    for u in urunler.values():
+        u["design_family"] = aileler.get(u["model_id"], (u["model_id"], None))
 
     # JSON satır sırası seçimleri değiştirmesin. Pasif kimlikler eski oturumlar için saklanır.
     aktif = [urunler[i] for i in sorted(urunler) if urunler[i]["aktif"]]

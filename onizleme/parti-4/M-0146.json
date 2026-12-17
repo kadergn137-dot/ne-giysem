@@ -1,0 +1,67 @@
+{
+  "model_id": "M-0146",
+  "model": "Paraşüt pantolon",
+  "koleksiyon": "Kadın",
+  "kategori": "Alt giyim",
+  "kalip": "Alçak roba, balon paça, diz pensi ve ayarlı bilek",
+  "malzeme": "hafif ripstop",
+  "stiller": [
+    "ST",
+    "MI"
+  ],
+  "renkler": [
+    "Siyah",
+    "Haki",
+    "Gri",
+    "Bordo",
+    "Lacivert"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Haki",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-779bc077-7552-40ee-8d8d-1bd176ee37e8.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1667,
+      "model_id": "M-0146",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1667.webp",
+      "sha256": "1caff70f1f9012e71b18174b18c4567faff9874551e5c641ff757568ab452046",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1668,
+      "model_id": "M-0146",
+      "renk": "Haki",
+      "gorsel": "gorseller/1668.webp",
+      "sha256": "e28c1e427a7c8d46bf2c0930b07bec99f0fffad5bd1953ae56804ce54c8f0c37",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1669,
+      "model_id": "M-0146",
+      "renk": "Gri",
+      "gorsel": "gorseller/1669.webp",
+      "sha256": "afe6cdc8080ed7e2bd15886ab015952ca05d896b1d00e9a1dc1285ee5ea6eb0b",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1670,
+      "model_id": "M-0146",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1670.webp",
+      "sha256": "3962575baf8d50137f56519e37ce4aa7dea0bff4e44c406ca92b6ea892269bc4",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1671,
+      "model_id": "M-0146",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1671.webp",
+      "sha256": "b9c8ef004b84303e1b8ceabd07f02038b5db9f2815d206d89b40dd53a9e5b925",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "model_id": "M-0210",
+  "model": "Yarık bantlı loafer",
+  "koleksiyon": "Unisex",
+  "kategori": "Ayakkabı",
+  "kalip": "Yumuşak katlanır topuk, geniş yuvarlak burun, ince esnek taban",
+  "malzeme": "süet",
+  "stiller": [
+    "OM",
+    "VI",
+    "SC"
+  ],
+  "renkler": [
+    "Kahverengi",
+    "Bordo",
+    "Lacivert",
+    "Camel",
+    "Haki"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Camel",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-6e5f20a3-53a6-4882-b453-b23c439edee1.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1582,
+      "model_id": "M-0210",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1582.webp",
+      "sha256": "a7c2f6dc0cc1542830d100c83a2b2c29257ae052da477f36b97df8465f75fa6c",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1583,
+      "model_id": "M-0210",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1583.webp",
+      "sha256": "48b5fa6231f4d5f44e8f35f4f81a7c72479e061d148ed8e2b384a15adfdc5197",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1584,
+      "model_id": "M-0210",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1584.webp",
+      "sha256": "d6b0050728757ea00cf0b18c3ed83bddc37d5f6b50b0782131beb623785f3914",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1585,
+      "model_id": "M-0210",
+      "renk": "Camel",
+      "gorsel": "gorseller/1585.webp",
+      "sha256": "fd15e525d298c191ddf5816785cf4508111df20513028458228dc8e1481a39c9",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1586,
+      "model_id": "M-0210",
+      "renk": "Haki",
+      "gorsel": "gorseller/1586.webp",
+      "sha256": "c1d13034d612e63bcb9f263b7b8a2f58c5fefbbbe7a446477380265c71749c84",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    }
+  ]
+}

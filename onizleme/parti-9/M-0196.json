@@ -1,0 +1,58 @@
+{
+  "model_id": "M-0196",
+  "model": "Düz kış atkısı",
+  "koleksiyon": "Erkek",
+  "kategori": "Aksesuar",
+  "kalip": "Dar çift yüz, kısa saçak ve dokuma kenar",
+  "malzeme": "kaşmir karışımı",
+  "stiller": [
+    "EL",
+    "OM"
+  ],
+  "renkler": [
+    "Siyah",
+    "Lacivert",
+    "Gri",
+    "Camel"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Camel",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-69aec61a-7971-4a92-8238-ed827419eb21.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1889,
+      "model_id": "M-0196",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1889.webp",
+      "sha256": "aed66c522010a8d2768a8f456036b7824b9d7ab6e8a4dd2f0b0090a251e1f459",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1890,
+      "model_id": "M-0196",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1890.webp",
+      "sha256": "fed76c456236e4db5bd14d029a95f154a71a1f35474153ee42a386db9198e38a",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1891,
+      "model_id": "M-0196",
+      "renk": "Gri",
+      "gorsel": "gorseller/1891.webp",
+      "sha256": "9c0b368bbeaec0f6ab7ab797614845dcaf375e0259e374fc4488385f00b1cc7b",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1892,
+      "model_id": "M-0196",
+      "renk": "Camel",
+      "gorsel": "gorseller/1892.webp",
+      "sha256": "8ac94d56b764006b7e7227effb381514301be14c83190a70609b2122d11cda25",
+      "islem": "Ana görsel"
+    }
+  ]
+}

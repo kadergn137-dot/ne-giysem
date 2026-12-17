@@ -1,0 +1,59 @@
+{
+  "model_id": "M-0156",
+  "model": "Dar ipek fular",
+  "koleksiyon": "Kadın",
+  "kategori": "Aksesuar",
+  "kalip": "Sivri uçlu çift kat şerit, düğümlü görünüm",
+  "malzeme": "ipek dimi",
+  "stiller": [
+    "OM",
+    "EL",
+    "VI"
+  ],
+  "renkler": [
+    "Lacivert",
+    "Bordo",
+    "Kırmızı",
+    "Krem"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Bordo",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-85a7c533-fd49-4470-907d-6bf63f036e21.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1869,
+      "model_id": "M-0156",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1869.webp",
+      "sha256": "65d8b5dfed286dd7e2f341242381543d99b17710c6db96195ea785c5484a85ec",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1870,
+      "model_id": "M-0156",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1870.webp",
+      "sha256": "23111906c4b3406ba1ca825bced9baae6d3b6dd755481fab54421078e1accec4",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1871,
+      "model_id": "M-0156",
+      "renk": "Kırmızı",
+      "gorsel": "gorseller/1871.webp",
+      "sha256": "621f7d961be4bb65fa38387ae95e0a396f6dff88f9eceefdf20799e1658d2dfa",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1872,
+      "model_id": "M-0156",
+      "renk": "Krem",
+      "gorsel": "gorseller/1872.webp",
+      "sha256": "7663ddb0adfdc91b69d4c85481a04e281b460d3dd638715889cc3ab4a14d2aae",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

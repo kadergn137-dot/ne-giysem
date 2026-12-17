@@ -2,6 +2,12 @@
 
 Bu günlük tamamlanmış geliştirme aşamalarını özetler. Aşama numaraları Git etiketlerini veya ayrı yayınları ifade etmez.
 
+## 9.0.5 · Koleksiyon entegrasyonu
+
+- Onaylanan on partiden 87 model ve 377 ürün eklendi. Önceki 667 ürün kimliği korundu.
+- 225 reçeteye koleksiyon ve kalıp alternatifleri bağlandı. Nötr hazır öneriler ortak koleksiyonla sınırlandı.
+- Kaydedilenler, dolap, görsel bütünlük, koleksiyon sınırları ve reçete kapsamı için kontroller eklendi.
+
 ## 9.G · GitHub ve portföy hazırlığı
 
 - Kurulum, mimari, çalışma kuralları ve yol haritası belgelendi.

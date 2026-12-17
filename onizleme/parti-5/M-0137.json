@@ -1,0 +1,67 @@
+{
+  "model_id": "M-0137",
+  "model": "Asimetrik omuzlu triko",
+  "koleksiyon": "Kadın",
+  "kategori": "Üst ve tek parça",
+  "kalip": "Çapraz katlanan omuz, uzun dar kol ve kalça üstü bitiş",
+  "malzeme": "merino",
+  "stiller": [
+    "EL",
+    "MI"
+  ],
+  "renkler": [
+    "Siyah",
+    "Krem",
+    "Gri",
+    "Kahverengi",
+    "Bordo"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Gri",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-050f3dfa-f463-43ce-a821-c961a8028f37.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1711,
+      "model_id": "M-0137",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1711.webp",
+      "sha256": "3a3243d2b6f36f11329aa23180e5b54f65947052135c7d165e9c17493d532c54",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1712,
+      "model_id": "M-0137",
+      "renk": "Krem",
+      "gorsel": "gorseller/1712.webp",
+      "sha256": "0a1e954d5d38524636720e1ab97eb9ca66a3d21f0bbf733c6e62dd934e9e5246",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1713,
+      "model_id": "M-0137",
+      "renk": "Gri",
+      "gorsel": "gorseller/1713.webp",
+      "sha256": "51f9e3c7417b7fb6271e8c91ba61b7abbf1f6a1fdbd6f43c9484a8f017c29c61",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1714,
+      "model_id": "M-0137",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1714.webp",
+      "sha256": "bec567e10d98dfad89ca5352ef6a4a59292f7117edbd296da5c1643649369c47",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1715,
+      "model_id": "M-0137",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1715.webp",
+      "sha256": "4776a2e972864daea87435c95a2d640cda014a40eac3f9bfea4c7d8b1de0f87a",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

@@ -58,7 +58,7 @@
     "model": "ince şişme mont",
     "tur": "mont",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik"
@@ -86,7 +86,7 @@
     "model": "uzun mont",
     "tur": "mont",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "soguk",
       "serin",
@@ -118,7 +118,7 @@
     "model": "trençkot",
     "tur": "trenc",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "serin",
       "ilik"
@@ -143,7 +143,7 @@
     "model": "deri ceket",
     "tur": "ceket",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik"
@@ -166,7 +166,7 @@
     "model": "blazer ceket",
     "tur": "ceket",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "serin",
       "ilik"
@@ -206,7 +206,7 @@
     "resmiyet": 3,
     "svg_yedek": "hirka",
     "ozellikler": {},
-    "kesim": "V yaka düğmeli"
+    "kesim": "Düşük omuz, düz gövde ve geniş V yakalı ribana hırka"
   },
   {
     "model_id": "M-0009",
@@ -308,7 +308,7 @@
     "model": "uzun kollu tişört",
     "tur": "tisort",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik"
@@ -354,7 +354,7 @@
     "model": "gömlek",
     "tur": "gomlek",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik",
@@ -451,16 +451,19 @@
       "cok_soguk"
     ],
     "amac": [
-      "gunluk"
+      "gunluk",
+      "is",
+      "date"
     ],
     "stiller": [
-      "spor",
-      "modern_casual"
+      "smart_casual",
+      "modern_casual",
+      "minimalist"
     ],
-    "resmiyet": 2,
+    "resmiyet": 3,
     "svg_yedek": "kalin",
     "ozellikler": {},
-    "kesim": "kışlık düz"
+    "kesim": "Pileli ön, düz bel bandı ve geniş düz kışlık paça"
   },
   {
     "model_id": "M-0019",
@@ -490,7 +493,7 @@
     "model": "kumaş pantolon",
     "tur": "pantolon",
     "kategori": "alt",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "soguk",
       "serin",
@@ -561,7 +564,8 @@
     ],
     "stiller": [
       "minimalist",
-      "smart_casual"
+      "smart_casual",
+      "elegant"
     ],
     "resmiyet": 3,
     "svg_yedek": "pantolon",
@@ -573,7 +577,7 @@
     "model": "şort",
     "tur": "sort",
     "kategori": "alt",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "sicak",
       "cok_sicak",
@@ -624,7 +628,7 @@
     "model": "spor ayakkabı",
     "tur": "sneaker",
     "kategori": "ayakkabi",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik",
@@ -649,7 +653,7 @@
     "model": "klasik ayakkabı",
     "tur": "klasik",
     "kategori": "ayakkabi",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "soguk",
       "serin",
@@ -703,7 +707,7 @@
     "model": "kürklü kar botu",
     "tur": "bot",
     "kategori": "ayakkabi",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "soguk",
       "cok_soguk"
@@ -810,7 +814,7 @@
     "model": "sandalet",
     "tur": "sandalet",
     "kategori": "ayakkabi",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "sicak",
       "cok_sicak",
@@ -939,7 +943,7 @@
     "model": "hasır şapka",
     "tur": "sapka",
     "kategori": "aksesuar",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "sicak",
       "cok_sicak",
@@ -996,7 +1000,7 @@
     "model": "Chelsea bot",
     "tur": "bot",
     "kategori": "ayakkabi",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "soguk",
       "serin"
@@ -1026,7 +1030,7 @@
     "model": "klasik deri bot",
     "tur": "bot",
     "kategori": "ayakkabi",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "cok_soguk",
       "soguk",
@@ -1087,7 +1091,7 @@
     "model": "penny loafer",
     "tur": "loafer",
     "kategori": "ayakkabi",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "ilik",
       "sicak",
@@ -1178,7 +1182,7 @@
     "model": "Oxford ayakkabı",
     "tur": "klasik",
     "kategori": "ayakkabi",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik",
@@ -1208,7 +1212,7 @@
     "model": "Desert bot",
     "tur": "bot",
     "kategori": "ayakkabi",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik"
@@ -1237,7 +1241,7 @@
     "model": "Harrington ceket",
     "tur": "ceket",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik"
@@ -1265,7 +1269,7 @@
     "model": "bomber ceket",
     "tur": "ceket",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik"
@@ -1292,7 +1296,7 @@
     "model": "süet ceket",
     "tur": "ceket",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik"
@@ -1320,7 +1324,7 @@
     "model": "quarter-zip triko",
     "tur": "kazak",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "cok_soguk",
       "soguk",
@@ -1349,7 +1353,7 @@
     "model": "Oxford gömlek",
     "tur": "gomlek",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik",
@@ -1378,7 +1382,7 @@
     "model": "polo tişört",
     "tur": "polo",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "ilik",
       "sicak",
@@ -1462,7 +1466,7 @@
     "model": "chino pantolon",
     "tur": "pantolon",
     "kategori": "alt",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik",
@@ -1491,7 +1495,7 @@
     "model": "pileli pantolon",
     "tur": "pantolon",
     "kategori": "alt",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "soguk",
       "serin",
@@ -1624,7 +1628,8 @@
     "stiller": [
       "old_money",
       "minimalist",
-      "smart_casual"
+      "smart_casual",
+      "elegant"
     ],
     "resmiyet": 3,
     "svg_yedek": "gomlek",
@@ -1659,7 +1664,7 @@
     "resmiyet": 3,
     "svg_yedek": "pantolon",
     "ozellikler": {},
-    "kesim": "düz geniş paça",
+    "kesim": "Kordonlu lastik bel, rahat ağ ve düz geniş keten paça",
     "yalitim": 1,
     "nefes_alabilirlik": 5,
     "su_dayanikliligi": 1
@@ -1669,7 +1674,7 @@
     "model": "overshirt",
     "tur": "ceket",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik"
@@ -1686,7 +1691,7 @@
     "resmiyet": 2,
     "svg_yedek": "gomlek",
     "ozellikler": {},
-    "kesim": "rahat, çift göğüs cepli",
+    "kesim": "Geniş omuz, uzun kavisli etek ve iki kapaklı göğüs cebi",
     "yalitim": 3,
     "nefes_alabilirlik": 3,
     "su_dayanikliligi": 1
@@ -1696,7 +1701,7 @@
     "model": "püsküllü süet loafer",
     "tur": "loafer",
     "kategori": "ayakkabi",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik",
@@ -1727,7 +1732,7 @@
     "model": "kısa denim ceket",
     "tur": "ceket",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "serin",
       "ilik"
@@ -1754,7 +1759,7 @@
     "model": "kruvaze kaban",
     "tur": "kaban",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "cok_soguk",
       "soguk",
@@ -1780,7 +1785,7 @@
         "tavan": 25
       }
     },
-    "kesim": "uzun çift sıra düğme",
+    "kesim": "Belden şekillenen uzun gövde, geniş kruvaze yaka ve dar omuz",
     "yalitim": 4,
     "nefes_alabilirlik": 4,
     "su_dayanikliligi": 2
@@ -1858,7 +1863,7 @@
     "model": "kısa şişme mont",
     "tur": "mont",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "soguk",
       "serin"
@@ -1889,7 +1894,7 @@
     "model": "kısa trençkot",
     "tur": "trenc",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "serin",
       "ilik"
@@ -1916,7 +1921,7 @@
     "model": "biker ceket",
     "tur": "ceket",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "serin",
       "ilik"
@@ -1995,7 +2000,7 @@
     "model": "oversize blazer",
     "tur": "ceket",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik"
@@ -2022,7 +2027,7 @@
     "model": "kruvaze blazer",
     "tur": "ceket",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "serin",
       "ilik"
@@ -2077,7 +2082,7 @@
     "model": "kapitone yelek",
     "tur": "yelek",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik"
@@ -2102,7 +2107,7 @@
     "model": "işçi ceketi",
     "tur": "ceket",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik"
@@ -2129,7 +2134,7 @@
     "model": "sherpa polar",
     "tur": "ceket",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "soguk",
       "serin"
@@ -2161,7 +2166,7 @@
     "model": "saha ceketi",
     "tur": "ceket",
     "kategori": "dis",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "serin",
       "ilik"
@@ -2215,7 +2220,7 @@
     "model": "fitted tişört",
     "tur": "tisort",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "ilik",
       "sicak",
@@ -2243,7 +2248,7 @@
     "model": "V yaka tişört",
     "tur": "tisort",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "ilik",
       "sicak",
@@ -2261,7 +2266,7 @@
     "resmiyet": 2,
     "svg_yedek": "tisort",
     "ozellikler": {},
-    "kesim": "düz kalıp kısa kol",
+    "kesim": "Derin V yaka, kısa oturan kol ve belde içeri giren yan dikiş",
     "yalitim": 1,
     "nefes_alabilirlik": 4,
     "su_dayanikliligi": 1
@@ -2271,7 +2276,7 @@
     "model": "triko polo",
     "tur": "polo",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "ilik",
       "sicak"
@@ -2325,7 +2330,7 @@
     "model": "fermuarlı hoodie",
     "tur": "sweatshirt",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik"
@@ -2351,7 +2356,7 @@
     "model": "V yaka kazak",
     "tur": "kazak",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "soguk",
       "serin"
@@ -2379,7 +2384,7 @@
     "model": "saç örgülü kazak",
     "tur": "kazak",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "cok_soguk",
       "soguk",
@@ -2425,7 +2430,7 @@
     "resmiyet": 2,
     "svg_yedek": "gomlek",
     "ozellikler": {},
-    "kesim": "tonal kareli rahat kesim",
+    "kesim": "Rahat düz gövde, düşük omuz ve tek cepli flanel",
     "yalitim": 3,
     "nefes_alabilirlik": 3,
     "su_dayanikliligi": 1
@@ -2435,7 +2440,7 @@
     "model": "fitilli atlet",
     "tur": "atlet",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "sicak",
       "cok_sicak",
@@ -2487,7 +2492,7 @@
     "model": "dik yaka kolsuz triko",
     "tur": "triko",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "ilik",
       "sicak"
@@ -2514,7 +2519,7 @@
     "model": "Henley üst",
     "tur": "tisort",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik"
@@ -2540,7 +2545,7 @@
     "model": "terzi kesimi yelek",
     "tur": "yelek",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "ilik",
       "sicak"
@@ -2585,7 +2590,7 @@
     "resmiyet": 3,
     "svg_yedek": "gomlek",
     "ozellikler": {},
-    "kesim": "açık yaka kısa kollu",
+    "kesim": "Açık kamp yakası, düşük omuz, kısa düz kutu gövde",
     "yalitim": 1,
     "nefes_alabilirlik": 5,
     "su_dayanikliligi": 1
@@ -2622,7 +2627,7 @@
     "model": "kayık yaka üst",
     "tur": "tisort",
     "kategori": "ust",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "serin",
       "ilik"
@@ -2649,7 +2654,7 @@
     "model": "slim fit jean",
     "tur": "pantolon",
     "kategori": "alt",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "serin",
       "ilik"
@@ -2675,7 +2680,7 @@
     "model": "wide leg jean",
     "tur": "pantolon",
     "kategori": "alt",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "serin",
       "ilik"
@@ -2727,7 +2732,7 @@
     "model": "bootcut jean",
     "tur": "pantolon",
     "kategori": "alt",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "serin",
       "ilik"
@@ -2753,7 +2758,7 @@
     "model": "wide leg kumaş pantolon",
     "tur": "pantolon",
     "kategori": "alt",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "serin",
       "ilik",
@@ -2782,7 +2787,7 @@
     "model": "kargo pantolon",
     "tur": "pantolon",
     "kategori": "alt",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik"
@@ -2808,7 +2813,7 @@
     "model": "fitilli kadife pantolon",
     "tur": "pantolon",
     "kategori": "alt",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "soguk",
       "serin"
@@ -2860,7 +2865,7 @@
     "model": "Bermuda şort",
     "tur": "sort",
     "kategori": "alt",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "sicak",
       "cok_sicak",
@@ -2877,7 +2882,7 @@
     "resmiyet": 2,
     "svg_yedek": "sort",
     "ozellikler": {},
-    "kesim": "diz üstü terzi kesimi",
+    "kesim": "Yüksek geniş bel bandı, derin ön pile ve açılan Bermuda paçası",
     "yalitim": 1,
     "nefes_alabilirlik": 4,
     "su_dayanikliligi": 1
@@ -2887,7 +2892,7 @@
     "model": "denim şort",
     "tur": "sort",
     "kategori": "alt",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "sicak",
       "cok_sicak"
@@ -2995,7 +3000,7 @@
     "model": "culotte pantolon",
     "tur": "pantolon",
     "kategori": "alt",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "ilik",
       "sicak",
@@ -3050,7 +3055,7 @@
     "model": "pileli şort",
     "tur": "sort",
     "kategori": "alt",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "sicak",
       "cok_sicak",
@@ -3136,7 +3141,7 @@
     "model": "çift tokalı monk",
     "tur": "klasik",
     "kategori": "ayakkabi",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "serin",
       "ilik",
@@ -3253,7 +3258,7 @@
     "model": "espadril",
     "tur": "sandalet",
     "kategori": "ayakkabi",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "sicak",
       "cok_sicak",
@@ -3282,7 +3287,7 @@
     "model": "slip-on spor ayakkabı",
     "tur": "sneaker",
     "kategori": "ayakkabi",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "erkek",
     "hava": [
       "ilik",
       "sicak",
@@ -3522,7 +3527,7 @@
     "model": "omuz çantası",
     "tur": "canta",
     "kategori": "aksesuar",
-    "cinsiyet": "hepsi",
+    "cinsiyet": "kadin",
     "hava": [
       "cok_soguk",
       "soguk",
@@ -3550,5 +3555,2787 @@
     "yalitim": 1,
     "nefes_alabilirlik": 2,
     "su_dayanikliligi": 3
+  },
+  {
+    "model_id": "M-0148",
+    "model": "Blok topuk Chelsea",
+    "tur": "bot",
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "hava": [
+      "soguk",
+      "serin"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "smart_casual",
+      "minimalist",
+      "elegant"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "bot",
+    "ozellikler": {
+      "soguk_ayakkabi": "genel"
+    },
+    "kesim": "İnce bilek, badem burun ve blok topuk",
+    "yalitim": 3,
+    "nefes_alabilirlik": 2,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 39
+  },
+  {
+    "model_id": "M-0150",
+    "model": "Kare burun loafer",
+    "tur": "loafer",
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "hava": [
+      "ilik",
+      "sicak",
+      "cok_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "old_money",
+      "smart_casual"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "klasik",
+    "ozellikler": {
+      "yagmur_riski": 45
+    },
+    "kesim": "Metal köprü, ince taban ve alçak saya",
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2,
+    "recete_temeli": 42
+  },
+  {
+    "model_id": "M-0147",
+    "model": "Bilek boyu chino",
+    "tur": "pantolon",
+    "kategori": "alt",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "minimalist",
+      "smart_casual",
+      "old_money"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "pantolon",
+    "ozellikler": {},
+    "kesim": "Yüksek bel, ön pile ve hafif daralan duble paça",
+    "yalitim": 2,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 55
+  },
+  {
+    "model_id": "M-0183",
+    "model": "Relaxed taper jean",
+    "tur": "pantolon",
+    "kategori": "alt",
+    "cinsiyet": "erkek",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "streetwear",
+      "minimalist"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "kot",
+    "ozellikler": {},
+    "kesim": "Orta bel, bileğe daralan paça",
+    "recete_temeli": 19,
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0138",
+    "model": "Pensli poplin gömlek",
+    "tur": "gomlek",
+    "kategori": "ust",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "smart_casual",
+      "old_money"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "gomlek",
+    "ozellikler": {
+      "sicaklik_cezasi": {
+        "esik": 30,
+        "derece_basina": 1.5,
+        "tavan": 12
+      }
+    },
+    "kesim": "Pensli bel ve uzun manşet",
+    "recete_temeli": 15,
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0164",
+    "model": "Yapılandırılmış takım ceketi",
+    "tur": "ceket",
+    "kategori": "dis",
+    "cinsiyet": "erkek",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "elegant",
+      "smart_casual"
+    ],
+    "resmiyet": 5,
+    "svg_yedek": "blazer",
+    "ozellikler": {},
+    "kesim": "İki düğme, geniş omuz ve uzun gövde",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 74
+  },
+  {
+    "model_id": "M-0130",
+    "model": "Prenses dikişli kaban",
+    "tur": "kaban",
+    "kategori": "dis",
+    "cinsiyet": "kadin",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin"
+    ],
+    "amac": [
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "elegant",
+      "old_money"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "uzun",
+    "ozellikler": {
+      "sicaklik_cezasi": {
+        "esik": 10,
+        "derece_basina": 4,
+        "tavan": 25
+      }
+    },
+    "kesim": "Hafif bel oyuntusu, tek sıra düğme ve düz etek",
+    "yalitim": 4,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 2,
+    "recete_temeli": 67
+  },
+  {
+    "model_id": "M-0218",
+    "model": "Fermuarlı kapüşonlu hırka",
+    "tur": "sweatshirt",
+    "kategori": "ust",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "minimalist",
+      "streetwear"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "hoodie",
+    "ozellikler": {},
+    "kesim": "Düşük omuz, tam boy metal fermuar, bölünmüş kanguru cep ve ribana manşet",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 85
+  },
+  {
+    "model_id": "M-0211",
+    "model": "Düz renk günlük sneaker",
+    "tur": "sneaker",
+    "kategori": "ayakkabi",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "minimalist",
+      "smart_casual",
+      "streetwear"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "spor",
+    "ozellikler": {},
+    "kesim": "Geniş yuvarlak burun, alçak bilek, düz bağcık ve kauçuk taban",
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 44
+  },
+  {
+    "model_id": "M-0219",
+    "model": "Retro court sneaker",
+    "tur": "sneaker",
+    "kategori": "ayakkabi",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "vintage",
+      "streetwear"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "spor",
+    "ozellikler": {
+      "yagmur_riski": 30
+    },
+    "kesim": "Alçak profil, delikli yan panel, süet burun ve doğal kauçuk taban",
+    "yalitim": 2,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 43
+  },
+  {
+    "model_id": "M-0220",
+    "model": "Retro runner",
+    "tur": "sneaker",
+    "kategori": "ayakkabi",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "vintage",
+      "streetwear"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "spor",
+    "ozellikler": {
+      "yagmur_riski": 30
+    },
+    "kesim": "Havadar file, kavisli süet katmanlar ve yükselen köpük taban",
+    "yalitim": 2,
+    "nefes_alabilirlik": 5,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 116
+  },
+  {
+    "model_id": "M-0221",
+    "model": "Minimal deri sneaker",
+    "tur": "sneaker",
+    "kategori": "ayakkabi",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "minimalist",
+      "smart_casual"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "spor",
+    "ozellikler": {},
+    "kesim": "Dikişsiz yan panel, yalın burun ve ince taban",
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 44
+  },
+  {
+    "model_id": "M-0222",
+    "model": "Kanvas lifestyle sneaker",
+    "tur": "sneaker",
+    "kategori": "ayakkabi",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "ilik",
+      "sicak",
+      "cok_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "streetwear",
+      "vintage"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "spor",
+    "ozellikler": {
+      "yagmur_riski": 30
+    },
+    "kesim": "Alçak bilek, metal bağcık gözleri ve geniş kauçuk kenar",
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 117
+  },
+  {
+    "model_id": "M-0212",
+    "model": "Kapüşonlu şişme mont",
+    "tur": "mont",
+    "kategori": "dis",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "soguk",
+      "cok_soguk"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "streetwear",
+      "minimalist"
+    ],
+    "resmiyet": 1,
+    "svg_yedek": "kalin_sisme",
+    "ozellikler": {},
+    "kesim": "Kutu gövde, geniş yatay dolgu kanalları ve esnek manşet",
+    "recete_temeli": 2,
+    "yalitim": 4,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0213",
+    "model": "Oversize sweatshirt",
+    "tur": "sweatshirt",
+    "kategori": "ust",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "streetwear",
+      "minimalist",
+      "vintage"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "kazak",
+    "ozellikler": {},
+    "kesim": "Düşük omuz, geniş kol, ribana bel ve bisiklet yaka",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 84
+  },
+  {
+    "model_id": "M-0214",
+    "model": "Boxy tişört",
+    "tur": "tisort",
+    "kategori": "ust",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "minimalist",
+      "streetwear",
+      "vintage"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "tisort",
+    "ozellikler": {},
+    "kesim": "Geniş kısa gövde, dirseğe yaklaşan kol ve kalın ribana yaka",
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 53
+  },
+  {
+    "model_id": "M-0216",
+    "model": "Yarım fermuarlı rüzgârlık",
+    "tur": "ruzgarlik",
+    "kategori": "dis",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "streetwear",
+      "minimalist"
+    ],
+    "resmiyet": 1,
+    "svg_yedek": "ruzgarlik",
+    "ozellikler": {},
+    "kesim": "Reglan kol, kanguru cep ve ayarlanabilir etek ucu",
+    "recete_temeli": 9,
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0217",
+    "model": "Bol düz paça jean",
+    "tur": "pantolon",
+    "kategori": "alt",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "vintage",
+      "streetwear",
+      "minimalist"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "kot",
+    "ozellikler": {},
+    "kesim": "Orta bel, rahat kalça, geniş düz paça ve beş cep",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2,
+    "recete_temeli": 19
+  },
+  {
+    "model_id": "M-0149",
+    "model": "Platform postal",
+    "tur": "bot",
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "streetwear",
+      "vintage"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "bot",
+    "ozellikler": {
+      "soguk_ayakkabi": "gunluk"
+    },
+    "kesim": "Yüksek dar konç, çift katmanlı testere taban, arka fermuar",
+    "yalitim": 4,
+    "nefes_alabilirlik": 2,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 41
+  },
+  {
+    "model_id": "M-0151",
+    "model": "Burun kapaklı Oxford",
+    "tur": "klasik",
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "elegant",
+      "vintage"
+    ],
+    "resmiyet": 5,
+    "svg_yedek": "klasik",
+    "ozellikler": {},
+    "kesim": "Badem burun, kapalı bağcık, ince bilek oyuğu ve kısa blok topuk",
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 45
+  },
+  {
+    "model_id": "M-0152",
+    "model": "Alçak profilli retro sneaker",
+    "tur": "sneaker",
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "vintage",
+      "streetwear"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "spor",
+    "ozellikler": {
+      "yagmur_riski": 40
+    },
+    "kesim": "İnce doğal kauçuk taban, uzatılmış burun, süet takviye ve düz bağcık",
+    "yalitim": 2,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 43
+  },
+  {
+    "model_id": "M-0153",
+    "model": "Teknik retro runner",
+    "tur": "sneaker",
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "streetwear",
+      "vintage"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "spor",
+    "ozellikler": {
+      "yagmur_riski": 30
+    },
+    "kesim": "File pencereler, dokuma bağcık köprüleri, topuk desteği ve parçalı köpük taban",
+    "yalitim": 2,
+    "nefes_alabilirlik": 5,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 116
+  },
+  {
+    "model_id": "M-0154",
+    "model": "Arkası açık kısa topuklu ayakkabı",
+    "tur": "topuklu",
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "hava": [
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "elegant",
+      "old_money"
+    ],
+    "resmiyet": 5,
+    "svg_yedek": "topuklu",
+    "ozellikler": {
+      "yagmur_riski": 60
+    },
+    "kesim": "Sivri burun, ayarlı ince arka kayış ve kısa topuk",
+    "recete_temeli": 30,
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0155",
+    "model": "Diz altı yağmur çizmesi",
+    "tur": "bot",
+    "kategori": "ayakkabi",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "minimalist",
+      "streetwear"
+    ],
+    "resmiyet": 1,
+    "svg_yedek": "yagmur",
+    "ozellikler": {
+      "yagis_ayakkabisi": true
+    },
+    "kesim": "Baldırda ayar körüğü, dar bilek, kalın oluklu taban",
+    "recete_temeli": 29,
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 5
+  },
+  {
+    "model_id": "M-0191",
+    "model": "Mokasen dikişli kış botu",
+    "tur": "bot",
+    "kategori": "ayakkabi",
+    "cinsiyet": "erkek",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "vintage",
+      "streetwear"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "bot",
+    "ozellikler": {
+      "soguk_ayakkabi": "genel"
+    },
+    "kesim": "U burun dikişi, geniş konç ve kalın kama taban",
+    "yalitim": 4,
+    "nefes_alabilirlik": 2,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 40
+  },
+  {
+    "model_id": "M-0192",
+    "model": "Court sneaker",
+    "tur": "sneaker",
+    "kategori": "ayakkabi",
+    "cinsiyet": "erkek",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "streetwear",
+      "vintage"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "spor",
+    "ozellikler": {},
+    "kesim": "Geniş delikli burun, katmanlı bağcık paneli, dolgulu bilek ve kalın çanak taban",
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 44
+  },
+  {
+    "model_id": "M-0193",
+    "model": "Klasik kayık ayakkabısı",
+    "tur": "loafer",
+    "kategori": "ayakkabi",
+    "cinsiyet": "erkek",
+    "hava": [
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "old_money",
+      "vintage"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "klasik",
+    "ozellikler": {
+      "yagmur_riski": 35
+    },
+    "kesim": "Çevresel bağcık, iki göz ve ince kanallı taban",
+    "yalitim": 1,
+    "nefes_alabilirlik": 5,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 119
+  },
+  {
+    "model_id": "M-0194",
+    "model": "Kapalı burun balıkçı sandaleti",
+    "tur": "sandalet",
+    "kategori": "ayakkabi",
+    "cinsiyet": "erkek",
+    "hava": [
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "smart_casual",
+      "minimalist"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "sandalet",
+    "ozellikler": {
+      "yagmur_riski": 80
+    },
+    "kesim": "Geniş örgülü bantlar ve ayarlı bilek tokası",
+    "recete_temeli": 32,
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0223",
+    "model": "Yüksek bilekli kanvas sneaker",
+    "tur": "sneaker",
+    "kategori": "ayakkabi",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "ilik",
+      "sicak",
+      "cok_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "streetwear",
+      "vintage"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "spor",
+    "ozellikler": {
+      "yagmur_riski": 45
+    },
+    "kesim": "Düz yüksek konç, metal gözler, çapraz bağcık ve kauçuk burun koruması",
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 117
+  },
+  {
+    "model_id": "M-0144",
+    "model": "Kavisli paça jean",
+    "tur": "pantolon",
+    "kategori": "alt",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "streetwear",
+      "vintage"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "kot",
+    "ozellikler": {},
+    "kesim": "Yüksek bel, dışa kavisli yan dikiş ve dar bilek",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2,
+    "recete_temeli": 98
+  },
+  {
+    "model_id": "M-0145",
+    "model": "Yandan tokalı pantolon",
+    "tur": "pantolon",
+    "kategori": "alt",
+    "cinsiyet": "kadin",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "old_money",
+      "smart_casual",
+      "elegant"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "kumas",
+    "ozellikler": {},
+    "kesim": "Yüksek korsaj, çift yan toka, tek pile, uzun düz paça",
+    "yalitim": 4,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 56
+  },
+  {
+    "model_id": "M-0146",
+    "model": "Paraşüt pantolon",
+    "tur": "pantolon",
+    "kategori": "alt",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "streetwear",
+      "minimalist"
+    ],
+    "resmiyet": 1,
+    "svg_yedek": "jogger",
+    "ozellikler": {},
+    "kesim": "Alçak roba, balon paça, diz pensi ve ayarlı bilek",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 104
+  },
+  {
+    "model_id": "M-0182",
+    "model": "Düz paça iş jean'i",
+    "tur": "pantolon",
+    "kategori": "alt",
+    "cinsiyet": "erkek",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "vintage",
+      "streetwear"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "kot",
+    "ozellikler": {},
+    "kesim": "Orta bel, rahat üst bacak, geniş düz paça, yan alet cebi ve çekiç halkası",
+    "recete_temeli": 19,
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0184",
+    "model": "Gurkha pantolon",
+    "tur": "pantolon",
+    "kategori": "alt",
+    "cinsiyet": "erkek",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "old_money",
+      "elegant"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "pantolon",
+    "ozellikler": {},
+    "kesim": "Çapraz çift kemer, yüksek bel, ileri pile ve duble paça",
+    "yalitim": 2,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 55
+  },
+  {
+    "model_id": "M-0185",
+    "model": "Smokin pantolonu",
+    "tur": "pantolon",
+    "kategori": "alt",
+    "cinsiyet": "erkek",
+    "hava": [
+      "soguk",
+      "serin",
+      "ilik",
+      "sicak"
+    ],
+    "amac": [
+      "resmi"
+    ],
+    "stiller": [
+      "elegant"
+    ],
+    "resmiyet": 5,
+    "svg_yedek": "kumas",
+    "ozellikler": {
+      "sicaklik_cezasi": {
+        "esik": 28,
+        "derece_basina": 4,
+        "tavan": 32
+      }
+    },
+    "kesim": "Kemer köprüsüz bel, düz ön, dış dikişte saten şerit",
+    "recete_temeli": 20,
+    "yalitim": 2,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0186",
+    "model": "Çift dizli iş pantolonu",
+    "tur": "pantolon",
+    "kategori": "alt",
+    "cinsiyet": "erkek",
+    "hava": [
+      "soguk",
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "streetwear",
+      "vintage"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "kalin",
+    "ozellikler": {},
+    "kesim": "Diz takviyesi, alet cebi ve geniş düz paça",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2,
+    "recete_temeli": 102
+  },
+  {
+    "model_id": "M-0187",
+    "model": "Yazlık takım pantolonu",
+    "tur": "pantolon",
+    "kategori": "alt",
+    "cinsiyet": "erkek",
+    "hava": [
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "smart_casual",
+      "elegant"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "kumas",
+    "ozellikler": {},
+    "kesim": "Tek pile, yan ayar tokası, hafif daralan ütülü paça",
+    "yalitim": 3,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 56
+  },
+  {
+    "model_id": "M-0188",
+    "model": "Kargo şort",
+    "tur": "sort",
+    "kategori": "alt",
+    "cinsiyet": "erkek",
+    "hava": [
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "streetwear",
+      "vintage"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "sort",
+    "ozellikler": {},
+    "kesim": "Diz hizası, iki hacimli yan cep, düz kemer",
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 105
+  },
+  {
+    "model_id": "M-0189",
+    "model": "Kordonlu tatil şortu",
+    "tur": "sort",
+    "kategori": "alt",
+    "cinsiyet": "erkek",
+    "hava": [
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "minimalist",
+      "old_money"
+    ],
+    "resmiyet": 1,
+    "svg_yedek": "sort",
+    "ozellikler": {},
+    "kesim": "Yuvarlak yan yırtmaç, esnek bel ve kısa paça",
+    "recete_temeli": 23,
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0190",
+    "model": "Kalın eşofman altı",
+    "tur": "pantolon",
+    "kategori": "alt",
+    "cinsiyet": "erkek",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "streetwear",
+      "minimalist"
+    ],
+    "resmiyet": 1,
+    "svg_yedek": "jogger",
+    "ozellikler": {},
+    "kesim": "Geniş ribana bel, dikişli ön hat ve fermuarlı paça",
+    "yalitim": 4,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 104
+  },
+  {
+    "model_id": "M-0137",
+    "model": "Asimetrik omuzlu triko",
+    "tur": "tisort",
+    "kategori": "ust",
+    "cinsiyet": "kadin",
+    "hava": [
+      "soguk",
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "elegant",
+      "minimalist"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "uzunkol",
+    "ozellikler": {},
+    "kesim": "Çapraz katlanan omuz, uzun dar kol ve kalça üstü bitiş",
+    "yalitim": 2,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 96
+  },
+  {
+    "model_id": "M-0139",
+    "model": "Kısa yarım fermuarlı triko",
+    "tur": "kazak",
+    "kategori": "ust",
+    "cinsiyet": "kadin",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "old_money",
+      "streetwear"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "kazak",
+    "ozellikler": {},
+    "kesim": "Geniş denizci yakası, geniş kol, belde kısa ribana",
+    "yalitim": 4,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 50
+  },
+  {
+    "model_id": "M-0142",
+    "model": "Kontrast biyeli triko polo",
+    "tur": "polo",
+    "kategori": "ust",
+    "cinsiyet": "kadin",
+    "hava": [
+      "ilik",
+      "sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "old_money",
+      "smart_casual"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "tisort",
+    "ozellikler": {},
+    "kesim": "Dar uzun pat, dirsek boyu kol, yuvarlak etek",
+    "yalitim": 2,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 83
+  },
+  {
+    "model_id": "M-0143",
+    "model": "Büzgülü kapüşonlu üst",
+    "tur": "sweatshirt",
+    "kategori": "ust",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "streetwear",
+      "minimalist"
+    ],
+    "resmiyet": 1,
+    "svg_yedek": "hoodie",
+    "ozellikler": {},
+    "kesim": "Düşük omuz, kısa gövde, ayarlı yan kordonlar",
+    "recete_temeli": 12,
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0172",
+    "model": "Uzun kollu ragbi polo",
+    "tur": "polo",
+    "kategori": "ust",
+    "cinsiyet": "erkek",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "vintage",
+      "streetwear"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "tisort",
+    "ozellikler": {},
+    "kesim": "Sert kontrast yaka, yatay paneller ve geniş düz gövde",
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 52
+  },
+  {
+    "model_id": "M-0173",
+    "model": "Düz uzun boğazlı triko",
+    "tur": "kazak",
+    "kategori": "ust",
+    "cinsiyet": "erkek",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "elegant",
+      "minimalist"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "balikci",
+    "ozellikler": {},
+    "kesim": "Tam katlanan yaka, düz yan hat ve reglan kol",
+    "recete_temeli": 11,
+    "yalitim": 4,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0174",
+    "model": "V yaka kriket süveteri",
+    "tur": "kazak",
+    "kategori": "ust",
+    "cinsiyet": "erkek",
+    "hava": [
+      "soguk",
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "old_money",
+      "vintage"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "kazak",
+    "ozellikler": {},
+    "kesim": "Derin V yaka, kolsuz, kenarlarda çift çizgili ribana",
+    "yalitim": 3,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 86
+  },
+  {
+    "model_id": "M-0176",
+    "model": "Kanguru cepli yarım fermuarlı üst",
+    "tur": "sweatshirt",
+    "kategori": "ust",
+    "cinsiyet": "erkek",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "streetwear",
+      "minimalist"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "kazak",
+    "ozellikler": {},
+    "kesim": "Dik yaka, geniş ön cep, esnek yan paneller",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 84
+  },
+  {
+    "model_id": "M-0181",
+    "model": "Bisiklet yaka kış trikosu",
+    "tur": "kazak",
+    "kategori": "ust",
+    "cinsiyet": "erkek",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "old_money",
+      "minimalist"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "kazak",
+    "ozellikler": {},
+    "kesim": "Kalın balıkçı örgüsü, düz uzun gövde, omuzda düğme",
+    "yalitim": 4,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 87
+  },
+  {
+    "model_id": "M-0140",
+    "model": "Drapeli ipek gömlek",
+    "tur": "bluz",
+    "kategori": "ust",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak"
+    ],
+    "amac": [
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "elegant",
+      "vintage"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "bluz",
+    "ozellikler": {},
+    "kesim": "Yan dikişte toplanan anvelop ön ve dökümlü manşet",
+    "yalitim": 1,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 57
+  },
+  {
+    "model_id": "M-0141",
+    "model": "Kutu kalıp spor üst",
+    "tur": "tisort",
+    "kategori": "ust",
+    "cinsiyet": "kadin",
+    "hava": [
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "streetwear",
+      "vintage"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "tisort",
+    "ozellikler": {},
+    "kesim": "Geniş dirsek kol, yan şerit ve kısa düz gövde",
+    "recete_temeli": 14,
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0171",
+    "model": "Kesik yaka resmi gömlek",
+    "tur": "gomlek",
+    "kategori": "ust",
+    "cinsiyet": "erkek",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "elegant",
+      "old_money"
+    ],
+    "resmiyet": 5,
+    "svg_yedek": "gomlek",
+    "ozellikler": {
+      "sicaklik_cezasi": {
+        "esik": 30,
+        "derece_basina": 1.5,
+        "tavan": 12
+      }
+    },
+    "kesim": "Geniş açılı yaka, gizli pat ve çift manşet",
+    "recete_temeli": 15,
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0175",
+    "model": "Ağır gramajlı tişört",
+    "tur": "tisort",
+    "kategori": "ust",
+    "cinsiyet": "erkek",
+    "hava": [
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "minimalist",
+      "streetwear"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "tisort",
+    "ozellikler": {},
+    "kesim": "Düşük omuz, dirseğe yakın kol, kalın yaka ve geniş kısa kutu gövde",
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 53
+  },
+  {
+    "model_id": "M-0177",
+    "model": "Çift cepli western gömlek",
+    "tur": "gomlek",
+    "kategori": "ust",
+    "cinsiyet": "erkek",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "vintage",
+      "smart_casual"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "gomlek",
+    "ozellikler": {},
+    "kesim": "Sivri ön ve arka roba, çıtçıtlı manşetler",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 88
+  },
+  {
+    "model_id": "M-0178",
+    "model": "Açık örgülü yaz polosu",
+    "tur": "polo",
+    "kategori": "ust",
+    "cinsiyet": "erkek",
+    "hava": [
+      "ilik",
+      "sicak",
+      "cok_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "old_money",
+      "vintage"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "tisort",
+    "ozellikler": {},
+    "kesim": "Tam boy düğmeli ön, gevşek örgü, düz etek",
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 52
+  },
+  {
+    "model_id": "M-0179",
+    "model": "Resmi takım yeleği",
+    "tur": "yelek",
+    "kategori": "ust",
+    "cinsiyet": "erkek",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak"
+    ],
+    "amac": [
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "elegant",
+      "smart_casual"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "blazer",
+    "ozellikler": {},
+    "kesim": "Altı düğme, sivri ön uç, arka ayar bandı",
+    "yalitim": 2,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 93
+  },
+  {
+    "model_id": "M-0180",
+    "model": "Rahat yaz gömleği",
+    "tur": "gomlek",
+    "kategori": "ust",
+    "cinsiyet": "erkek",
+    "hava": [
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "minimalist",
+      "smart_casual"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "gomlek",
+    "ozellikler": {},
+    "kesim": "Hakim yaka, yarım pat ve uzun yan yırtmaç",
+    "yalitim": 1,
+    "nefes_alabilirlik": 5,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 60
+  },
+  {
+    "model_id": "M-0129",
+    "model": "Kısa bomber",
+    "tur": "ceket",
+    "kategori": "dis",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "streetwear",
+      "vintage"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "ruzgarlik",
+    "ozellikler": {},
+    "kesim": "Yuvarlak balon kol, derin manşet, üst bele oturan ribana",
+    "yalitim": 3,
+    "nefes_alabilirlik": 2,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 48
+  },
+  {
+    "model_id": "M-0131",
+    "model": "Kısaltılmış Harrington",
+    "tur": "ceket",
+    "kategori": "dis",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "smart_casual",
+      "vintage"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "ruzgarlik",
+    "ozellikler": {},
+    "kesim": "Reglan kol, arka roba pili, geniş lastikli etek",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 47
+  },
+  {
+    "model_id": "M-0132",
+    "model": "Uzun gömlek ceket",
+    "tur": "ceket",
+    "kategori": "dis",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "minimalist",
+      "streetwear"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "gomlek",
+    "ozellikler": {},
+    "kesim": "Düşük omuz, oval etek, çıkarılabilir bağ kuşak",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 62
+  },
+  {
+    "model_id": "M-0133",
+    "model": "Beli oturan süet ceket",
+    "tur": "ceket",
+    "kategori": "dis",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "vintage",
+      "old_money"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "deri",
+    "ozellikler": {},
+    "kesim": "Geniş sivri yaka, kapaklı cep ve kavisli yan paneller",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 49
+  },
+  {
+    "model_id": "M-0165",
+    "model": "Denizci kabanı",
+    "tur": "kaban",
+    "kategori": "dis",
+    "cinsiyet": "erkek",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "old_money",
+      "vintage"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "kaban",
+    "ozellikler": {
+      "sicaklik_cezasi": {
+        "esik": 10,
+        "derece_basina": 4,
+        "tavan": 25
+      }
+    },
+    "kesim": "Kalça boyu, geniş kruvaze ön, dik el cepleri",
+    "yalitim": 4,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 2,
+    "recete_temeli": 65
+  },
+  {
+    "model_id": "M-0166",
+    "model": "Düz kesim kış parkası",
+    "tur": "mont",
+    "kategori": "dis",
+    "cinsiyet": "erkek",
+    "hava": [
+      "cok_soguk",
+      "soguk"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "minimalist",
+      "streetwear"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "uzun",
+    "ozellikler": {
+      "sicaklik_cezasi": {
+        "esik": 10,
+        "derece_basina": 4,
+        "tavan": 25
+      }
+    },
+    "kesim": "Diz üstü düz gövde, körüklü cepler ve yüksek çene koruması",
+    "recete_temeli": 4,
+    "yalitim": 4,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0167",
+    "model": "Aviator ceket",
+    "tur": "ceket",
+    "kategori": "dis",
+    "cinsiyet": "erkek",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "vintage",
+      "streetwear"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "deri",
+    "ozellikler": {
+      "sicaklik_cezasi": {
+        "esik": 10,
+        "derece_basina": 4,
+        "tavan": 25
+      }
+    },
+    "kesim": "Geniş kürklü yaka, belde ayar tokaları ve kalın manşet",
+    "recete_temeli": 6,
+    "yalitim": 5,
+    "su_dayanikliligi": 1,
+    "nefes_alabilirlik": 3
+  },
+  {
+    "model_id": "M-0168",
+    "model": "Teknik kabuk mont",
+    "tur": "mont",
+    "kategori": "dis",
+    "cinsiyet": "erkek",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "streetwear",
+      "minimalist"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "ruzgarlik",
+    "ozellikler": {},
+    "kesim": "Bantlı dikiş, su itici fermuar, dirsek pensleri ve siperli kapüşon",
+    "yalitim": 2,
+    "nefes_alabilirlik": 2,
+    "su_dayanikliligi": 5,
+    "recete_temeli": 75
+  },
+  {
+    "model_id": "M-0134",
+    "model": "Peplum blazer",
+    "tur": "ceket",
+    "kategori": "dis",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "elegant",
+      "smart_casual"
+    ],
+    "resmiyet": 5,
+    "svg_yedek": "blazer",
+    "ozellikler": {},
+    "kesim": "Bel dikişinden açılan kısa etek, kapalı pat ve dar kol",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 74
+  },
+  {
+    "model_id": "M-0135",
+    "model": "A kesim yağmurluk",
+    "tur": "mont",
+    "kategori": "dis",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "minimalist",
+      "smart_casual"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "ruzgarlik",
+    "ozellikler": {},
+    "kesim": "Sırtta körük, diz boyu genişleyen gövde, gizli kapüşon",
+    "yalitim": 2,
+    "nefes_alabilirlik": 2,
+    "su_dayanikliligi": 5,
+    "recete_temeli": 75
+  },
+  {
+    "model_id": "M-0136",
+    "model": "Kolsuz uzun yelek",
+    "tur": "yelek",
+    "kategori": "dis",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "minimalist",
+      "elegant"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "ince_sisme",
+    "ozellikler": {},
+    "kesim": "Kalça altı, yandan yırtmaçlı, tek gizli kopça",
+    "recete_temeli": 73,
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0163",
+    "model": "Uzun şehir trençkotu",
+    "tur": "trenc",
+    "kategori": "dis",
+    "cinsiyet": "erkek",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "resmi",
+      "date"
+    ],
+    "stiller": [
+      "old_money",
+      "smart_casual"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "trenc",
+    "ozellikler": {},
+    "kesim": "Düz omuz, fırtına robası, arka yırtmaç ve tam boy",
+    "recete_temeli": 5,
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0169",
+    "model": "Safari ceket",
+    "tur": "ceket",
+    "kategori": "dis",
+    "cinsiyet": "erkek",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "date"
+    ],
+    "stiller": [
+      "vintage",
+      "smart_casual"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "uzun",
+    "ozellikler": {},
+    "kesim": "Dört körüklü cep, arka hareket pili ve düz etek",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 79
+  },
+  {
+    "model_id": "M-0170",
+    "model": "Şal yakalı smokin ceketi",
+    "tur": "ceket",
+    "kategori": "dis",
+    "cinsiyet": "erkek",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "resmi"
+    ],
+    "stiller": [
+      "elegant",
+      "old_money"
+    ],
+    "resmiyet": 5,
+    "svg_yedek": "blazer",
+    "ozellikler": {},
+    "kesim": "Tek kapama, parlak kesintisiz yaka ve biyeli cep",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 74
+  },
+  {
+    "model_id": "M-0156",
+    "model": "Dar ipek fular",
+    "tur": "atki",
+    "kategori": "aksesuar",
+    "cinsiyet": "kadin",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "old_money",
+      "elegant",
+      "vintage"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "atki",
+    "ozellikler": {
+      "aksesuar_rolu": "boyun"
+    },
+    "kesim": "Sivri uçlu çift kat şerit, düğümlü görünüm",
+    "recete_temeli": 33,
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0157",
+    "model": "Bağlamalı örgü başlık",
+    "tur": "bere",
+    "kategori": "aksesuar",
+    "cinsiyet": "kadin",
+    "hava": [
+      "soguk",
+      "cok_soguk"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "streetwear",
+      "vintage"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "bere",
+    "ozellikler": {
+      "aksesuar_rolu": "bas"
+    },
+    "kesim": "Kulak kapaklı, çene altı bağcıklı kısa örgü",
+    "recete_temeli": 34,
+    "yalitim": 4,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0158",
+    "model": "Dirsek boyu eldiven",
+    "tur": "eldiven",
+    "kategori": "aksesuar",
+    "cinsiyet": "kadin",
+    "hava": [
+      "soguk",
+      "serin"
+    ],
+    "amac": [
+      "gunluk",
+      "is"
+    ],
+    "stiller": [
+      "elegant",
+      "minimalist"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "eldiven",
+    "ozellikler": {
+      "aksesuar_rolu": "el"
+    },
+    "kesim": "Uzun düz konç, bilekte yumuşak büzgü",
+    "recete_temeli": 35,
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0162",
+    "model": "Geçmeli örgü atkı",
+    "tur": "atki",
+    "kategori": "aksesuar",
+    "cinsiyet": "kadin",
+    "hava": [
+      "soguk",
+      "serin",
+      "cok_soguk"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "smart_casual",
+      "old_money"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "atki",
+    "ozellikler": {
+      "aksesuar_rolu": "boyun"
+    },
+    "kesim": "Kısa geniş gövde, uçta örgü halka",
+    "recete_temeli": 33,
+    "yalitim": 4,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0195",
+    "model": "Kısa liman beresi",
+    "tur": "bere",
+    "kategori": "aksesuar",
+    "cinsiyet": "erkek",
+    "hava": [
+      "soguk",
+      "cok_soguk"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "streetwear",
+      "vintage"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "bere",
+    "ozellikler": {
+      "aksesuar_rolu": "bas"
+    },
+    "kesim": "Çift kat yüksek kıvrım ve sığ tepe",
+    "recete_temeli": 34,
+    "yalitim": 4,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0196",
+    "model": "Düz kış atkısı",
+    "tur": "atki",
+    "kategori": "aksesuar",
+    "cinsiyet": "erkek",
+    "hava": [
+      "soguk",
+      "serin",
+      "cok_soguk"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "elegant",
+      "old_money"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "atki",
+    "ozellikler": {
+      "aksesuar_rolu": "boyun"
+    },
+    "kesim": "Dar çift yüz, kısa saçak ve dokuma kenar",
+    "recete_temeli": 33,
+    "yalitim": 4,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0197",
+    "model": "Sürüş eldiveni",
+    "tur": "eldiven",
+    "kategori": "aksesuar",
+    "cinsiyet": "erkek",
+    "hava": [
+      "soguk",
+      "serin"
+    ],
+    "amac": [
+      "gunluk",
+      "is"
+    ],
+    "stiller": [
+      "vintage",
+      "smart_casual"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "eldiven",
+    "ozellikler": {
+      "aksesuar_rolu": "el"
+    },
+    "kesim": "Boğum perforasyonu, açık bilek ve çıtçıt",
+    "recete_temeli": 35,
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0198",
+    "model": "Kışlık deri eldiven",
+    "tur": "eldiven",
+    "kategori": "aksesuar",
+    "cinsiyet": "erkek",
+    "hava": [
+      "soguk",
+      "cok_soguk"
+    ],
+    "amac": [
+      "gunluk",
+      "is"
+    ],
+    "stiller": [
+      "elegant",
+      "smart_casual"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "eldiven",
+    "ozellikler": {
+      "aksesuar_rolu": "el"
+    },
+    "kesim": "Tam kapalı parmaklar, geniş ribana manşet ve astar",
+    "recete_temeli": 35,
+    "yalitim": 4,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0159",
+    "model": "Yarım ay çapraz çanta",
+    "tur": "canta",
+    "kategori": "aksesuar",
+    "cinsiyet": "kadin",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "streetwear",
+      "minimalist"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "canta",
+    "ozellikler": {
+      "aksesuar_rolu": "canta"
+    },
+    "kesim": "Kavisli fermuar, pileli taban ve ayarlı uzun askı",
+    "yalitim": 1,
+    "nefes_alabilirlik": 2,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 128
+  },
+  {
+    "model_id": "M-0160",
+    "model": "Sert gövdeli el çantası",
+    "tur": "canta",
+    "kategori": "aksesuar",
+    "cinsiyet": "kadin",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date",
+      "resmi"
+    ],
+    "stiller": [
+      "old_money",
+      "smart_casual"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "canta",
+    "ozellikler": {
+      "aksesuar_rolu": "canta"
+    },
+    "kesim": "Trapez yanlar, çift kısa sap ve döner kilit",
+    "yalitim": 1,
+    "nefes_alabilirlik": 2,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 128
+  },
+  {
+    "model_id": "M-0161",
+    "model": "Kedi gözü gözlük",
+    "tur": "gozluk",
+    "kategori": "aksesuar",
+    "cinsiyet": "kadin",
+    "hava": [
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "vintage",
+      "elegant"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "gozluk",
+    "ozellikler": {
+      "aksesuar_rolu": "gunes_goz"
+    },
+    "kesim": "Kalkık köşeler ve dar oval cam",
+    "recete_temeli": 36,
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0199",
+    "model": "Postacı çantası",
+    "tur": "canta",
+    "kategori": "aksesuar",
+    "cinsiyet": "erkek",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "streetwear",
+      "vintage"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "canta",
+    "ozellikler": {
+      "aksesuar_rolu": "canta"
+    },
+    "kesim": "Geniş yatay kapak, iki toka ve uzun askı",
+    "yalitim": 1,
+    "nefes_alabilirlik": 2,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 127
+  },
+  {
+    "model_id": "M-0200",
+    "model": "İnce evrak çantası",
+    "tur": "canta",
+    "kategori": "aksesuar",
+    "cinsiyet": "erkek",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date",
+      "resmi"
+    ],
+    "stiller": [
+      "elegant",
+      "old_money"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "canta",
+    "ozellikler": {
+      "aksesuar_rolu": "canta"
+    },
+    "kesim": "Köşeli gövde, kısa çift sap ve dar körük",
+    "yalitim": 1,
+    "nefes_alabilirlik": 2,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 128
+  },
+  {
+    "model_id": "M-0201",
+    "model": "Dikdörtgen gözlük",
+    "tur": "gozluk",
+    "kategori": "aksesuar",
+    "cinsiyet": "erkek",
+    "hava": [
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "minimalist",
+      "streetwear"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "gozluk",
+    "ozellikler": {
+      "aksesuar_rolu": "gunes_goz"
+    },
+    "kesim": "Kalın paralel sap ve alçak köprü",
+    "recete_temeli": 36,
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 2
+  },
+  {
+    "model_id": "M-0202",
+    "model": "Düz kasket",
+    "tur": "sapka",
+    "kategori": "aksesuar",
+    "cinsiyet": "erkek",
+    "hava": [
+      "soguk",
+      "serin"
+    ],
+    "amac": [
+      "gunluk"
+    ],
+    "stiller": [
+      "vintage",
+      "old_money"
+    ],
+    "resmiyet": 2,
+    "svg_yedek": "sapka",
+    "ozellikler": {
+      "aksesuar_rolu": "bas"
+    },
+    "kesim": "Panelli basık tepe ve kısa sabit siper",
+    "yalitim": 1,
+    "nefes_alabilirlik": 4,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 125
+  },
+  {
+    "model_id": "M-0203",
+    "model": "Tek askılı göğüs çantası",
+    "tur": "canta",
+    "kategori": "aksesuar",
+    "cinsiyet": "erkek",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "gunluk",
+      "is",
+      "date"
+    ],
+    "stiller": [
+      "minimalist",
+      "streetwear"
+    ],
+    "resmiyet": 3,
+    "svg_yedek": "canta",
+    "ozellikler": {
+      "aksesuar_rolu": "canta"
+    },
+    "kesim": "Çapraz fermuar, asimetrik gövde ve geniş kayış",
+    "yalitim": 1,
+    "nefes_alabilirlik": 2,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 127
+  },
+  {
+    "model_id": "M-0224",
+    "model": "Sade bağcıklı Derby",
+    "tur": "klasik",
+    "kategori": "ayakkabi",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "is",
+      "resmi"
+    ],
+    "stiller": [
+      "smart_casual",
+      "minimalist",
+      "elegant",
+      "old_money"
+    ],
+    "resmiyet": 5,
+    "svg_yedek": "klasik",
+    "ozellikler": {},
+    "kesim": "Dört delikli açık bağcık, yuvarlak burun ve alçak geniş topuk",
+    "yalitim": 2,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 3,
+    "recete_temeli": 45,
+    "amac_zorunlu": true
+  },
+  {
+    "model_id": "M-0225",
+    "model": "Düz bilek botu",
+    "tur": "bot",
+    "kategori": "ayakkabi",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin"
+    ],
+    "amac": [
+      "is",
+      "resmi"
+    ],
+    "stiller": [
+      "smart_casual",
+      "minimalist",
+      "elegant",
+      "old_money"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "bot",
+    "ozellikler": {
+      "soguk_ayakkabi": "genel"
+    },
+    "kesim": "Astarlı bilek, düz bağcık, yuvarlak burun ve dişli taban",
+    "yalitim": 5,
+    "nefes_alabilirlik": 2,
+    "su_dayanikliligi": 4,
+    "recete_temeli": 40,
+    "amac_zorunlu": true
+  },
+  {
+    "model_id": "M-0226",
+    "model": "Düz kesim kış pantolonu",
+    "tur": "pantolon",
+    "kategori": "alt",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "cok_soguk",
+      "soguk",
+      "serin"
+    ],
+    "amac": [
+      "is",
+      "resmi"
+    ],
+    "stiller": [
+      "smart_casual",
+      "minimalist",
+      "elegant",
+      "old_money"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "kumas",
+    "ozellikler": {},
+    "kesim": "Düz paça, tek pile, orta bel ve kemer köprüleri",
+    "yalitim": 4,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2,
+    "recete_temeli": 20,
+    "amac_zorunlu": true
+  },
+  {
+    "model_id": "M-0227",
+    "model": "Hafif terzi pantolonu",
+    "tur": "pantolon",
+    "kategori": "alt",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "is",
+      "resmi"
+    ],
+    "stiller": [
+      "smart_casual",
+      "minimalist",
+      "elegant",
+      "old_money"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "kumas",
+    "ozellikler": {},
+    "kesim": "Düz ön, yan ayar tokaları, ütü çizgisi ve rahat düz paça",
+    "yalitim": 1,
+    "nefes_alabilirlik": 5,
+    "su_dayanikliligi": 2,
+    "recete_temeli": 20,
+    "amac_zorunlu": true
+  },
+  {
+    "model_id": "M-0228",
+    "model": "Düz kesim blazer",
+    "tur": "ceket",
+    "kategori": "dis",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "serin",
+      "ilik"
+    ],
+    "amac": [
+      "is",
+      "resmi"
+    ],
+    "stiller": [
+      "smart_casual",
+      "minimalist",
+      "elegant",
+      "old_money"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "blazer",
+    "ozellikler": {},
+    "kesim": "Doğal omuz, iki düğmeli düz gövde ve kapaklı cepler",
+    "yalitim": 3,
+    "nefes_alabilirlik": 3,
+    "su_dayanikliligi": 2,
+    "recete_temeli": 7,
+    "amac_zorunlu": true
+  },
+  {
+    "model_id": "M-0229",
+    "model": "Gizli patlı poplin gömlek",
+    "tur": "gomlek",
+    "kategori": "ust",
+    "cinsiyet": "hepsi",
+    "hava": [
+      "serin",
+      "ilik",
+      "sicak",
+      "cok_sicak",
+      "asiri_sicak"
+    ],
+    "amac": [
+      "is",
+      "resmi"
+    ],
+    "stiller": [
+      "smart_casual",
+      "minimalist",
+      "elegant",
+      "old_money"
+    ],
+    "resmiyet": 4,
+    "svg_yedek": "gomlek",
+    "ozellikler": {},
+    "kesim": "Gizli pat, düz yan dikiş, dar sivri yaka ve düz etek",
+    "yalitim": 1,
+    "nefes_alabilirlik": 5,
+    "su_dayanikliligi": 1,
+    "recete_temeli": 15,
+    "amac_zorunlu": true
   }
 ]

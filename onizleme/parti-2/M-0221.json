@@ -1,0 +1,40 @@
+{
+  "model_id": "M-0221",
+  "model": "Minimal deri sneaker",
+  "koleksiyon": "Unisex",
+  "kategori": "Ayakkabı",
+  "kalip": "Dikişsiz yan panel, yalın burun ve ince taban",
+  "malzeme": "Düz deri",
+  "stiller": [
+    "MI",
+    "SC"
+  ],
+  "renkler": [
+    "Beyaz",
+    "Krem"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Beyaz",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-cd3d95b0-a6a8-4ac4-8f86-ea883fafd248.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1631,
+      "model_id": "M-0221",
+      "renk": "Beyaz",
+      "gorsel": "gorseller/1631.webp",
+      "sha256": "698c063dfb10460d44f432f7704b5c07db2fc5b1bdd950ca666ca2f0c8ab8a53",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1632,
+      "model_id": "M-0221",
+      "renk": "Krem",
+      "gorsel": "gorseller/1632.webp",
+      "sha256": "85c37cfcd100d61cca7d2c94b6283c876933fdb32d979729b3f5e57a6750f271",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    }
+  ]
+}

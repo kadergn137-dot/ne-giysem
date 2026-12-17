@@ -4,7 +4,9 @@
 import random
 import colorsys
 import moda
+import deneyim
 import recete
+import koleksiyon
 from bisect import bisect_right
 from itertools import combinations
 from statistics import mean, pstdev
@@ -485,7 +487,18 @@ _CIZICILER = {
 }
 MODELLER, URUNLER, KATALOG = katalog_yukle(RENK, BANTLAR, _CIZICILER)
 # Eski katalog görünümü. Motor ürün adına göre kural aramaz.
+for mid, model in MODELLER.items():
+    if "recete_temeli" in model and model["kategori"] == "ayakkabi":
+        moda.AYAKKABI[moda.no(mid)] = {p["renk"] for p in KATALOG if p["model_id"] == mid}
+recete.katalogla_bagla(MODELLER)
 RECETELER = recete.Motor(URUNLER)
+AILE_KOLEKSIYONU = {p["design_family"]: MODELLER[p["model_id"]]["cinsiyet"] for p in KATALOG}
+
+
+def koleksiyona_uygun(p, tercih):
+    sahip = AILE_KOLEKSIYONU.get(p["design_family"])
+    return sahip == p["cinsiyet"] and sahip in ("hepsi", tercih)
+
 MODEL_PALETLERI = {mid: tuple(r for r in RENK if r in moda.palet(mid)) for mid in MODELLER}
 STIL_RESMIYET = {m["model"]: (tuple(m["stiller"]), m["resmiyet"]) for m in MODELLER.values()}
 
@@ -734,7 +747,7 @@ def ana_kimlik(kombin):
     return tuple(p["id"] for p in kombin if p["kategori"] != "aksesuar")
 
 
-def _cesitli_sec(adaylar, rng, gecmis=(), genislet=False):
+def _cesitli_sec(adaylar, rng, gecmis=(), genislet=False, tercih=None, profil=None, sinyal=None, katman=None):
     """Kalite filtresinden sonra yeni kombinleri, gerekirse en eskiyi seç."""
     en_iyi = max(adaylar, key=lambda aday: aday[0])
     if en_iyi[0] < 50:
@@ -758,7 +771,21 @@ def _cesitli_sec(adaylar, rng, gecmis=(), genislet=False):
         # Nadir bir türün düşük stil veya resmiyet uyumunu gölgelemesini sınırla.
         kalite = (stil + resmiyet) / 200
         agirlik = (1 + (puan - alt_sinir) / 5) * kalite ** 4
+        if tercih:
+            agirlik *= koleksiyon.agirlik(ana, tercih)
         uygun.append((secim, tur, renk, agirlik))
+
+    if tercih:
+        # Elbise iki ayrı parçanın yerini tuttuğu için kapsama oranını kullan.
+        def oran(aday):
+            return sum(p.get("cinsiyet", "hepsi") != "hepsi" for p in aday[0]
+                       if p["kategori"] != "aksesuar") / len(aday[1])
+
+        esik = min(.75 if profil == 'streetwear' else .5, max(map(oran, uygun)))
+        belirgin = [aday for aday in uygun if oran(aday) >= esik]
+        if belirgin and any(ana_kimlik(aday[0]) not in gecmis for aday in belirgin):
+            uygun = belirgin
+
 
     if gecmis:
         sira = {tuple(ids): i for i, ids in enumerate(gecmis)}
@@ -772,6 +799,23 @@ def _cesitli_sec(adaylar, rng, gecmis=(), genislet=False):
     # Sıklığın etkisini yumuşat, yaygın seçenekler de seçilebilir kalsın.
     agirliklar = [agirlik / (tur_sayisi[tur] * renk_sayisi[renk]) ** .8
                   for _, tur, renk, agirlik in uygun]
+    if sinyal or katman:
+        # Bir grubun toplam olasılığını değiştirmeden, yalnızca eşdeğer
+        # hava ve resmiyet düzeyindeki geçerli adaylar arasında dağıt.
+        siniflar = {}
+        degerler = {id(c): (hava, resmiyet) for _, c, hava, _, resmiyet in yakin}
+        for i, (c, *_) in enumerate(uygun):
+            siniflar.setdefault(degerler[id(c)], []).append(i)
+        for grup in siniflar.values():
+            if len(grup) < 2:
+                continue
+            eski = sum(agirliklar[i] for i in grup)
+            for i in grup:
+                ana = [p for p in uygun[i][0] if p["kategori"] != "aksesuar"]
+                agirliklar[i] *= deneyim.carpan(ana, sinyal, katman)
+            oran = eski / sum(agirliklar[i] for i in grup)
+            for i in grup:
+                agirliklar[i] *= oran
     return rng.choices(uygun, weights=agirliklar, k=1)[0][0]
 
 
@@ -779,15 +823,33 @@ def kombin_sec(hissedilen, amac="gunluk", cinsiyet="notr", yagmur=0, rng=random)
     return gecmisle_sec(hissedilen, amac, cinsiyet, yagmur, (), rng)
 
 
-def gecmisle_sec(hissedilen, amac, cinsiyet, yagmur, gecmis, rng=random, *, profil=None, ruzgar=0, iz=None):
+def gecmisle_sec(hissedilen, amac, cinsiyet, yagmur, gecmis, rng=random, *, profil=None, ruzgar=0, iz=None, sinyal=None, katman=None):
     """Geçmiş istek sahibinden gelir; katalog herhangi bir kullanıcı durumu tutmaz."""
     bant = hava_bandi(hissedilen)
+    kategoriler = {kat: [] for kat in ("dis", "ust", "alt", "ayakkabi", "aksesuar")}
+    for p in KATALOG:
+        if (bant in p["hava"] and koleksiyona_uygun(p, cinsiyet) and moda.uygun(p)
+                and (not p.get("amac_zorunlu") or amac in p["amac"])
+                and p.get("aksesuar_rolu") != "yagis"
+                and (not p.get("yagis_ayakkabisi") or yagmur >= 50)):
+            kategoriler[p["kategori"]].append(p)
+
     def adaylar(kat, amac_sart=True):
-        return [k for k in KATALOG if k["kategori"] == kat and bant in k["hava"]
-                and k["cinsiyet"] in ("hepsi", cinsiyet) and (not amac_sart or amac in k["amac"])
-                and k.get("aksesuar_rolu") != "yagis" and moda.uygun(k)
-                and (not k.get("yagis_ayakkabisi") or yagmur >= 50)]
-    havuz = {kat: adaylar(kat) or adaylar(kat, False) for kat in ("dis", "ust", "alt", "ayakkabi")}
+        return [p for p in kategoriler[kat] if not amac_sart or amac in p["amac"]]
+
+    def amaca_yakin(kat):
+        uygun = adaylar(kat)
+        if uygun:
+            return uygun
+        # Dar koleksiyonda sadece hava ve koleksiyon filtresini geçmiş
+        # seçenekler arasında amacın resmiyet düzeyine en yakın olanı kullan.
+        yedek = adaylar(kat, False)
+        if not yedek or amac not in ("is", "resmi"):
+            return yedek
+        derece = max(p["resmiyet"] for p in yedek)
+        return [p for p in yedek if p["resmiyet"] == derece]
+
+    havuz = {kat: amaca_yakin(kat) for kat in ("dis", "ust", "alt", "ayakkabi")}
     if yagmur >= 50:
         # Süet gibi düşük su dayanımlı yeni dış katmanları yağmurda geri çek.
         kuru = [p for p in havuz["dis"] if p.get("su_dayanikliligi", 3) >= 2]
@@ -797,16 +859,20 @@ def gecmisle_sec(hissedilen, amac, cinsiyet, yagmur, gecmis, rng=random, *, prof
         botlar = [p for p in adaylar("ayakkabi", False)
                   if p.get("soguk_ayakkabi") and (amac == "gunluk" or p["soguk_ayakkabi"] == "genel")]
         if hissedilen <= 2:
-            havuz["ayakkabi"] = botlar
+            havuz["ayakkabi"] = [p for p in botlar if amac in p["amac"]] or botlar
         elif amac in ("is", "resmi"):
-            havuz["ayakkabi"].extend(p for p in botlar if p not in havuz["ayakkabi"])
+            koruyucu = [p for p in botlar if amac in p["amac"]] or botlar
+            havuz["ayakkabi"].extend(p for p in koruyucu if p not in havuz["ayakkabi"])
     elif yagmur >= 50:
         kapali = [p for p in havuz["ayakkabi"] if not p.get("yagmur_riski")]
+        if not kapali:
+            kapali = [p for p in adaylar("ayakkabi", False) if not p.get("yagmur_riski")]
         bot = [p for p in kapali if p.get("yagis_ayakkabisi")]
         havuz["ayakkabi"] = bot or kapali or havuz["ayakkabi"]
 
     # Kişisel tercih, hava ve amaç filtrelerini geçen havuza uygulanır.
-    planlar = list(RECETELER.havuz(havuz, profil, amac, hissedilen))
+    planlar = list(RECETELER.havuz(havuz, profil, amac, hissedilen, cinsiyet))
+    tercih = koleksiyon.odak(profil, cinsiyet)
     if not planlar and profil in moda.IMZA:
         for kat, parcalar in havuz.items():
             eslesen = [p for p in parcalar if moda.tercih(p, profil)]
@@ -819,11 +885,14 @@ def gecmisle_sec(hissedilen, amac, cinsiyet, yagmur, gecmis, rng=random, *, prof
     aksesuarlar = {}
     for p in adaylar("aksesuar", False):
         rol = p["aksesuar_rolu"]
+        # İnce eldiven ve kasket donma noktasında kışlık koruma yerine geçmez.
+        if hissedilen <= 2 and rol in KIS_ROLLERI and p.get("yalitim", 4) < 3:
+            continue
         if rol == "gunes_bas" and profil in ("elegant", "old_money", "smart_casual", "minimalist") and moda.model(p) != 37:
             continue
         if amac in p["amac"] or (rol in KIS_ROLLERI and hissedilen < 10):
             aksesuarlar.setdefault(rol, []).append(p)
-    semsiyeler = [p for p in KATALOG if p.get("aksesuar_rolu") == "yagis"]
+    semsiyeler = [p for p in KATALOG if p.get("aksesuar_rolu") == "yagis" and koleksiyona_uygun(p, cinsiyet)]
     # Tercih oranları güneş veya bulutluluk tahmini değildir.
     olasilik = {
         "bas": min(1, max(0, (8 - hissedilen + min(2, ruzgar / 20)) / 6)),
@@ -843,7 +912,13 @@ def gecmisle_sec(hissedilen, amac, cinsiyet, yagmur, gecmis, rng=random, *, prof
             if not sira:
                 rng.shuffle(planlar)
             tarif, katlar = planlar[sira]
-            secim = [rng.choice(kat) for kat in katlar]
+            # Hava, amaç ve reçeteden sonra aynı yuvadaki koleksiyon kalıbını dene.
+            secim = []
+            for kat in katlar:
+                ozel = ()
+                if profil and cinsiyet in ("kadin", "erkek") and deneme % 3 != 2:
+                    ozel = tuple(p for p in kat if p["cinsiyet"] == cinsiyet)
+                secim.append(rng.choice(ozel or kat))
         else:
             secim = []
             for kat in havuz:
@@ -870,7 +945,12 @@ def gecmisle_sec(hissedilen, amac, cinsiyet, yagmur, gecmis, rng=random, *, prof
             secim.append(max(semsiyeler, key=uyum))
         for rol, secenekler in aksesuarlar.items():
             if rng.random() < olasilik[rol]:
-                parca = max(secenekler, key=uyum)
+                # Eşit renk ve stil uyumunda JSON sırası eski ürünleri kayırmasın.
+                puanlar = {}
+                for aday in secenekler:
+                    puanlar.setdefault(uyum(aday), []).append(aday)
+                denk = puanlar[max(puanlar)]
+                parca = denk[0] if len(denk) == 1 else rng.choice(denk)
                 if rol == "canta" and (parca["renk"] not in renkler or
                                        (profil == "elegant" and moda.model(parca) == 127)):
                     continue
@@ -880,11 +960,11 @@ def gecmisle_sec(hissedilen, amac, cinsiyet, yagmur, gecmis, rng=random, *, prof
         if len(adaylar_puanli) in (20, 30, 40):
             if len(adaylar_puanli) < 40 and sum(aday[0] >= 50 for aday in adaylar_puanli) < 5:
                 continue
-            sonuc = _cesitli_sec(adaylar_puanli, rng, gecmis, genislet=len(adaylar_puanli) < 40)
+            sonuc = _cesitli_sec(adaylar_puanli, rng, gecmis, tercih=tercih, profil=profil, sinyal=sinyal, katman=katman, genislet=len(adaylar_puanli) < 40)
             if sonuc is not None:
                 break
     else:
-        sonuc = _cesitli_sec(adaylar_puanli, rng, gecmis)
+        sonuc = _cesitli_sec(adaylar_puanli, rng, gecmis, tercih=tercih, profil=profil, sinyal=sinyal, katman=katman)
     if iz is not None:
         iz.update(recete=kaynak[ana_kimlik(sonuc)], secenek=len(planlar))
     return [_model_sec(kayit, cinsiyet) for kayit in sonuc]

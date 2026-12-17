@@ -1,0 +1,67 @@
+{
+  "model_id": "M-0190",
+  "model": "Kalın eşofman altı",
+  "koleksiyon": "Erkek",
+  "kategori": "Alt giyim",
+  "kalip": "Geniş ribana bel, dikişli ön hat ve fermuarlı paça",
+  "malzeme": "üç iplik",
+  "stiller": [
+    "ST",
+    "MI"
+  ],
+  "renkler": [
+    "Siyah",
+    "Lacivert",
+    "Gri",
+    "Bordo",
+    "Haki"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Gri",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-bf4cb534-401a-4c1b-a38a-be645d4e8148.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1706,
+      "model_id": "M-0190",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1706.webp",
+      "sha256": "594deffe60506a163ba26176a2ee72f05421bb25de89d9377c85aaff18fd8a1b",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1707,
+      "model_id": "M-0190",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1707.webp",
+      "sha256": "d4209bcd15bbdb57aff3060640492556e457f26ec6b5e776ee032e34ff179205",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1708,
+      "model_id": "M-0190",
+      "renk": "Gri",
+      "gorsel": "gorseller/1708.webp",
+      "sha256": "0f3cc6b9e4788e5a4c15f33938dc62e2632ecdcbe63a2aa95182bfacbe1b8c75",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1709,
+      "model_id": "M-0190",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1709.webp",
+      "sha256": "01d4838295baeb72060105b2b60d8ad41b585dfac235c4f7aa83047e1d8c41e2",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1710,
+      "model_id": "M-0190",
+      "renk": "Haki",
+      "gorsel": "gorseller/1710.webp",
+      "sha256": "7a7032cb9b7c0ea30ef3a471be31548aad2fd19172e956b70a6e841053ddc1ff",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    }
+  ]
+}

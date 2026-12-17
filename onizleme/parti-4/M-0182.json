@@ -1,0 +1,68 @@
+{
+  "model_id": "M-0182",
+  "model": "Düz paça iş jean'i",
+  "koleksiyon": "Erkek",
+  "kategori": "Alt giyim",
+  "kalip": "Orta bel, rahat üst bacak, geniş düz paça, yan alet cebi ve çekiç halkası",
+  "malzeme": "sert denim",
+  "stiller": [
+    "VI",
+    "ST"
+  ],
+  "renkler": [
+    "Mavi",
+    "Lacivert",
+    "Siyah",
+    "Gri",
+    "Beyaz"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Mavi",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-16f4ec5a-5ed0-403d-a8d5-56d29ffd17f8.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1672,
+      "model_id": "M-0182",
+      "renk": "Mavi",
+      "gorsel": "gorseller/1672.webp",
+      "sha256": "71c1062b03c5f90b3883464375dee811dad33074fa943cba6dadabcf59645801",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1673,
+      "model_id": "M-0182",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1673.webp",
+      "sha256": "878512d3eee87121c4929793607f714515f21a6be6368c23a4fa79dc9be6b52b",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1674,
+      "model_id": "M-0182",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1674.webp",
+      "sha256": "b8f8fb1db72eeb9a3066da74381f655544db829c9b0789691dcad7dfa687d25a",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "id": 1675,
+      "model_id": "M-0182",
+      "renk": "Gri",
+      "gorsel": "gorseller/1675.webp",
+      "sha256": "c057333886ebf04de5eb8707c81aab2baee4197f0f7d3a43061b4c1efd893f34",
+      "islem": "Yerel doku ve gölge korumalı renk işlemi"
+    },
+    {
+      "kaynak_kimligi": "exec-1bcfa50e-539b-43da-889e-7edc3443ce30.png",
+      "id": 1676,
+      "model_id": "M-0182",
+      "renk": "Beyaz",
+      "gorsel": "gorseller/1676.webp",
+      "sha256": "8602558d8a100307e139cec9d3b9750390ecbf3a0fb8563163f56c46a691d881",
+      "islem": "OpenAI ImageGen ile referanstan bağımsız renk üretimi"
+    }
+  ]
+}

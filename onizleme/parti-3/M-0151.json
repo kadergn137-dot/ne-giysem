@@ -1,0 +1,40 @@
+{
+  "model_id": "M-0151",
+  "model": "Burun kapaklı Oxford",
+  "koleksiyon": "Kadın",
+  "kategori": "Ayakkabı",
+  "kalip": "Badem burun, kapalı bağcık, ince bilek oyuğu ve kısa blok topuk",
+  "malzeme": "deri",
+  "stiller": [
+    "EL",
+    "VI"
+  ],
+  "renkler": [
+    "Bordo",
+    "Siyah"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Bordo",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-be3bb7d6-96a7-45f9-81df-f9522eabdd65.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1637,
+      "model_id": "M-0151",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1637.webp",
+      "sha256": "85df4685a9f578213d6a26c463c86bd623e255766c960c8f59eaeec58c88718d",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1638,
+      "model_id": "M-0151",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1638.webp",
+      "sha256": "9e25b126b563f6b9712aa2df1e949903ed90c595a413bebc0fd7f776abd56e8f",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    }
+  ]
+}

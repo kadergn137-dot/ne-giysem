@@ -1,0 +1,62 @@
+{
+  "model_id": "M-0158",
+  "model": "Dirsek boyu eldiven",
+  "koleksiyon": "Kadın",
+  "kategori": "Aksesuar",
+  "kalip": "Uzun düz konç, bilekte yumuşak büzgü",
+  "malzeme": "napa deri",
+  "stiller": [
+    "EL",
+    "MI"
+  ],
+  "renkler": [
+    "Siyah",
+    "Kahverengi",
+    "Bordo",
+    "Camel"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Kahverengi",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-2c33dbf7-c8bc-464f-b878-2f828ba0eb31.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1877,
+      "model_id": "M-0158",
+      "renk": "Siyah",
+      "gorsel": "gorseller/1877.webp",
+      "sha256": "db71a72a269c056eb2466177fb41915720c05b0461c461291c63af79fa959ed8",
+      "islem": "OpenAI ImageGen ile ayrı stüdyo görseli",
+      "kaynak_kimligi": "exec-27c65a89-c275-446f-8e43-4a84d391fe69.png"
+    },
+    {
+      "id": 1878,
+      "model_id": "M-0158",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1878.webp",
+      "sha256": "7c2e493aa01e0ed264474a0315dbb96fb94b6c7774e7eb7348cf5ec4a8c16616",
+      "islem": "OpenAI ImageGen ile ayrı stüdyo görseli",
+      "kaynak_kimligi": "exec-8633b599-2b1f-4d46-8ec2-976a86f1bf02.png"
+    },
+    {
+      "id": 1879,
+      "model_id": "M-0158",
+      "renk": "Bordo",
+      "gorsel": "gorseller/1879.webp",
+      "sha256": "e17b273adc2351fd03f8220a742c4d99dedf74832734185cce410d480f775920",
+      "islem": "OpenAI ImageGen ile ayrı stüdyo görseli",
+      "kaynak_kimligi": "exec-68857b5d-7c98-4d28-8110-10bc38bda417.png"
+    },
+    {
+      "id": 1880,
+      "model_id": "M-0158",
+      "renk": "Camel",
+      "gorsel": "gorseller/1880.webp",
+      "sha256": "71596bdb7d2e2cc897ecf7dcc60bdba965ebaf62c8a4a54fca70010e2a5c8b71",
+      "islem": "OpenAI ImageGen ile ayrı stüdyo görseli",
+      "kaynak_kimligi": "exec-1e2649d2-7733-4787-99c3-f9af23e6f181.png"
+    }
+  ]
+}

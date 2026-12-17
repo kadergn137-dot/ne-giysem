@@ -11,6 +11,7 @@ from flask.sessions import SecureCookieSessionInterface
 import requests
 
 import katalog
+import deneyim
 
 
 class OturumArayuzu(SecureCookieSessionInterface):
@@ -140,11 +141,18 @@ def api_getir(adres, parametreler):
         cevap = requests.get(adres, params=parametreler, timeout=10)
         cevap.raise_for_status()
         return cevap.json()
-    except requests.exceptions.RequestException:
+    except (requests.exceptions.RequestException, ValueError):
         return None
 
 
 def hava_verisi_al(sehir):
+    try:
+        return _tahmin(sehir)
+    except (KeyError, IndexError, TypeError, ValueError, OverflowError):
+        return None, "Hava durumu verisi eksik. Lütfen tekrar dene."
+
+
+def _tahmin(sehir):
     """Şehir adından konum + hava durumu verisi döner.
     Dönüş: (veri_sozlugu, hata_mesaji). Hata varsa veri_sozlugu None olur."""
     konum_veri = api_getir(
@@ -153,7 +161,7 @@ def hava_verisi_al(sehir):
     )
     if konum_veri is None:
         return None, "Konum servisine ulaşılamadı. Lütfen biraz sonra tekrar dene."
-    if "results" not in konum_veri:
+    if not isinstance(konum_veri, dict) or not konum_veri.get("results"):
         return None, f"'{sehir}' adında bir şehir bulunamadı."
     ilk_sonuc = konum_veri["results"][0]
 
@@ -163,7 +171,7 @@ def hava_verisi_al(sehir):
             "latitude": ilk_sonuc["latitude"],
             "longitude": ilk_sonuc["longitude"],
             "current": "temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day",
-            "hourly": "temperature_2m",
+            "hourly": "temperature_2m,apparent_temperature,precipitation_probability",
             "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max",
             "timezone": "auto"
         }
@@ -172,6 +180,9 @@ def hava_verisi_al(sehir):
         return None, "Hava durumu servisine ulaşılamadı. Lütfen biraz sonra tekrar dene."
 
     simdi = veri["current"]
+    if not all(deneyim.sayi(simdi[k]) for k in ("temperature_2m", "apparent_temperature",
+                                                "wind_speed_10m", "weather_code")):
+        raise ValueError("anlık hava")
     gun = veri["daily"]
     durum, tema = durum_bul(simdi["weather_code"])
     if tema in ("yagmur", "kar"):
@@ -185,17 +196,10 @@ def hava_verisi_al(sehir):
     if simdi["is_day"] == 0:
         tema = "gece"
 
-    saatler = veri["hourly"]["time"]
-    sicakliklar = veri["hourly"]["temperature_2m"]
-    su_an = simdi["time"][:13]
-    baslangic = 0
-    for i, t in enumerate(saatler):
-        if t[:13] >= su_an:
-            baslangic = i
-            break
-    saatlik = []
-    for i in range(baslangic, baslangic + 6):
-        saatlik.append({"saat": saatler[i][11:16], "sicaklik": round(sicakliklar[i])})
+    saatlik, gun_ici, uyarilar, yon = deneyim.saatleri_oku(veri.get("hourly"), simdi)
+    yagmur = gun["precipitation_probability_max"][0]
+    if not deneyim.sayi(yagmur) or not 0 <= yagmur <= 100:
+        raise ValueError("yağış")
 
     return {
         "sehir": ilk_sonuc["name"],
@@ -208,7 +212,10 @@ def hava_verisi_al(sehir):
         "en_yuksek": round(gun["temperature_2m_max"][0]),
         "nem": simdi["relative_humidity_2m"],
         "ruzgar": simdi["wind_speed_10m"],
-        "yagmur": gun["precipitation_probability_max"][0] or 0,
+        "yagmur": yagmur,
+        "gun_ici": gun_ici,
+        "uyarilar": uyarilar,
+        "katman": yon,
         "saatlik": saatlik,
     }, None
 
@@ -268,6 +275,21 @@ def urun_gorseli(uid):
                                f"{uid}.webp", mimetype="image/webp", max_age=86400)
 
 
+app.jinja_env.globals["neden"] = deneyim.aciklama
+
+
+def _oylar():
+    # Tarayıcı verisine güvenme. Yalnızca geçerli katalog kimliklerini işle.
+    oylar = {}
+    for satir in request.cookies.get("ng_oy", "")[:1600].split(".")[:24]:
+        if not re.fullmatch(r"[pn][0-9]{1,5}(?:-[0-9]{1,5}){0,11}", satir):
+            continue
+        ids = tuple(sorted(set(map(int, satir[1:].split("-")))))
+        if all(i in katalog.URUNLER for i in ids):
+            oylar[ids] = 1 if satir[0] == "p" else -1
+    return deneyim.sinyaller(((oy, ids) for ids, oy in oylar.items()), katalog.URUNLER)
+
+
 def akis_uret(veri, amac, cinsiyet, stil, gecmis):
     """İkincil panoları aynı koşullarda üret. Oturum geçmişini değiştirme."""
     gorulen = dict.fromkeys(tuple(ids) for ids in gecmis)
@@ -277,7 +299,8 @@ def akis_uret(veri, amac, cinsiyet, stil, gecmis):
         profil = profiller[i % len(profiller)]
         parcalar = katalog.gecmisle_sec(
             veri["hissedilen"], amac, cinsiyet, veri["yagmur"], list(gorulen),
-            profil=profil, ruzgar=veri.get("ruzgar") or 0
+            profil=profil, ruzgar=veri.get("ruzgar") or 0,
+            sinyal=veri.get("sinyal"), katman=veri.get("katman")
         )
         kimlik = katalog.ana_kimlik(parcalar)
         if kimlik not in gorulen:
@@ -320,11 +343,12 @@ def kombin():
     if hata:
         return sayfa(veri, hata, sehir, cinsiyet, amac, stil)
 
+    veri = dict(veri, sinyal=_oylar())
     kapsam = _gecmis_anahtari(veri["hissedilen"], amac, cinsiyet, veri["yagmur"], stil)
     ad = "hazir_" + kapsam
     hazir_kombin = katalog.gecmisle_sec(
         veri["hissedilen"], amac, cinsiyet, veri["yagmur"], session.get(ad, []), profil=stil,
-        ruzgar=veri.get("ruzgar") or 0
+        ruzgar=veri.get("ruzgar") or 0, sinyal=veri["sinyal"], katman=veri.get("katman")
     )
     _hatirla(ad, katalog.ana_kimlik(hazir_kombin))
 

@@ -1,0 +1,68 @@
+{
+  "model_id": "M-0207",
+  "model": "İnce yazlık terzi pantolonu",
+  "koleksiyon": "Unisex",
+  "kategori": "Alt giyim",
+  "kalip": "Arka esnek bel, pilsiz ön ve düz ütü çizgisi",
+  "malzeme": "tropikal yün",
+  "stiller": [
+    "OM",
+    "SC",
+    "EL"
+  ],
+  "renkler": [
+    "Lacivert",
+    "Gri",
+    "Bej",
+    "Krem",
+    "Kahverengi"
+  ],
+  "pilot": null,
+  "durum": "incelemeye_hazir",
+  "ana_renk": "Bej",
+  "kaynak": "OpenAI ImageGen",
+  "kaynak_kimligi": "exec-46585ad8-9ac0-477e-92cf-44123241126b.png",
+  "kosullar": "https://openai.com/policies/terms-of-use/",
+  "urunler": [
+    {
+      "id": 1568,
+      "model_id": "M-0207",
+      "renk": "Lacivert",
+      "gorsel": "gorseller/1568.webp",
+      "sha256": "c66ac6bd8cfc69c70ba8350e744fc4b0993829aea680cd1c56cdbf430f8707f1",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1569,
+      "model_id": "M-0207",
+      "renk": "Gri",
+      "gorsel": "gorseller/1569.webp",
+      "sha256": "93583dbdd9f4262f4b58f3bebb10a3971db3404b2603ab76652c2b9111b87a77",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1570,
+      "model_id": "M-0207",
+      "renk": "Bej",
+      "gorsel": "gorseller/1570.webp",
+      "sha256": "e1dd7535ce211996bedf8dd8ed3dc13b9d0ae504176043ce42d89ebefe1a14c5",
+      "islem": "Ana görsel"
+    },
+    {
+      "id": 1571,
+      "model_id": "M-0207",
+      "renk": "Krem",
+      "gorsel": "gorseller/1571.webp",
+      "sha256": "41e58912cd50dd9ac36b484382646c5c7212e1f5c900d21745ac6967e2fa57a0",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    },
+    {
+      "id": 1572,
+      "model_id": "M-0207",
+      "renk": "Kahverengi",
+      "gorsel": "gorseller/1572.webp",
+      "sha256": "7182a251c44eebb9d32a59eb9abde30d9949f0db433fa998d15322e6ed81f19e",
+      "islem": "Yerel malzeme maskesi ve ton eğrisi"
+    }
+  ]
+}
