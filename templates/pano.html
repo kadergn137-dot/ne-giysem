@@ -16,7 +16,7 @@
 {% set katli=ana|selectattr('kategori','equalto','dis')|list %}
 <figure class="pano{{ ' ek' if sonra }}">
 <figcaption class="{{ 'bar' if ilk else 'caption' }}"><strong>{{ ad }}</strong>
-<span>{{ parcalar|length }} parça</span></figcaption>
+<span>{{ senaryo or (parcalar|length|string ~ " parça") }}</span></figcaption>
 <button type="button" class="bookmark" aria-label="Kaydet" aria-pressed="false">{{ ikon('save') }}</button>
 <div class="duzen n{{ ana|length }} {{ 'tek' if tek }}">
 <div class="flat {{ 'layers' if katli }} {{ 'dress' if tek }}">
@@ -24,12 +24,13 @@
 </div>
 {% if aksesuar %}<div class="aksesuarlar">{% for p in aksesuar %}{{ urun(p,not ilk) }}{% endfor %}</div>{% endif %}
 </div>
-<div class="bar dip"><div class="dots">
+<div class="bar dip"><div class="dots" role="img" aria-label="Renkler · {{ parcalar|map(attribute='renk')|unique|join(', ') }}">
 {% for renk in parcalar|map(attribute='renk')|unique %}<i title="{{ renk }}" style="background:{{ renkler[renk] }}"></i>{% endfor %}
 </div><button class="incele" aria-label="{{ ad }} kombinini incele" aria-haspopup="dialog">{{ ikon('expand') }}{% if ilk %} Ayrıntılar{% endif %}</button></div>
 <div class="karar">
 <details><summary>Neden bu kombin?</summary>
 <p>{{ neden(parcalar, hissedilen|default(none), yagmur|default(0), katman|default(none)) }}</p>
+<p class="renk-adlari">{{ parcalar|map(attribute='renk')|unique|join(' · ') }}</p>
 </details>
 <div class="oylar" role="group" aria-label="Kombini değerlendir">
 {% for kod,metin in [('p','Beğendim'),('n','Beğenmedim')] %}

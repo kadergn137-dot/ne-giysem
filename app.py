@@ -12,6 +12,7 @@ import requests
 
 import katalog
 import deneyim
+import dna
 
 
 class OturumArayuzu(SecureCookieSessionInterface):
@@ -100,7 +101,7 @@ def dolap_kombin():
 
 @app.after_request
 def guvenlik_basliklari(yanit):
-    if request.endpoint in ("kombin", "anasayfa", "dolap_kombin", "kayitlar"):
+    if request.endpoint in ("kombin", "anasayfa", "dolap_kombin", "kayitlar", "kesfet", "stil_dna"):
         yanit.cache_control.private = True
         yanit.cache_control.no_store = True
     yanit.headers["X-Content-Type-Options"] = "nosniff"
@@ -240,7 +241,8 @@ def sayfa(veri, hata, sehir, cinsiyet, amac, stil, kombin=None, kapsam=None, aki
         hazir.setdefault(parca["kategori"], {"ad": parca["ad"], "id": parca["id"]})
     return render_template(
         "stil.html", **(veri or {"sehir": sehir}), hata=hata, cinsiyet=cinsiyet,
-        amac=amac, stil=stil, profiller=PROFILLER, panolar=panolar, akis=akis,
+        amac=amac, stil=stil, profiller=PROFILLER, panolar=panolar,
+        sorular=[(s[0], [katalog.URUNLER[x[0]] for x in s[1:]]) for s in dna.SORULAR], akis=akis,
         kapsam=kapsam, hazir_kombin=kombin, hazir_kategori=hazir,
         cinsiyetler=CINSIYETLER, amaclar=AMACLAR, renkler=katalog.RENK,
     )
@@ -278,7 +280,7 @@ def urun_gorseli(uid):
 app.jinja_env.globals["neden"] = deneyim.aciklama
 
 
-def _oylar():
+def _oy_kayitlari():
     # Tarayıcı verisine güvenme. Yalnızca geçerli katalog kimliklerini işle.
     oylar = {}
     for satir in request.cookies.get("ng_oy", "")[:1600].split(".")[:24]:
@@ -287,7 +289,109 @@ def _oylar():
         ids = tuple(sorted(set(map(int, satir[1:].split("-")))))
         if all(i in katalog.URUNLER for i in ids):
             oylar[ids] = 1 if satir[0] == "p" else -1
-    return deneyim.sinyaller(((oy, ids) for ids, oy in oylar.items()), katalog.URUNLER)
+    return oylar
+
+
+def _oylar():
+    return _sinyal("")
+
+
+def _sinyal(stil):
+    if request.cookies.get("ng_kisisel") == "0":
+        return {}
+    oylar = _oy_kayitlari()
+    sinyal = deneyim.sinyaller(((oy, ids) for ids, oy in oylar.items()), katalog.URUNLER)
+    if not stil:
+        oran = _dna(request.cookies.get("ng_dna", ""), oylar)
+        if oran:
+            sinyal["dna"] = oran
+    return sinyal
+
+
+def _dna(cevap, oylar):
+    return dna.profil(cevap, ((oy, [katalog.URUNLER[i] for i in ids])
+                             for ids, oy in oylar.items()))
+
+
+@app.get("/stil-dna")
+def stil_dna():
+    oylar = {} if request.cookies.get("ng_kisisel") == "0" else _oy_kayitlari()
+    oran = _dna(request.cookies.get("ng_dna", ""), oylar)
+    return {"oran": oran, "yorum": dna.yorum(oran) if oran else ""}
+
+
+HAVALAR = {"soguk": (2, 10), "serin": (14, 15), "ilik": (20, 15),
+           "sicak": (30, 5), "yagmur": (16, 85)}
+
+
+@app.post("/kesfet")
+def kesfet():
+    """İlham senaryoları. Günün hava tahmini ve oturum geçmişi değişmez."""
+    request.max_content_length = 32768
+    veri = request.get_json(silent=True)
+    if not isinstance(veri, dict):
+        abort(400)
+    grup, amac, stil = tercihler()
+    hava = request.args.get("hava", "")
+    if hava and hava not in HAVALAR:
+        abort(400)
+    t, y = HAVALAR[hava or "ilik"]
+    gecmis = veri.get("gecmis", [])
+    liste = veri.get("liste")
+    def dogru(ids):
+        return (isinstance(ids, list) and 1 <= len(ids) <= 12
+                and all(type(i) is int and i in katalog.URUNLER for i in ids))
+    if not isinstance(gecmis, list) or len(gecmis) > 100 or not all(map(dogru, gecmis)):
+        abort(400)
+    gorulen = {tuple(sorted(ids)) for ids in gecmis}
+    kartlar = []
+    if liste is not None:
+        if not isinstance(liste, list) or len(liste) > 100:
+            abort(400)
+        for kayit in liste:
+            if not isinstance(kayit, dict) or not dogru(kayit.get("ids")):
+                continue
+            c = [katalog.URUNLER[i] for i in kayit["ids"]]
+            # Oy kayıtları kimlik sırasındadır. Panoda katman sırasını geri kur.
+            sira = {"dis": 0, "ust": 1, "alt": 2, "ayakkabi": 3, "aksesuar": 4}
+            c.sort(key=lambda p: sira.get(p["kategori"], 1))
+            ana = [p for p in c if p["kategori"] != "aksesuar"]
+            if not ana or tuple(sorted(katalog.ana_kimlik(c))) in gorulen:
+                continue
+            if not all(katalog.koleksiyona_uygun(p, grup) for p in c):
+                continue
+            if request.args.get("amac") and not all(amac in p["amac"] for p in ana):
+                continue
+            if hava and (not all(katalog.hava_bandi(t) in p["hava"] for p in c)
+                         or any(katalog._hava_degerlendir(c, t, y)[1:])):
+                continue
+            ad = kayit.get("ad")
+            if stil and ad != PROFILLER[stil] and not any(stil in p["stiller"] for p in ana):
+                continue
+            kartlar.append((ad if ad in PROFILLER.values() else "Kombin", c))
+            gorulen.add(tuple(sorted(katalog.ana_kimlik(c))))
+    else:
+        sinyal = _sinyal(stil)
+        stiller = [stil] if stil else list(PROFILLER)
+        for i in range(24):
+            s = stiller[(len(gecmis) + i) % len(stiller)]
+            c = katalog.gecmisle_sec(t, amac, grup, y, (), profil=s, sinyal=sinyal)
+            key = tuple(sorted(katalog.ana_kimlik(c)))
+            if key in gorulen:
+                continue
+            gorulen.add(key)
+            kartlar.append((PROFILLER[s], c))
+            if len(kartlar) == 8:
+                break
+    return render_template("kartlar.html", kartlar=kartlar[:8], kayit=True, cinsiyet=grup,
+                           renkler=katalog.RENK, hissedilen=t if liste is None else None,
+                           yagmur=y if liste is None else 0,
+                           senaryo=f"{t} °C · {dict(AMACLAR)[amac]}" if liste is None else "")
+
+
+@app.get("/sw.js")
+def worker():
+    return send_from_directory(app.static_folder, "sw.js", mimetype="text/javascript", max_age=0)
 
 
 def akis_uret(veri, amac, cinsiyet, stil, gecmis):
@@ -343,7 +447,7 @@ def kombin():
     if hata:
         return sayfa(veri, hata, sehir, cinsiyet, amac, stil)
 
-    veri = dict(veri, sinyal=_oylar())
+    veri = dict(veri, sinyal=_sinyal(stil))
     kapsam = _gecmis_anahtari(veri["hissedilen"], amac, cinsiyet, veri["yagmur"], stil)
     ad = "hazir_" + kapsam
     hazir_kombin = katalog.gecmisle_sec(

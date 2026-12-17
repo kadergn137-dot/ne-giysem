@@ -122,6 +122,12 @@ def carpan(ana, puan, yon):
         for p in ana:
             for alan, pay in (("design_family", .08), ("renk", .04), ("tur", .03)):
                 sonuc += pay * max(-3, min(3, puan.get((alan, p[alan]), 0))) / (3 * len(ana))
+        dna = puan.get("dna")
+        if dna:
+            # En yüksek stil yakınlığı dahi ağırlığı en fazla %10 değiştirir.
+            yakinlik = sum(max((dna.get(s, 0) for s in p["stiller"]), default=0)
+                           for p in ana) / len(ana)
+            sonuc += max(-.10, min(.10, (yakinlik - 100 / 6) / 200))
     if yon:
         for p in ana:
             if yon == "isinma" and p["kategori"] == "ust" and p.get("yalitim", 3) <= 2:

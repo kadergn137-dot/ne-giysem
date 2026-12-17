@@ -2,9 +2,14 @@
 <html lang="tr"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/static/app.webmanifest">
+<link rel="apple-touch-icon" href="/static/icon-180.png">
+<meta name="theme-color" content="#141518">
+<script defer src="/static/studio10.js"></script>
 <title>Ne Giysem? · Günün panosu</title>
 <script src="{{ url_for('static',filename='tema.js') }}"></script>
 <link rel="stylesheet" href="{{ url_for('static',filename='stil.css') }}">
+<link rel="stylesheet" href="/static/studio10.css">
 <script defer src="{{ url_for('static',filename='stil.js') }}"></script>
 </head><body class="studio">
 {% from 'pano.html' import ikon, urun, pano with context %}
@@ -43,7 +48,7 @@
 </section>
 <section id="akis">
 {% if uyarilar %}<p class="gun-notu">{{ uyarilar|join(' ') }}</p>{% endif %}
-<div class="bar intro"><h1>Günün panosu</h1>
+<div class="bar intro"><h1>Günün panosu</h1><button class="dna-open" data-dna>Style DNA</button>
 <a class="primary" href="{{ yenile }}" aria-label="Başka kombin öner" title="Başka kombin öner">{{ ikon('shuffle') }} Karıştır</a></div>
 <form action="/kombin" class="filters" id="tercihler">
 <input type="hidden" name="sehir" value="{{ sehir }}">
@@ -66,7 +71,20 @@
 {% if akis|length>6 %}<button class="load">{{ ikon('stack') }} Daha fazla göster</button>{% endif %}
 </section>
 <section id="kesfet" hidden>
-<div class="bar intro"><h1>Keşfet</h1><select id="stil-sec" aria-label="Stil rehberi">
+<div class="bar intro"><h1>Keşfet</h1><button class="primary" data-dna>Style DNA</button></div>
+<form id="kesfiltre">
+<select name="stil" aria-label="Keşfet stili"><option value="">Tüm stiller</option>
+{% for k,v in profiller.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+<select name="cinsiyet" aria-label="Koleksiyon">{% for k,v in cinsiyetler %}<option value="{{ k }}" {{ 'selected' if k==cinsiyet }}>{{ 'Nötr' if k=='notr' else v }}</option>{% endfor %}</select>
+<select name="amac" aria-label="Keşfet amacı">{% for k,v in amaclar %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+<select name="hava" aria-label="Örnek hava">
+{% for k,v in [('ilik','Ilık · 20°'),('soguk','Soğuk · 2°'),('serin','Serin · 14°'),('sicak','Sıcak · 30°'),('yagmur','Yağmurlu · 16°')] %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+<select name="kaynak" aria-label="Pano kaynağı"><option value="">Yeni öneriler</option><option value="kayit">Kaydettiklerim</option><option value="oy">Beğendiklerim</option></select>
+</form>
+<p class="dipnot">Keşfet’teki sıcaklıklar örnek senaryolardır. Güncel tahmin için Akış’a dön.</p>
+<div class="masonry" id="ilham"></div><p id="kesdurum" role="status"></p>
+<button class="primary" id="kesdevam" hidden>Daha fazla göster</button>
+<details class="rehber"><summary>Stil rehberi</summary><select id="stil-sec" aria-label="Stil rehberi">
 <option value="">Tüm stiller</option>
 {% for key,ad in profiller.items() %}<option value="{{ key }}"{{ ' selected' if stil==key }}>{{ ad }}</option>{% endfor %}</select></div>
 <p>Stilleri tanıtan katalog parçaları. Bugünün havasına göre öneri almak için bir stil seç.</p>
@@ -75,6 +93,7 @@
 <a href="{{ url_for('kombin',sehir=sehir,amac=amac,cinsiyet=cinsiyet,stil=key) }}">Bu stille kombin öner {{ ikon('right') }}</a></div>
 <div class="grid">{% for p in panolar[ad] %}<div class="sample">{{ urun(p) }}<strong>{{ p.ad }}</strong></div>{% endfor %}</div></section>
 {% endfor %}
+</details>
 </section>
 <section id="kayitlar" hidden><div class="bar intro"><h1>Kaydedilenler</h1></div>
 <p>Bu tarayıcıya kaydettiğin kombinler</p>
@@ -84,6 +103,23 @@
 <footer>Ne Giysem? <a href="https://open-meteo.com/" rel="noreferrer">Hava verisi · Open-Meteo ↗</a></footer>
 </main>
 {% macro kapat() %}<button type="button" class="close" aria-label="Kapat">{{ ikon('close') }}</button>{% endmacro %}
+<dialog id="dna" aria-labelledby="dna-title">{{ kapat() }}
+<h2 id="dna-title">Style DNA</h2>
+<div id="dna-home">
+<p>8 görsel seçimle sana yakın stilleri keşfet.</p>
+<div id="dna-result" aria-live="polite"></div>
+<button class="primary" id="dna-start">Testi başlat</button>
+<button id="dna-reset" hidden>Profili sıfırla</button>
+<label class="dna-pref"><input id="dna-on" type="checkbox" checked> Önerilerimi kişiselleştir</label>
+<small>Profilin ve beğenilerin sonraki önerilerini etkiler. Kapatınca ikisi de devre dışı kalır.</small>
+</div>
+{% for soru,parcalar in sorular %}
+<section class="dna-step" hidden><small>{{ loop.index }} / {{ sorular|length }}</small>
+<h3 tabindex="-1">{{ soru }}</h3><div class="dna-pair">
+{% for p in parcalar %}<button data-choice="{{ loop.index0 }}"><img loading="lazy" src="{{ p.webp }}" alt="">{{ p.ad }}</button>{% endfor %}
+</div><button data-back>Geri</button></section>
+{% endfor %}
+<p id="dna-status" role="status"></p></dialog>
 <dialog id="konum" aria-label="Şehir seçimi">{{ kapat() }}
 <h2>Şehrini seç</h2><form action="/kombin">
 {% for ad,deger in [('amac',amac),('cinsiyet',cinsiyet),('stil',stil)] %}<input type="hidden" name="{{ ad }}" value="{{ deger }}">{% endfor %}

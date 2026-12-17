@@ -18,7 +18,8 @@
   }
   const ids = figure => [...figure.querySelectorAll('[data-uid]')].map(el => Number(el.dataset.uid));
   const voteKey = 'ne-giysem-oylar';
-  const voteId = figure => ids(figure).sort((a,b) => a-b).join('-');
+  const identity = values => [...values].sort((a,b) => a-b).join('-');
+  const voteId = figure => identity(ids(figure));
   function votes() {
     try {
       const data = JSON.parse(localStorage.getItem(voteKey) || '[]');
@@ -52,9 +53,9 @@
   }
   function mark() {
     syncVotes();
-    const keys = new Set(saved().map(o => o.ids.join()));
+    const keys = new Set(saved().map(o => identity(o.ids)));
     all('figure .bookmark').forEach(b => {
-      const on = keys.has(ids(b.closest('figure')).join());
+      const on = keys.has(voteId(b.closest('figure')));
       b.classList.toggle('marked', on);
       b.setAttribute('aria-pressed', on);
       b.title = on ? 'Kaydedilenlerden çıkar' : 'Kaydet';
@@ -85,7 +86,7 @@
   function toggle(b) {
     const figure = b.closest('figure'), values = ids(figure);
     const list = saved();
-    const index = list.findIndex(x => x.ids.join() === values.join());
+    const index = list.findIndex(x => identity(x.ids) === identity(values));
     if (index !== -1) list.splice(index,1);
     else {
       if (list.length >= 100) return notify('En fazla 100 kombin kaydedebilirsin.');
@@ -151,6 +152,7 @@
     }
     if (b.matches('[data-oy]')) vote(b);
     if (b.matches('.bookmark')) toggle(b);
+    if (b.matches('.bookmark,[data-oy],#oy-sil')) document.dispatchEvent(new Event('tercih-degisti'));
     if (b.matches('.incele')) openBoard(b.closest('figure'));
     if (b.matches('[data-uid]')) openProduct(b);
     if (b.matches('.load')) {
@@ -161,6 +163,11 @@
     }
   });
   if (!$('#akis')) return;
+  document.addEventListener('kesfet-render', mark);
+  document.addEventListener('kesfet-list', e => {
+    e.detail.kayit = saved();
+    e.detail.oy = votes().filter(x => x.startsWith('p')).map(x => ({ids:x.slice(1).split('-').map(Number)}));
+  });
   $('#tercihler').onchange = e => e.currentTarget.requestSubmit();
   const guide = $('#stil-sec');
   guide.onchange = () => all('[data-guide]').forEach(section => {

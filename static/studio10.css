@@ -1,0 +1,28 @@
+.studio .dna-open{background:var(--soft);font-size:14px;border-radius:24px;min-height:44px;margin-left:auto}
+.studio #dna{width:min(95vw,560px);padding:clamp(16px,4vw,28px);overflow:auto}
+#dna h2{padding-right:40px}
+#dna h3{letter-spacing:-.03em;font-size:22px}
+#dna small,.dipnot{color:var(--muted);line-height:1.45}
+#dna button,#kesfiltre select,.rehber summary{min-height:44px}
+.dna-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dna-pair button{display:flex;flex-direction:column;justify-content:flex-start;padding:12px;font-size:14px;background:var(--soft);overflow-wrap:anywhere}
+.dna-pair img{width:100%;height:min(31dvh,210px);object-fit:contain;border-radius:10px;background:var(--stage)}
+.dna-pref{display:flex;gap:8px;align-items:center;min-height:48px;margin-top:10px}
+.dna-pref input{width:20px;height:20px;accent-color:var(--ink)}
+#dna-result label{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;margin:10px 0;font-size:14px}
+#dna-result progress{width:100%;accent-color:var(--ink)}
+#kesfiltre{display:flex;gap:8px;flex-wrap:wrap}
+#kesfiltre select{min-width:0;max-width:100%;background:var(--soft);color:var(--ink);border-radius:24px}
+.rehber{margin:28px auto}.rehber summary{font-weight:600}
+.studio .dots{flex-wrap:wrap}.renk-adlari{font-size:13px}
+#kesfet #ilham .caption{flex-wrap:wrap}
+#kesfet #ilham .caption span{font-size:13px}
+@media(max-width:620px){
+ .studio #akis .intro{flex-wrap:wrap;gap:6px}
+ .studio #akis .intro h1{font-size:clamp(18px,5.2vw,24px)}
+ .studio #akis .intro .dna-open,.studio #akis .intro .primary{font-size:13px;padding:0 10px;min-height:44px}
+ #kesfiltre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #kesfiltre select{width:100%;font-size:14px}
+ .studio #ilham .bookmark,.studio #ilham .incele{min-width:44px;min-height:44px}
+}
+@media(max-width:379px){.studio #ilham{columns:1}}
