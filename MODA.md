@@ -17,7 +17,7 @@
 - Hava ve kullanım filtresinden sonra profil havuzu ağırlıklandırılır. Ana puan ağırlıkları korunur. Profil cezası seçim sırasında uygulanır. Genel kombin puanı profil tercihini içermez. Hissedilen sıcaklık zaten rüzgâr etkisini içerebildiği için rüzgâr yalnızca boyun koruması olasılığını sınırlı artırır.
 - `python araclar/moda_kontrol.py` altı stil için 0–99 tohumlarıyla 600 günlük kombin üretir. 8, 15, 21 ve 27 °C dönüşümlü kullanılır. Yağış ve rüzgâr sıfırdır. İlk on örnek filtrelenmeden HTML dosyasına yazılır. İki profil etiketi, resmiyet açıklığı ve atkı sıklığı seçim puanından bağımsız göstergelerdir. Etiketler motorla paylaşıldığından kör stil değerlendirmesi yerine geçmez.
 - `python pilot_kontrol.py` profil belirtilmeden iki standart seriyi çalıştırır. `python -m unittest discover` altı karşı örnek dahil regresyonları çalıştırır.
-- Ayakkabı karşılaştırmasında [ilk tablo](onizleme/ayakkabi-once.jpg) ilk 120 ürünü, [son tablo](onizleme/ayakkabi.jpg) 121 ürünü içerir. Son haki slip-on ayrıca incelendi ve değiştirilmedi. Düzeltmeler önceki ImageGen kaynaklarından yerel olarak yapılır. `node araclar/gorsel_uret.js venv/Scripts/python.exe` tamamlanmış dosyaları özetleriyle kontrol eder ve kesinti sonrasında devam eder.
+- Üretim kaynakları ve işlem geçmişi için [görsel kayıtlarına](veri/gorseller.json) bakın.
 
 
 ## Aşama 8.6 — Reçeteler
@@ -32,4 +32,4 @@ Ayakkabı seçenekleri `moda.AYAKKABI` içinde model bazında sınırlandırıl�
 
 - `python -m unittest discover` mevcut testlerle birlikte reçete, kalıp, palet, hava ve geçmiş denetimlerini çalıştırır.
 - `python pilot_kontrol.py` belirli bir stil dayatmadan standart ve genişletilmiş senaryoları ölçer.
-- `python araclar/moda_kontrol.py` altı stilin ilk 10 sonucunu reçete numaralarıyla [önizlemeye](onizleme/moda.html) yazar.
+- `python araclar/moda_kontrol.py` altı stilin ilk 10 sonucunu reçete numaralarıyla yerel kontrol sayfasına yazar.

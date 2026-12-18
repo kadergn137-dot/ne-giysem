@@ -88,8 +88,8 @@
       box.append(node('h4','En sık kaydettiğin renkler'),palette([{ids:colors.map(([c])=>byColor.get(c))}]),node('small',colors.map(([c])=>c).join(' · ')));
       const layers=a.filter(o=>o.ids.some(i=>products[i].kategori==='dis')).length;
       box.append(node('p',a.length+' görünümün '+layers+' tanesinde dış katman var.'));
-      const recent=demo?demo.votes:JSON.parse(localStorage.getItem('ne-giysem-oylar')||'[]');
-      const likes=recent.filter(s=>s.startsWith('p')).map(s=>s.slice(1).split('-').map(Number)).filter(ids=>ids.every(i=>products[i]));
+      const recent=demo?demo.votes:yerelOku(localStorage,'ne-giysem-oylar',[],Array.isArray);
+      const likes=recent.filter(s=>typeof s==='string'&&s.startsWith('p')).map(s=>s.slice(1).split('-').map(Number)).filter(ids=>ids.every(i=>products[i]));
       if(likes.length>=3)box.append(node('p','Son beğenilerinde '+frequent(likes.map(ids=>style({ids})))[0][0]+' öne çıkıyor.'));
     }else box.append(node('p','Tarzını tanımak için birkaç görünüm daha kaydet.'));
     const prefs=node('details');
@@ -99,7 +99,11 @@
   }
   function covers(x,limit){
     const grid=node('div','','boards13');
-    if(!x.boards.length)grid.append(node('p','Sevdiğin görünümler için ilk panonu oluştur.'));
+    if(!x.boards.length){
+      const empty=node('div','','panel13');
+      empty.append(node('p','Sevdiğin görünümler için ilk panonu oluştur.'),button('İlk panonu oluştur',newBoard));
+      grid.append(empty);
+    }
     for(const b of x.boards.slice(0,limit)){
       const arr=x.saved.filter(o=>b.keys.includes(o.key));
       const cover=button('',()=>{page=b.id;render();host.scrollIntoView({block:'start'})});
@@ -120,9 +124,9 @@
     if(!loading)loading=(async()=>{
       products=demo?demo.products:Object.fromEntries((await (await fetch('/dolap-urunler')).json()).map(p=>[p.id,p]));
       const storage=demo?{getItem:()=>JSON.stringify(demo.data),setItem:(_,s)=>demo.data=JSON.parse(s)}:localStorage;
-      db=alan13(storage,products);studio13.store=db;
+      db=alan13(storage,products);db.read();studio13.store=db;
       signal(db.read());mark();
-    })().catch(e=>{loading=null;throw e});
+    })().catch(e=>{loading=null;db=null;throw e});
     return loading;
   }
   function mark(){
@@ -322,7 +326,7 @@
     modal('Gardırop Kullanımın');
     const {stats,used,x,priced}=report();
     const choices=[['most','En çok giyilen',stats],['low','Az kullanılan',[...used].reverse()],
-      ['never','Henüz kullanılmayan',stats.filter(p=>!p.count)],['price','Cost-per-wear',priced]];
+      ['never','Henüz kullanılmayan',stats.filter(p=>!p.count)],['price','Kullanım maliyeti',priced]];
     const select=node('select');select.setAttribute('aria-label','Kullanım filtresi');select.id='filter13';
     for(const [id,label] of choices)select.add(new Option(label,id));
     select.value=filter;select.onchange=()=>{usageList(select.value);$('#filter13').focus()};
@@ -379,7 +383,10 @@
   document.addEventListener('click',e=>{
     const b=e.target.closest('.more13');if(b)actions(outfit(b.closest('figure'))).catch(()=>notice('Ürünler yüklenemedi.'));
   });
-  $('#cost13')?.parentElement.addEventListener('toggle',async e=>{if(e.target.open){await init();cost()}});
+  $('#cost13')?.parentElement.addEventListener('toggle',async e=>{
+    if(!e.target.open)return;
+    try{await init();cost()}catch{$('#cost13').textContent='Kullanım kayıtları açılamadı. Tarayıcı depolamasını kontrol et.'}
+  });
   document.addEventListener('dolap13',()=>{if(db)cost()});
   window.addEventListener('storage',e=>{if(e.key==='ng-alan-v1'&&db)refresh()});
   if(demo)home().then(cost);

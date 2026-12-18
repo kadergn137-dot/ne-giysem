@@ -2,6 +2,15 @@
 
 Bu günlük tamamlanmış geliştirme aşamalarını özetler. Aşama numaraları Git etiketlerini veya ayrı yayınları ifade etmez.
 
+## v1.0 yayın adayı · Henüz yayımlanmadı
+
+- **9** · Pinterest Studio, ayrı koleksiyonlar, kombin açıklamaları, saatlik tahmin, katman önerileri ve geri bildirim.
+- **10** · Style DNA, filtrelenebilir Keşfet, gerçek renk paletleri, PWA ve çevrimdışı bilgi ekranı.
+- **11** · Dolap Zekâsı, eksik parçaların gerçek katkısı, kapsül, geçici kullanım dışı bırakma ve ana görünüm ayrımı.
+- **12** · Kilitlenebilir hafta, etkinlik önerileri, dönüş havası ve seyahat bavulu.
+- **13** · İlham panoları, PNG paylaşımı, kullanım günlüğü, kullanım başına maliyet ve Türkiye senaryoları.
+- **14** · Eski üretim kopyaları ve önizlemeler temizlendi. Pano oluşturma, depolama kurtarma, önbellek güncellemeleri ve arayüz erişilebilirliği iyileştirildi.
+
 ## 9.0.5 · Koleksiyon entegrasyonu
 
 - Onaylanan on partiden 87 model ve 377 ürün eklendi. Önceki 667 ürün kimliği korundu.

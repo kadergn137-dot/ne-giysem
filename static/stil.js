@@ -23,7 +23,7 @@
   const voteId = figure => identity(ids(figure));
   function votes() {
     try {
-      const data = JSON.parse(localStorage.getItem(voteKey) || '[]');
+      const data = globalThis.yerelOku ? yerelOku(localStorage,voteKey,[],Array.isArray) : JSON.parse(localStorage.getItem(voteKey)||'[]');
       return data.filter(x => typeof x === 'string' && /^[pn]\d{1,5}(-\d{1,5}){0,11}$/.test(x)).slice(0,24);
     } catch { return []; }
   }
@@ -64,43 +64,13 @@
       b.setAttribute('aria-label', b.title);
     });
   }
-  async function favorites() {
+  function favorites() {
     if(globalThis.studio13)return studio13.home();
-    const box = $('#favoriler'), list = saved();
-    box.replaceChildren();
-    if (!list.length) {
-      const empty = document.createElement('p');
-      empty.textContent = 'Henüz kombin kaydetmedin.';
-      box.append(empty);
-      return;
-    }
-    try {
-      const response = await fetch('/kayitlar' + location.search, {
-        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(list)
-      });
-      if (!response.ok) throw Error();
-      const html = await response.text();
-      if (JSON.stringify(list) !== JSON.stringify(saved())) return;
-      // Yalnızca Flask şablonundan gelen, katalogda doğrulanmış kartlar.
-      box.innerHTML = html;
-      mark();
-    } catch { box.textContent = 'Kayıtlar açılamadı. Lütfen tekrar dene.'; }
+    $('#favoriler').textContent='Kaydedilenler yüklenemedi. Sayfayı yenile.';
   }
   function toggle(b) {
     if(globalThis.studio13)return studio13.bookmark(b);
-    const figure = b.closest('figure'), values = ids(figure);
-    const list = saved();
-    const index = list.findIndex(x => identity(x.ids) === identity(values));
-    if (index !== -1) list.splice(index,1);
-    else {
-      if (list.length >= 100) return notify('En fazla 100 kombin kaydedebilirsin.');
-      list.unshift({ids:values, ad:figure.querySelector('strong').textContent});
-    }
-    try { localStorage.setItem(key, JSON.stringify(list)); }
-    catch { return notify('Tarayıcıya kaydedilemedi.'); }
-    mark();
-    if (b.closest('#favoriler')) favorites();
-    notify(index === -1 ? 'Kombin kaydedildi' : 'Kayıt kaldırıldı');
+    notify('Kayıt özelliği yüklenemedi. Sayfayı yenile.');
   }
   function openProduct(b) {
     const data = b.dataset, img = details.querySelector('img');

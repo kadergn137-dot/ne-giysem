@@ -1,3 +1,4 @@
+const oku13=typeof module==='undefined'?globalThis.yerelOku:require('./yerel.js');
 // Sadece kimlikler ve kullanıcı tarafından girilen değerler kalıcıdır.
 function alan13(storage, products){
   const key='ng-alan-v1', legacy='ne-giysem-panolar';
@@ -8,12 +9,14 @@ function alan13(storage, products){
   function read(){
     const raw=storage.getItem(key);
     if(raw){
-      const x=JSON.parse(raw);
+      const x=oku13(storage,key,null,v=>v&&typeof v==='object'&&
+        (v.version!==1||[v.saved,v.boards,v.wear].every(Array.isArray)&&v.price&&typeof v.price==='object'));
+      if(!x)return read();
       if(x.version!==1)throw Error('Bilinmeyen kayıt sürümü');
       return x;
     }
     const saved=[], seen=new Set();
-    for(const o of JSON.parse(storage.getItem(legacy)||'[]')){
+    for(const o of oku13(storage,legacy,[],Array.isArray)){
       if(!Array.isArray(o?.ids)||!o.ids.length||!o.ids.every(i=>products[i]))continue;
       const id=main(o.ids);
       if(!seen.has(id))saved.push({...o,key:id});

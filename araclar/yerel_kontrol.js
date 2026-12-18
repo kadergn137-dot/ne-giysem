@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const read=require('../static/yerel.js');
+const data=new Map([['broken','{'],['other','[1]']]);
+const storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
+assert.deepEqual(read(storage,'broken',[],Array.isArray),[]);
+assert([...data].some(([k,v])=>k.startsWith('broken.recovery.')&&v==='{'));
+assert.deepEqual(read(storage,'other',[],Array.isArray),[1]);
+data.set('broken','{');
+assert.throws(()=>read({...storage,setItem(){throw Error('quota')}},'broken',[],Array.isArray));
+assert.equal(data.get('broken'),'{');
+console.log('OK');

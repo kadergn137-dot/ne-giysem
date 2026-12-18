@@ -42,13 +42,4 @@
 <button class="ana" id="yenile-dugme">{{ ikon('tekrar') }} Dolabımdan kombin oluştur</button>
 <div id="dolap-kombin" aria-live="polite"></div></div>
 </section>
-<script>
-const KAPSAM={{ kapsam|tojson }}, HAZIR={{ hazir_kategori|tojson }},
-HISSEDILEN={{ hissedilen|tojson }}, AMAC={{ amac|tojson }};
-</script>
-<script src="/static/dolap.js"></script>
-<script>
-document.querySelectorAll(".filtre select").forEach(el=>el.addEventListener("change",listeyiGoster));
-document.getElementById("dolap-hava").value=havaBandi(HISSEDILEN);
-listeyiGoster();
-</script>
+<script src="/static/dolap.js" data-kapsam="{{ kapsam }}" data-hazir='{{ hazir_kategori|tojson }}'></script>

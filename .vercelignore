@@ -6,3 +6,12 @@ pilot_kontrol.py
 renk_karsilastirma.csv
 stil-onizleme.jpg
 onizleme/
+
+.github/
+.env*
+.venv/
+.pytest_cache/
+*.md
+*.pyc
+guvenlik_basliklari.py
+test-results/

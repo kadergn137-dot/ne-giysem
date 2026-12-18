@@ -59,3 +59,13 @@ dolap*.json
 /onizleme/taslak-*.png
 /stil-onizleme.jpg
 /renk_karsilastirma.csv
+
+# Yerel test ve tarayıcı çıktıları
+/test-results/
+/playwright-report/
+/coverage/
+*.swp
+*~
+/onizleme.html
+/onizleme/moda.html
+/onizleme/asama-*.html

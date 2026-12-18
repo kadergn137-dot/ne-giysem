@@ -1,6 +1,7 @@
+const oku12=typeof module==='undefined'?globalThis.yerelOku:require('./yerel.js');
 const Plan12={
   key:'ng-plan-v1',
-  read(){return JSON.parse(localStorage.getItem(this.key)||'{}')},
+  read(){return oku12(localStorage,this.key,{},v=>v&&typeof v==='object'&&!Array.isArray(v))},
   save(mode,data){localStorage.setItem(this.key,JSON.stringify({...this.read(),[mode]:data}))},
   fixed(days,locks,day){
     return Object.fromEntries(days.filter(d=>d.secim&&(locks.includes(d.tarih)||(day&&day!==d.tarih))).map(d=>[d.tarih,d.secim.ids]))
@@ -77,7 +78,7 @@ else (()=>{
         [d.secim,d.alternatif]=[d.alternatif,d.secim];
       state.demoChanged=true;draw();return;
     }
-    status.textContent='Hava ve reçeteler kontrol ediliyor…';
+    status.textContent='Hava durumuna uygun görünümler seçiliyor…';
     try{
       const d=Dolap11.oku(), sig=signature();
       const seed=state.seed+1;

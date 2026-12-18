@@ -11,7 +11,7 @@
 
 ## Korunacak davranışlar
 
-- Onaylı temel sürüm 667 ürün, 128 model, 225 reçete ve Pinterest Studio arayüzünden oluşur. Kapsam açıkça gerektirmiyorsa bunları değiştirme.
+- Onaylı temel sürüm 1.056 ürün, 221 model, 225 reçete ve Pinterest Studio arayüzünden oluşur. Kapsam açıkça gerektirmiyorsa bunları değiştirme.
 - Kalıcı ürün kimliklerini koru. `kombin_sec()` imzasını ve RNG desteğini bozma. Hava uygunluğu, renk, stil ve resmiyet davranışlarını testlerle koru.
 - Oturum geçmişini kullanıcılar arasında paylaşma. Hazır kombin ve dolap geçmişlerini ayrı tut. Eski dolap kayıtlarının okunabildiğini doğrula.
 - Bilinmeyen ürün bilgisini uydurma. WebP kaynak kayıtlarını ve SVG yedeklerini koru.

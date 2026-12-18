@@ -1,8 +1,8 @@
 (() => {
   const $ = s => document.querySelector(s);
   if ('serviceWorker' in navigator && window.isSecureContext) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
-      console.warn('Çevrimdışı destek başlatılamadı.');
+    navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(() => {
+      document.documentElement.dataset.offline='unavailable';
     });
   }
   if (!$('#akis')) return;

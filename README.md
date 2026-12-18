@@ -1,97 +1,56 @@
-# Ne Giysem?
+# Ne Giysem? · v1.0 yayın adayı
 
-**Hava durumuna göre kişisel kombin öneren, Python ve Flask tabanlı bir stil asistanı.**
+Hava tahmini, giyim tercihi ve dolabındaki parçalarla günlük görünüm öneren Türkçe Flask uygulaması. Kurallı motor 221 model, 1.056 ürün ve 225 reçete kullanır. Öneriler için harici yapay zekâ gerekmez.
 
-Şehrini, kullanım amacını ve tarzını seç. Ne Giysem? hissedilen sıcaklığı, yağış olasılığını ve rüzgârı dikkate alarak günlük bir kombin panosu hazırlar. Parçaları inceleyebilir, kombini kaydedebilir veya kendi dolabından bir öneri oluşturabilirsin.
+[Gerçek uygulama ekranlarını incele](onizleme/v1-release-candidate.html) · [Görsel kaynakları ve kullanım koşulları](KAYNAKLAR.md) · [Değişiklikler](CHANGELOG.md)
 
-**1.044 ürün · 215 model · 225 kombin reçetesi · 6 stil · 77 test**
+## Neler yapabilirsin?
 
-[Kurulum](#kurulum) · [Moda kuralları](MODA.md) · [Değişiklikler](CHANGELOG.md) · [Yol haritası](ROADMAP.md)
+- **Akış ve Keşfet** ile altı stilde kombin bul, seçimin nedenini ve gün içi katman önerilerini incele.
+- **Dolabım** ile aktif ürünlerini seç, eksik parçaların açacağı ana görünümleri ve kullanım varyasyonlarını karşılaştır. Kapsül oluştur, gerçek giyim kayıtlarından kullanım maliyetini hesapla.
+- **Planla** ile haftanı, özel gününü ve seyahat bavulunu düzenle. Tahmin bulunmayan tarihlerde hava verisi gösterilmez.
+- **Kaydedilenler** ile ilham panoları hazırla, görünümünü PNG olarak indir. Style DNA ve geri bildirim kişiselleştirmesi isteğe bağlıdır.
 
-## Koleksiyonlar
+## Yerel kurulum
 
-Kadın koleksiyonunda 84 model ve 420 ürün, erkek koleksiyonunda 84 model ve 408 ürün, ortak koleksiyonda 47 model ve 216 ürün var. Hazır önerilerde kadın ve erkek seçenekleri kendi koleksiyonlarına ek olarak ortak parçaları kullanabilir. Nötr öneriler yalnızca ortak parçalardan oluşur. Kullanıcının kendi dolabına bu filtre uygulanmaz.
-
-Katalogdaki 13 eski ayakkabı rengi, görsel gerçekçilik kuralıyla hazır önerilerin dışında tutulur. Eski kayıtlar için kimlikleri korunur. Bir kategoride amaca tam uyan ürün yoksa motor koleksiyon ve hava sınırlarını koruyarak mevcut seçeneklere başvurur. Bu durum özellikle nötr resmî giyimde görülür.
-
-[72 gerçek motor çıktısını karşılaştır](onizleme/entegrasyon-905.html). Sayfayı yerelde yeniden üretmek için `python araclar/entegrasyon_onizleme.py` çalıştırın.
-
-## Katalogdan bir örnek
-
-| Dış giyim | Üst | Alt | Ayakkabı |
-| :---: | :---: | :---: | :---: |
-| <img src="public/urunler/1040.webp" width="135" alt="Lacivert Harrington ceket"> | <img src="public/urunler/1055.webp" width="135" alt="Krem quarter-zip triko"> | <img src="public/urunler/1080.webp" width="100" alt="Bej chino pantolon"> | <img src="public/urunler/1015.webp" width="135" alt="Kahverengi penny loafer"> |
-| Harrington ceket | Quarter-zip triko | Chino pantolon | Penny loafer |
-
-Tablo, uygulamada kullanılan temsili WebP ürün görsellerini gösterir. Bu sürüm için doğrulanmış tarayıcı ekran görüntüsü bulunmuyor.
-
-## Kullanıcı deneyimi
-
-- **Günün panosu** şehir araması, altı saatlik tahmin, günlük yağış olasılığı, hissedilen sıcaklık ve rüzgâr bilgisiyle çalışır.
-- **Stil seçimi** Old Money, Streetwear, Smart Casual, Minimalist, Vintage ve Elegant seçeneklerini içerir. Günlük, iş, resmi veya date amaçlarından birini seçebilirsin.
-- **Pinterest Studio** akış, keşif, kaydedilenler ve dolap görünümlerini bir araya getirir. Açık, koyu ve sistem teması desteklenir.
-- **Dijital dolap** fotoğraflı veya isimle kayıtlı parçaları kategori, renk ve stile göre süzer. Eksik kategorileri katalogdan tamamlar.
-
-## Teknik mimari
-
-| Katman | Sorumluluk |
-| --- | --- |
-| [app.py](app.py) | Flask rotaları, Open-Meteo istekleri, oturum geçmişi ve akış üretimi |
-| [katalog_verisi.py](katalog_verisi.py) ve [veri/](veri/) | Kalıcı ürün kimlikleri, model ve malzeme bağlantıları, görsel kayıtları ve yükleme kontrolleri |
-| [recete.py](recete.py) ve [moda.py](moda.py) | Model dizilimleri, kesim, kumaş, renk paleti ve resmiyet filtreleri |
-| [katalog.py](katalog.py) | Yedi sıcaklık bandı, puanlama, ağırlıklı seçim ve SVG yedekleri |
-| [templates/](templates/) ve [static/](static/) | Jinja, HTML, CSS ve bağımlılıksız tarayıcı JavaScript'i |
-| [public/urunler/](public/urunler/) | 1.044 yerel WebP dosyası, toplam yaklaşık 211,7 MB |
-
-Öneri motoru önce hava, amaç ve koleksiyon filtrelerini uygular. Uygun reçetelerden aday üretir. Reçete bulunamazsa filtrelenmiş havuzdan seçim yapar. Renk %30, stil %25, resmiyet %20 ve hava %25 ağırlık taşır. Ciddi uyumsuzluklara ek cezalar uygulanır. Benzer puanlı adaylarda çeşitlilik ve son beş ana kombin dikkate alınır.
-
-Hava verisi [Open-Meteo](https://open-meteo.com/) üzerinden alınır. Şehir araması ve tahmin için internet gerekir. Kombin üretimi yereldir ve çalışma zamanında harici yapay zekâ çağrısı yapılmaz.
-
-## Kurulum
-
-Yerel doğrulama Python 3.14.10 ile yapıldı. Depoyu klonladıktan sonra proje kökünde aşağıdaki komutları çalıştır. Mevcut bir sanal ortam varsa oluşturma adımını atla.
-
-### Windows PowerShell
-
-```powershell
-py -3.14 -m venv venv
-.\venv\Scripts\python.exe -m pip install -r requirements.txt
-.\venv\Scripts\python.exe app.py
-```
-
-### macOS ve Linux
+Python 3.14 kullanın. Mevcut bir sanal ortam varsa ilk adımı atlayın.
 
 ```sh
-python3 -m venv venv
-venv/bin/python -m pip install -r requirements.txt
-venv/bin/python app.py
+python -m venv venv
 ```
 
-Tarayıcıda [yerel uygulamayı aç](http://127.0.0.1:5000/).
-
-### Oturum ve veri saklama
-
-Yerel geliştirmede `SECRET_KEY` tanımlanmazsa uygulama rastgele bir anahtar üretir. Süreç yeniden başladığında önceki oturum geçersiz olabilir. Kalıcı ortamlarda en az 32 karakterlik güçlü, rastgele bir anahtarı ortam değişkeni olarak sağla. Anahtarı kaynak dosyalarına yazma.
-
-Dolap fotoğrafları, kaydedilen kombinler ve tema tercihi tarayıcıda saklanır. Dolap seçiminde sunucuya parça kimlikleri ve filtre kapsamı gönderilir. Flask oturum çerezi imzalıdır. Tarayıcı verilerini silmek yerel kayıtları kaldırabilir.
-
-## Testler
-
-Katalog entegrasyonunda mevcut sanal ortamda **77 test geçti**. Testler katalog bütünlüğünü, hava ve renk kurallarını, reçeteleri, oturum izolasyonunu, dolabı, WebP dosyalarını, Flask sayfalarını ve tema kontrastını kapsar. Bazı testlerde hava verisi sabitlenir. Gerçek tarayıcıda uçtan uca doğrulama bekliyor.
+PowerShell'de `.\venv\Scripts\Activate.ps1`, Linux ve macOS'ta `source venv/bin/activate` ile ortamı etkinleştirin.
 
 ```sh
-python -m unittest discover
+python -m pip install -r requirements.txt
+python app.py
 ```
 
-Komutu etkin sanal ortamda çalıştır. [GitHub Actions](.github/workflows/testler.yml) aynı testi push ve pull request olaylarında çalıştırır. Buradaki sonuç yerel ölçümdür. Motor değişikliklerinde `python pilot_kontrol.py` ile 2.880 ve 12.000 senaryolu ölçümler ayrıca alınabilir.
+[Yerel uygulamayı açın](http://127.0.0.1:5000/). Canlı tahmin internet gerektirir. İlk başarılı ziyaretten sonra desteklenen tarayıcılarda PWA kabuğu ve çevrimdışı bilgi ekranı kullanılabilir.
 
-## Katalog ve görsel kaynakları
+## Doğrulama
 
-Ürün ve model kimlikleri kalıcıdır. İlk 151 kayıt dahil mevcut kimlikleri yeniden kullanma. Bilinmeyen malzeme `null` olarak saklanır. Yalıtım ve su dayanımı değerleri tasarım tahminleridir.
+```sh
+python -B -m unittest discover
+node araclar/oy_kontrol.js
+node araclar/dolap11_kontrol.js
+node araclar/plan12_kontrol.js
+node araclar/alan13_kontrol.js
+node araclar/yerel_kontrol.js
+```
 
-Ürün görselleri OpenAI görsel üretim aracıyla hazırlanan sekiz tablodan türetildi. Yerel işleme sırasında ürünler ayrıldı, tonlandı ve WebP biçimine dönüştürüldü. [Görsel kayıtları](veri/gorseller.json) kaynak kimliklerini, kullanım koşulu bağlantılarını, ölçüleri ve dosya özetlerini içerir. [Atlas kayıtları](araclar/atlaslar/kaynak.json) son altı tablonun model eşleştirmelerini tutar. Kullanım için [OpenAI koşullarını](https://openai.com/policies/terms-of-use/) incele.
+JavaScript kontrolleri için Node.js 22 yeterlidir. Yayın adayı yerel turunda 135 Python testi ve beş JavaScript kontrolü geçti. Ayrı senaryo ölçümleri `pilot_kontrol.py` içindedir.
 
-Görsel üretimini tekrar çalıştırmak normal kurulumun parçası değildir. Çevrimdışı bakımda Node.js ile `node araclar/gorsel_uret.js venv/Scripts/python.exe` kullanılabilir. İlk 32 WebP ve altı PNG atlası kaynak olarak korunur. Kesintiden sonra aynı komut kayıtlı özetlerden devam eder.
+## Mimari ve veri sınırları
+
+- `app.py` Flask giriş noktasıdır. `katalog.py`, `recete.py`, `moda.py` ve `veri/` kuralları ve ürünleri taşır. `gardrop.py` dolap analizini, `planlama.py` planları, `dna.py` ve `deneyim.py` tercihleri ve açıklamaları yönetir.
+- `templates/` ve `static/` tarayıcı arayüzünü, `public/urunler/` WebP görsellerini içerir. SVG yedekleri Flask üzerinden sunulur.
+- Fotoğraflar, fiyatlar, giyim günlüğü, kayıtlar ve panolar tarayıcıda saklanır. Silinen tarayıcı verileri sunucudan kurtarılamaz. Analiz ve planlama için gereken ürün kimlikleri, konum olarak şehir ve tercihler sunucuya gönderilir. Şehir araması ve koordinatlar Open-Meteo'ya iletilir. İmzalı oturum çerezi yakın kombin geçmişini tutar. Oylar ve stil tercihleri çerezlerle de taşınır.
+- Paylaşım kartında ürünler, stil, renkler ve seçime göre amaç yer alır. Şehir, fiyat ve giyim geçmişi paylaşılmaz.
+
+## Yayın öncesi
+
+Vercel giriş noktası `app.py` içindeki `app` nesnesidir. Ortam ayarlarında en az 32 karakterlik güçlü, rastgele, kalıcı bir `SECRET_KEY` tanımlayın. Yerel rastgele anahtar yeniden başlatmada değişir. `main` için otomatik dağıtım kapalıdır. HTTPS, canlı hava ve kurulum kontrolleri yayın onayından sonra yapılmalıdır. Önizleme ve test araçları dağıtım dışında tutulur.
 
 ## Kalıcı proje ilkeleri
 

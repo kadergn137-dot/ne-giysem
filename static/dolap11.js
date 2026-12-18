@@ -1,7 +1,8 @@
+const oku11=typeof module==='undefined'?globalThis.yerelOku:require('./yerel.js');
 const Dolap11 = {
   gun(d=new Date()){return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')},
   oku(){
-    const x=JSON.parse(localStorage.getItem('ng-dolap11')||'{}');
+    const x=oku11(localStorage,'ng-dolap11',{},v=>Array.isArray(v?.ids)&&v.ids.every(Number.isInteger));
     if(!Array.isArray(x.ids))x.ids=[];
     if(x.gun!==this.gun()||!Array.isArray(x.kapali))x.kapali=[];
     x.gun=this.gun();
@@ -158,7 +159,7 @@ else (()=>{
   async function run(kapsul){
     if(!map)return;
     const current=++version;
-    output.replaceChildren();log.textContent='Reçeteler kontrol ediliyor…';
+    output.replaceChildren();log.textContent='Dolabındaki parçalar eşleştiriliyor…';
     try{
       const x=db.oku();
       const r=await fetch('/dolap-analiz?'+new URLSearchParams({cinsiyet:grup,stil,amac}),{

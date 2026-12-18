@@ -1,3 +1,5 @@
+const KAPSAM=document.currentScript.dataset.kapsam, HAZIR=JSON.parse(document.currentScript.dataset.hazir);
+const HISSEDILEN=Number(document.getElementById('zeki').dataset.t), AMAC=document.getElementById('zeki').dataset.amac;
 var DOLAP_ANAHTAR = "ne-giysem-dolap";
 var KATEGORILER = { dis: "Dış giyim", ust: "Üst", alt: "Alt", ayakkabi: "Ayakkabı", aksesuar: "Aksesuar" };
 var HAVALAR = { soguk: "Soğuk", serin: "Serin", ilik: "Ilık", sicak: "Sıcak" };
@@ -6,11 +8,7 @@ var secilenFoto = "";
 
 function dolabiOku() {
   try {
-    var ham = localStorage.getItem(DOLAP_ANAHTAR);
-    if (ham) {
-      var kayitlar = JSON.parse(ham);
-      return Array.isArray(kayitlar) ? kayitlar : [];
-    }
+    return yerelOku(localStorage,DOLAP_ANAHTAR,[],Array.isArray);
   } catch (hata) {
   }
   return [];
@@ -18,6 +16,7 @@ function dolabiOku() {
 
 function dolabiKaydet(liste) {
   try {
+    yerelOku(localStorage,DOLAP_ANAHTAR,[],Array.isArray);
     localStorage.setItem(DOLAP_ANAHTAR, JSON.stringify(liste));
     return true;
   } catch (hata) {
@@ -280,3 +279,6 @@ function fotoSecildi(olay) {
       parcaEkle();
     }
   });
+document.querySelectorAll(".filtre select").forEach(el=>el.addEventListener("change",listeyiGoster));
+document.getElementById("dolap-hava").value=havaBandi(HISSEDILEN);
+listeyiGoster();

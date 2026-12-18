@@ -7,7 +7,7 @@
  data-malzeme="{{ p.malzeme or '' }}" data-stiller="{{ p.stiller|join(', ')|replace('_',' ')|title }}"
  title="{{ p.ad }}" aria-haspopup="dialog">
 <img src="{{ p.webp }}" alt="{{ p.ad }}" {% if lazy %}loading="lazy"{% endif %} decoding="async"
- onerror="this.onerror=null;this.src='/yedek/{{ p.id }}.svg?kalip={{ cinsiyet }}'"></button>
+ width="512" height="512" data-fallback="/yedek/{{ p.id }}.svg?kalip={{ cinsiyet }}" onerror="this.onerror=null;this.src=this.dataset.fallback"></button>
 {% endmacro %}
 {% macro pano(ad,parcalar,ilk=false,sonra=false) %}
 {% set ana=parcalar|rejectattr('kategori','equalto','aksesuar')|list %}

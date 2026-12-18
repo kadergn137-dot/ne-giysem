@@ -1,0 +1,6 @@
+# Kaynaklar ve kullanım koşulları
+
+- Ürün görselleri, OpenAI görsel üretim araçlarıyla üretilmiş temsili ürünlerdir. [Ürün bazında dosya, SHA-256, işleme ve kaynak bilgileri](veri/gorseller.json) 1.056 WebP kaydını 101 kaynak grubuna bağlar. Çıktıların kullanımında [OpenAI koşulları](https://openai.com/policies/terms-of-use/) ve geçerli hukuk dikkate alınmalıdır. Bu kayıt bir üçüncü taraf marka izni veya münhasırlık garantisi değildir.
+- [Üretim arşivi](araclar/uretim-kayitlari.json) 87 modelin kesim ve renk kararlarını korur. Görsel yolları proje köküne göre aktif dosyalara işaret eder. Özgün [pilot kayıtları](onizleme/pilot-903/modeller.json) ve [atlaslar](araclar/atlaslar/kaynak.json) üretim kanıtı olarak tutulur. Eski deneme atlasları yayın çıktısına dahil edilmez.
+- Tahminler ve şehir araması [Open-Meteo](https://open-meteo.com/) hizmetinden alınır. [Ücretsiz API koşulları](https://open-meteo.com/en/terms) ticari olmayan kullanım ve istek sınırları içerir. Veriler [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ile kullanılır. Uygulama saatlik değerlerden aralıklar ve uyarılar türetir. Örnek ekranlar test koşullarını gösterir.
+- [Moda araştırması](MODA.md) stil ve malzeme kararlarının kaynaklarını içerir. Yeni bir yazılım lisansı seçilmedi. Bağımlılıklar kendi lisanslarına tabidir.

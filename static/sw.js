@@ -1,8 +1,8 @@
-const CACHE='ne-giysem-v13-2';
-const shell=['/static/alan13.js','/static/studio13.js','/static/studio13.css','/static/plan.css','/static/plan.js','/static/dolap11.css','/static/dolap11.js','/static/dolap.js','/static/offline.html','/static/stil.css','/static/studio10.css','/static/stil.js',
+const CACHE='ne-giysem-v14-rc2';
+const shell=['/static/yerel.js','/static/alan13.js','/static/studio13.js','/static/studio13.css','/static/plan.css','/static/plan.js','/static/dolap11.css','/static/dolap11.js','/static/dolap.js','/static/offline.html','/static/stil.css','/static/studio10.css','/static/stil.js',
   '/static/tema.js','/static/studio10.js','/static/app.webmanifest',
   '/static/icon-180.png','/static/icon-192.png','/static/icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell))));
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell.map(path=>new Request(path,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
   for(const key of await caches.keys()){
     if(key.startsWith('ne-giysem-v') && key!==CACHE)await caches.delete(key);
@@ -21,6 +21,13 @@ self.addEventListener('fetch',e=>{
   if(!product&&!shell.includes(url.pathname))return;
   const response=(async()=>{
     const cache=await caches.open(CACHE);
+    if(!product){
+      try{
+        const fresh=await fetch(req,{cache:'no-cache'});
+        if(fresh.ok)return fresh;
+      }catch{}
+      return (await cache.match(req,{ignoreSearch:true})) || Response.error();
+    }
     const cached=await cache.match(req);
     if(cached)return cached;
     const r=await fetch(req);

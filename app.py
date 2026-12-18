@@ -6,7 +6,7 @@ from math import prod
 
 from pathlib import Path
 
-from flask import Flask, send_from_directory, abort, request, render_template, session, url_for
+from flask import Flask, send_from_directory, abort, request, render_template, session
 from flask.sessions import SecureCookieSessionInterface
 import requests
 
@@ -112,11 +112,11 @@ def guvenlik_basliklari(yanit):
     yanit.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     yanit.headers["Content-Security-Policy"] = (
         "default-src 'self'; "
-        "script-src 'self' 'unsafe-inline'; "
+        "script-src 'self'; script-src-attr 'unsafe-hashes' 'sha256-F7zWSpWRpdO2lE6Tdt9YCJiVC0+fvReoza+v9Z3Gpmo='; "
         "style-src 'self' 'unsafe-inline'; "
         "img-src 'self' data:; "
         "connect-src 'self'; "
-        "frame-ancestors 'none'"
+        "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
     )
     return yanit
 
