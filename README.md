@@ -1,4 +1,4 @@
-# Ne Giysem? · v1.0 yayın adayı
+# Ne Giysem? · v1.0.0
 
 Hava tahmini, giyim tercihi ve dolabındaki parçalarla günlük görünüm öneren Türkçe Flask uygulaması. Kurallı motor 221 model, 1.056 ürün ve 225 reçete kullanır. Öneriler için harici yapay zekâ gerekmez.
 
@@ -39,7 +39,7 @@ node araclar/alan13_kontrol.js
 node araclar/yerel_kontrol.js
 ```
 
-JavaScript kontrolleri için Node.js 22 yeterlidir. Yayın adayı yerel turunda 135 Python testi ve beş JavaScript kontrolü geçti. Ayrı senaryo ölçümleri `pilot_kontrol.py` içindedir.
+JavaScript kontrolleri için Node.js 22 yeterlidir. Yerel test paketi 135 Python testi ve beş JavaScript kontrolü içerir. Ayrı senaryo ölçümleri `pilot_kontrol.py` içindedir.
 
 ## Mimari ve veri sınırları
 
@@ -48,9 +48,11 @@ JavaScript kontrolleri için Node.js 22 yeterlidir. Yayın adayı yerel turunda 
 - Fotoğraflar, fiyatlar, giyim günlüğü, kayıtlar ve panolar tarayıcıda saklanır. Silinen tarayıcı verileri sunucudan kurtarılamaz. Analiz ve planlama için gereken ürün kimlikleri, konum olarak şehir ve tercihler sunucuya gönderilir. Şehir araması ve koordinatlar Open-Meteo'ya iletilir. İmzalı oturum çerezi yakın kombin geçmişini tutar. Oylar ve stil tercihleri çerezlerle de taşınır.
 - Paylaşım kartında ürünler, stil, renkler ve seçime göre amaç yer alır. Şehir, fiyat ve giyim geçmişi paylaşılmaz.
 
-## Yayın öncesi
+## Yayın ayarları
 
-Vercel giriş noktası `app.py` içindeki `app` nesnesidir. Ortam ayarlarında en az 32 karakterlik güçlü, rastgele, kalıcı bir `SECRET_KEY` tanımlayın. Yerel rastgele anahtar yeniden başlatmada değişir. `main` için otomatik dağıtım kapalıdır. HTTPS, canlı hava ve kurulum kontrolleri yayın onayından sonra yapılmalıdır. Önizleme ve test araçları dağıtım dışında tutulur.
+v1.0.0 ücretsiz, reklamsız ve gelir getirmeyen bir portföy projesidir. [Open-Meteo kullanım koşulları](https://open-meteo.com/en/terms) bu ticari olmayan kullanım için değerlendirildi. Reklam, abonelik, ücretli özellik veya başka bir gelir modeli eklenmeden önce koşullar yeniden değerlendirilmelidir.
+
+Vercel giriş noktası `app.py` içindeki `app` nesnesidir. Ortam ayarlarında en az 32 karakterlik güçlü, rastgele, kalıcı bir `SECRET_KEY` tanımlayın. Vercel Production ve Preview ortamlarında anahtar zorunludur ve oturum çerezi yalnız HTTPS üzerinden iletilir. Diğer sunucularda APP_ENV=production kullanın. Yerel rastgele anahtar yeniden başlatmada değişir. `main` için otomatik dağıtım kapalıdır. HTTPS, canlı hava ve kurulum kontrolleri yayın onayından sonra yapılmalıdır. Önizleme ve test araçları dağıtım dışında tutulur.
 
 ## Kalıcı proje ilkeleri
 

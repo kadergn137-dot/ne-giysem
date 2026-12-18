@@ -1,4 +1,4 @@
-const CACHE='ne-giysem-v14-rc2';
+const CACHE='ne-giysem-v1.0.0';
 const shell=['/static/yerel.js','/static/alan13.js','/static/studio13.js','/static/studio13.css','/static/plan.css','/static/plan.js','/static/dolap11.css','/static/dolap11.js','/static/dolap.js','/static/offline.html','/static/stil.css','/static/studio10.css','/static/stil.js',
   '/static/tema.js','/static/studio10.js','/static/app.webmanifest',
   '/static/icon-180.png','/static/icon-192.png','/static/icon-512.png'];

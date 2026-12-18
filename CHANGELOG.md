@@ -2,7 +2,11 @@
 
 Bu günlük tamamlanmış geliştirme aşamalarını özetler. Aşama numaraları Git etiketlerini veya ayrı yayınları ifade etmez.
 
-## v1.0 yayın adayı · Henüz yayımlanmadı
+## v1.0.0
+
+Hava durumuna ve Style DNA profiline göre kombin önerileri, Keşfet ve Dolap Zekâsı aynı uygulamada buluşuyor. Haftanı, etkinliklerini ve seyahat bavulunu planlayabilir, kombinlerini kaydedip ilham panolarında düzenleyebilir, giyme sıklığını ve kullanım başına maliyeti takip edebilir, paylaşım kartları oluşturabilirsin. Mobil ve masaüstünde açık ve koyu tema, PWA kurulumu ve çevrimdışı bilgi ekranı desteklenir.
+
+### Geliştirme aşamaları
 
 - **9** · Pinterest Studio, ayrı koleksiyonlar, kombin açıklamaları, saatlik tahmin, katman önerileri ve geri bildirim.
 - **10** · Style DNA, filtrelenebilir Keşfet, gerçek renk paletleri, PWA ve çevrimdışı bilgi ekranı.

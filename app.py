@@ -24,13 +24,15 @@ class OturumArayuzu(SecureCookieSessionInterface):
 
 app = Flask(__name__)
 anahtar = os.environ.get("SECRET_KEY")
-if anahtar is not None and len(anahtar) < 32:
+sunucuda = (os.getenv("VERCEL") == "1" or os.getenv("VERCEL_ENV") in ("preview", "production")
+            or bool(os.getenv("AWS_LAMBDA_FUNCTION_NAME")) or os.getenv("APP_ENV") == "production")
+if (sunucuda or anahtar is not None) and len((anahtar or "").strip()) < 32:
     raise RuntimeError("SECRET_KEY en az 32 karakterli, rastgele üretilmiş bir değer olmalı.")
 app.config.update(
     SECRET_KEY=anahtar or secrets.token_hex(32),
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
-    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE") == "1",
+    SESSION_COOKIE_SECURE=sunucuda or os.environ.get("SESSION_COOKIE_SECURE") == "1",
 )
 app.session_interface = OturumArayuzu()
 
@@ -151,7 +153,7 @@ def api_getir(adres, parametreler):
 def hava_verisi_al(sehir):
     try:
         return _tahmin(sehir)
-    except (KeyError, IndexError, TypeError, ValueError, OverflowError):
+    except (KeyError, IndexError, TypeError, ValueError, OverflowError, AttributeError):
         return None, "Hava durumu verisi eksik. Lütfen tekrar dene."
 
 
